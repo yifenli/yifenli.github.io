@@ -386,7 +386,7 @@ body.introOn{overflow:hidden}
   <button id="menuBtn" type="button" aria-expanded="false" aria-controls="navlinks" data-t="menu">Menu</button>
   <div class="links" id="navlinks"><a href="#cases" data-t="n1">Cases</a><a href="#results" data-t="n2">Impact</a><a href="#prototypes" data-t="n3">AI work</a><a href="#releases" data-t="n4">Career</a><a href="#contact" data-t="n5">Contact</a></div>
   <button type="button" class="btn nb" id="replay" data-t="iReN">▶ 35-sec intro</button>
-  <a class="btn nb cvdl" href="https://drive.google.com/file/d/1jOFaYIHfn-AvMWn_tC_CYxKR3a5OcFXf/view" target="_blank" rel="noopener" data-t="cvN">CV (PDF)</a>
+  <a class="btn nb cvdl" href="https://drive.google.com/file/d/1oVU2OJCC0iIP-epi7bKv_oBNbgK_Icgj/view" target="_blank" rel="noopener" data-t="cvN">CV (PDF)</a>
   <button id="lang" type="button" aria-label="Switch language">中文</button>
 </div></nav>
 
@@ -536,7 +536,7 @@ body.introOn{overflow:hidden}
     <h2 data-t="kH">Let's talk</h2>
     <p class="lead" data-t="kL">Senior PM roles · Taipei or remote in Taiwan</p>
     <p class="addr">yifenliz.li@gmail.com</p>
-    <div class="row"><a class="btn main" href="mailto:yifenliz.li@gmail.com" data-t="mail">Email me</a><a class="btn" href="https://www.linkedin.com/in/yifenli" rel="noopener">LinkedIn</a><a class="btn cvdl" href="https://drive.google.com/file/d/1jOFaYIHfn-AvMWn_tC_CYxKR3a5OcFXf/view" target="_blank" rel="noopener" data-t="cv">Download CV (PDF)</a></div>
+    <div class="row"><a class="btn main" href="mailto:yifenliz.li@gmail.com" data-t="mail">Email me</a><a class="btn" href="https://www.linkedin.com/in/yifenli" rel="noopener">LinkedIn</a><a class="btn cvdl" href="https://drive.google.com/file/d/1oVU2OJCC0iIP-epi7bKv_oBNbgK_Icgj/view" target="_blank" rel="noopener" data-t="cv">Download CV (PDF)</a></div>
   </div>
 </div></section>
 
@@ -790,7 +790,7 @@ const drawStatic=()=>{
  document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
  document.querySelectorAll('[data-t]').forEach(el=>{const v=w[el.dataset.t];if(typeof v==='string')el.textContent=v});
  $('lang').textContent=w.lang;
- document.querySelectorAll('.cvdl').forEach(a=>a.setAttribute('href',lang==='zh'?'https://drive.google.com/file/d/1ym4tQZc01Knzc5EpeRMlcTIeFdF-1-OP/view':'https://drive.google.com/file/d/1jOFaYIHfn-AvMWn_tC_CYxKR3a5OcFXf/view'));
+ document.querySelectorAll('.cvdl').forEach(a=>a.setAttribute('href',lang==='zh'?'https://drive.google.com/file/d/1ym4tQZc01Knzc5EpeRMlcTIeFdF-1-OP/view':'https://drive.google.com/file/d/1oVU2OJCC0iIP-epi7bKv_oBNbgK_Icgj/view'));
  const i=li();
  $('minis').innerHTML=MINIS.map(m=>`<div><strong>${m[0]}</strong><span>${m[1+i]}</span></div>`).join('');
  $('anums').innerHTML=ANUMS.map(x=>`<div><strong>${x[0]}</strong><span>${x[1+i]}</span></div>`).join('');
@@ -889,7 +889,7 @@ Return JSON: {"rows":[{"requirement":string,"evidence":[evidence ids],"label":"f
 
 
 /* ---------- 30-second intro ---------- */
-const CV_URL=()=>lang==='zh'?'https://drive.google.com/file/d/1ym4tQZc01Knzc5EpeRMlcTIeFdF-1-OP/view':'https://drive.google.com/file/d/1jOFaYIHfn-AvMWn_tC_CYxKR3a5OcFXf/view';
+const CV_URL=()=>lang==='zh'?'https://drive.google.com/file/d/1ym4tQZc01Knzc5EpeRMlcTIeFdF-1-OP/view':'https://drive.google.com/file/d/1oVU2OJCC0iIP-epi7bKv_oBNbgK_Icgj/view';
 const SCENES=[
  {d:4,en:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-g spL" d="M220 210 H500" style="--d:1.3s"/><path class="ln-g spR" d="M500 210 H780" style="--d:1.3s"/><path class="ln-a dr" pathLength="1" d="M0 470 H480 Q500 470 500 450 V218" style="--d:0s;--t:1.3s"/><path class="ln-a dr" pathLength="1" d="M500 218 V140 Q500 120 520 120 H1000" style="--d:1.45s;--t:1.2s"/></svg><p class="icap fi" style="--d:.4s">Every ceiling is temporary.</p><p class="isub fi" style="--d:1.4s">3 industries. 1 line. Hardware, healthcare SaaS, HR SaaS.</p>`,zh:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-g spL" d="M220 210 H500" style="--d:1.3s"/><path class="ln-g spR" d="M500 210 H780" style="--d:1.3s"/><path class="ln-a dr" pathLength="1" d="M0 470 H480 Q500 470 500 450 V218" style="--d:0s;--t:1.3s"/><path class="ln-a dr" pathLength="1" d="M500 218 V140 Q500 120 520 120 H1000" style="--d:1.45s;--t:1.2s"/></svg><p class="icap fi" style="--d:.4s">每個天花板，都只是暫時的。</p><p class="isub fi" style="--d:1.4s">3 個產業，1 條線：硬體、醫療照護 SaaS、人資 SaaS。</p>`},
  {d:4,en:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-a dr" pathLength="1" d="M0 120 H280 Q320 120 320 160 V280 Q320 300 340 300 H400" style="--d:0s;--t:0.9s"/><path class="ln-a dr" pathLength="1" d="M400 260 H600 V340 H400 Z" style="--d:0.7s;--t:1s"/><path class="ln-g dr" pathLength="1" d="M440 260 V340 M560 260 V340" style="--d:1.3s;--t:0.5s"/><path class="ln-a dr" pathLength="1" d="M455 260 Q500 196 545 260" style="--d:1.5s;--t:0.6s"/><g class="fi" style="--d:1.9s"><circle class="cell" cx="500" cy="236" r="16"/></g><path class="ln-a dr" pathLength="1" d="M500 188 V138 M462 200 L434 166 M538 200 L566 166 M444 228 L404 214 M556 228 L596 214" style="--d:2.0s;--t:0.7s"/><path class="ln-a dr" pathLength="1" d="M600 300 H1000" style="--d:2.2s;--t:0.8s"/></svg><p class="ichap fi" style="--d:.2s">Industry 1 · Hardware</p><p class="icap fi" style="--d:.4s">Global chipLED line. Annual revenue US$42M.</p><p class="isub fi" style="--d:1.2s">2018 · LITE-ON · Overseas product manager</p>`,zh:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-a dr" pathLength="1" d="M0 120 H280 Q320 120 320 160 V280 Q320 300 340 300 H400" style="--d:0s;--t:0.9s"/><path class="ln-a dr" pathLength="1" d="M400 260 H600 V340 H400 Z" style="--d:0.7s;--t:1s"/><path class="ln-g dr" pathLength="1" d="M440 260 V340 M560 260 V340" style="--d:1.3s;--t:0.5s"/><path class="ln-a dr" pathLength="1" d="M455 260 Q500 196 545 260" style="--d:1.5s;--t:0.6s"/><g class="fi" style="--d:1.9s"><circle class="cell" cx="500" cy="236" r="16"/></g><path class="ln-a dr" pathLength="1" d="M500 188 V138 M462 200 L434 166 M538 200 L566 166 M444 228 L404 214 M556 228 L596 214" style="--d:2.0s;--t:0.7s"/><path class="ln-a dr" pathLength="1" d="M600 300 H1000" style="--d:2.2s;--t:0.8s"/></svg><p class="ichap fi" style="--d:.2s">第一個產業・硬體</p><p class="icap fi" style="--d:.4s">賣到全世界的 chipLED，年營收 4,200 萬美元。</p><p class="isub fi" style="--d:1.2s">2018 · 光寶科技 · 海外產品經理</p>`},
