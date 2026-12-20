@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>客製需求快速交付｜Liz 作品集個案</title><style>
+<title>客戶需求快速做到驗證環境可用｜Liz 作品集個案</title><style>
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:#1d2433;background:#f6f8fb;line-height:1.7}
 main{max-width:1040px;margin:0 auto;padding:40px 24px 80px}
@@ -11,7 +11,7 @@ main{max-width:1040px;margin:0 auto;padding:40px 24px 80px}
 .note{font-size:13px;color:#a9bfd4;margin:0}
 section{background:#fff;border:1px solid #e3e8ef;border-radius:14px;padding:24px 28px;margin:18px 0}
 h2{font-size:20px;margin:0 0 12px;color:#0f2a44}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:none;border:none;padding:0;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:none;border:none;padding:0;margin:0}
 .kpi{background:#fff;border:1px solid #e3e8ef;border-radius:14px;padding:16px}
 .kpi b{display:block;font-size:24px;color:#1574c4}
 .kpi span{font-size:13px;color:#5a6577}
@@ -75,14 +75,13 @@ th,td{border-bottom-color:#c8ced8}
 <body><main>
 <header class="hero">
   <p class="eyebrow">作品集・個案</p>
-  <h1>把客戶的客製需求，用 AI 快速做到可以試用</h1>
+  <h1>專案：把客戶的需求，用 AI 快速做到驗證環境可以使用</h1>
   <p class="lead">我是這個專案的產品經理，也親手用 AI 做出原型。需求、規則和紅線由我定，程式由 AI 寫，最後由我驗證、放行。我想驗證的是一件事：客製需求能不能從「每次重做」變成一套可以重複的流程。</p>
   <p class="note">這份個案刻意只寫到方法的層次：公司、客戶、產品和功能細節都不寫，數字只寫大概，畫面一律用 low-fi 示意。</p>
 </header>
 
 <section class="kpis">
   <div class="kpi"><b>約 1 小時</b><span>簡單需求<br>做到可以使用</span></div>
-  <div class="kpi"><b>不到 1 天</b><span>一般需求<br>做到開給客戶試用</span></div>
   <div class="kpi"><b>數小時</b><span>規則複雜的需求<br>做到可以使用</span></div>
   <div class="kpi"><b>10 支</b><span>服務逐一實測<br>每支都留操作紀錄</span></div>
 </section>
@@ -104,7 +103,7 @@ th,td{border-bottom-color:#c8ced8}
     <li><b>先定紅線</b><span>分級接上系統：從只讀，做到寫入前先試跑。寫入只開一條路、一定先試跑再確認、不碰刪除。</span></li>
     <li><b>挑題目</b><span>選幾種不同型態的真實需求當題目，從只讀、試算到會寫入資料，並先定好成功標準。</span></li>
     <li><b>簡化介面</b><span>覺得資訊太多，要求整個重想，前後改了好幾版，最後只留「今天有沒有要你處理的事」。</span></li>
-    <li><b>交付實驗</b><span>用三種複雜度的需求，實測「一天內做到可以試用」做不做得到。我同時當需求方和 PM，用接近真實的資料抓 AI 判錯的地方。</span></li>
+    <li><b>交付實驗</b><span>用三種複雜度的需求，實測各要多久才能在驗證環境做到可以使用。我同時當需求方和 PM，用接近真實的資料抓 AI 判錯的地方。</span></li>
     <li><b>留下證據</b><span>每支服務都實際操作一遍並留紀錄，整理成使用者操作手冊。</span></li>
     <li><b>提案</b><span>給管理層的方向提案。每個數字附來源，沒實測過的一律標「待量測」。</span></li>
     <li><b>架構與選型</b><span>用對照實驗決定技術方向，不靠開會爭論。</span></li>
@@ -168,7 +167,7 @@ th,td{border-bottom-color:#c8ced8}
     </tbody>
   </table>
   <div class="callout">
-    <p><b>最重要的一課：</b>有一支服務的 AI 測試全部通過，但我換成接近真實的資料一跑，就發現邊界情況算錯了。<b>AI 自己的測試抓不到，人用真資料實測才抓得到。</b>之後我把「PM 實測」固定寫進流程，沒過就退回 AI。</p>
+    <p><b>最重要的一課：</b>界定需求的同時，就要定義驗證機制，才知道交付的邊界。有一支服務的 AI 測試全部通過，但我換成接近真實的資料一跑，就發現邊界情況算錯了。<b>AI 自己的測試抓不到，人用真資料實測才抓得到。</b>之後我把「PM 實測」固定寫進流程，沒過就退回 AI。</p>
     <p><b>只有人能判斷的事：</b>需求自相矛盾時怎麼取捨、業務上的定義怎麼訂、授權和成本值不值得、要不要分階段做。</p>
     <p><b>誠實的地方：</b>我請 AI 用技術主管的角度審這份紀錄，它指出我把成果講得太滿、幾個數字的算法混在一起。我照著改了。</p>
   </div>
