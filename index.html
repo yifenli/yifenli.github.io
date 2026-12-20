@@ -306,6 +306,7 @@ footer{border-top:0}
 #cases .feat+.feat{margin-top:30px}
 .fitband .tool{max-width:960px;border-radius:24px}
 .fitnote{margin-top:6px}
+.samplenote{margin:0 0 8px;color:var(--skyink);font-weight:500}
 td small{display:block;color:var(--soft);margin-top:4px}
 @media(max-width:760px){.xpanel dl{grid-template-columns:1fr;gap:2px}.xpanel dd{margin-bottom:8px}}
 
@@ -509,10 +510,12 @@ h1,h2,h3,p,li,dd{text-wrap:pretty}
     <section class="tool" id="fit" aria-labelledby="fitH">
     <h2 id="fitH" data-t="fitH">Does this spec fit your role?</h2>
     <label for="jd" data-t="fitL">Paste a job description.</label>
-    <textarea id="jd" rows="6"></textarea>
+    <p class="small samplenote" id="sampleNote" data-t="sampN">This is a made-up sample job description, checked below. Replace it with yours.</p>
+    <textarea id="jd" rows="8"></textarea>
     <div class="row">
       <button class="main" id="run" type="button" data-t="run">Check fit</button>
       <button id="clear" type="button" data-t="clr">Clear</button>
+      <button id="sampleBtn" type="button" data-t="sampB">Show the sample</button>
     </div>
     <p class="small fitnote" data-t="fitN">This is a keyword match with checks for years, team size, language and industry. It can be wrong, so read the evidence column.</p>
     <p class="small" style="margin-top:4px"><span data-t="priv">The basic check runs in your browser and sends nothing.</span></p>
@@ -561,7 +564,7 @@ en:{navname:'Liz Li',fLab:'Case 4 · Prototype and validate',fH:'Project: turn a
  aLab:'Case 1 · Applied AI',aH:'How do you know an AI-made schedule is good enough?',aP:'AI drafts a full month of shifts within labor law and employee preferences, and the manager accepts or rejects each suggestion. We chose to judge quality by how much managers still had to edit.',aLb:'Still open',aL:'Managers still edit part of each draft. Next is sorting those edits: missing rules, preferences to tune, or calls that should stay human.',aH2:'AI shift scheduling · full case',
  lLab:'Case 2 · Applied AI',lH:'When AI writes in a voice users don\'t recognize',lP:'A beta LLM feature summarized care records for non-technical care staff. Its writing style didn\'t match how they normally describe their work, so we gave two versions and let each person pick.',lLb:'What the number means',lL:'43% counts customers who tried it at least once. Today I\'d also track who kept using it.',
  fitN:'This is a keyword match with checks for years, team size, language and industry. It can be wrong, so read the evidence column.',
- fitH:'Check against your job description',fitL:'Paste the requirement lines from a job description.',run:'Check',clr:'Clear',
+ fitH:'Check against your job description',fitL:'Paste the requirement lines from a job description.',sampN:'This is a made-up sample job description, checked below. Replace it with yours.',sampB:'Show the sample',run:'Check',clr:'Clear',
  priv:'The basic check runs in your browser and sends nothing.',
  th1:'Requirement',th2:'Evidence',th3:'Status',ai:'Closer read by Claude',aiN:'Sends the job description to Claude for analysis, using your own Claude account.',
  rH:'Results that held up',cH:'Career release notes',now:'now',more:'More',
@@ -582,7 +585,7 @@ zh:{navname:'李奕芬 Liz',fLab:'案例 4・原型驗證',fH:'專案：把客�
  aLab:'案例 1・應用 AI',aH:'AI 排出來的班表，怎樣才算夠好？',aP:'AI 在符合法規、照顧員工偏好的前提下排出整月班表，每個建議都由店長決定採不採用。我們決定用「店長還要改多少」來判斷品質。',aLb:'還沒解的問題',aL:'店長每一版還是要改一些。下一步是把這些修改分類：缺的規則、要調的偏好，還是應該留給人的判斷。',aH2:'AI 智慧排班・完整案例',
  lLab:'案例 2・應用 AI',lH:'AI 寫的紀錄，不像照護人員會說的話',lP:'beta LLM 功能幫非技術背景的照護人員把照護紀錄寫成摘要。它的寫法和照護人員平常的敘述方式不一樣，所以我們改成產出兩種版本，讓使用者自己選。',lLb:'這個數字的意思',lL:'43% 算的是用過至少一次的客戶。現在的我，會再追蹤有多少人持續使用。',
  fitN:'這是關鍵字比對，會檢查年資、團隊人數、語言和產業，但仍可能判斷錯，請以「證據」欄為準。',
- fitH:'用你的職缺描述比對',fitL:'貼上職缺描述裡的條件。',run:'開始比對',clr:'清除',
+ fitH:'用你的職缺描述比對',fitL:'貼上職缺描述裡的條件。',sampN:'下面是一份虛構的範例職缺和比對結果。換成你的職缺描述，就能比對。',sampB:'看範例',run:'開始比對',clr:'清除',
  priv:'基本比對在你的瀏覽器裡進行，不會送出資料。',
  th1:'需求',th2:'證據',th3:'狀態',ai:'讓 Claude 細讀',aiN:'會把職缺描述送給 Claude 分析，用的是你自己的 Claude 帳號。',
  rH:'上線後站得住的成果',cH:'職涯版本紀錄',now:'現在',more:'更多',
@@ -830,6 +833,8 @@ const QUAL=[
 const rank={fact:2,rel:1,gap:0};
 const judge=(r,best)=>{let k=best>=2?'fact':best===1?'rel':'gap',note=null;for(const q of QUAL){const x=q(r);if(x&&rank[x.k]<rank[k]){k=x.k;note=x.n}else if(x&&!note)note=x.n}return {k,note}};
 const score=r=>RX.map(e=>({e,n:e.rx.reduce((a,x)=>a+(x.test(r)?1:0),0)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n);
+const SAMPLE={en:"Senior Product Manager, AI Platform (sample)\n- 5+ years of B2B SaaS product management\n- Shipped LLM or AI features that non-technical users adopt\n- Define success metrics and drive adoption of new product versions\n- Lead cross-functional teams of engineers and designers\n- Hands-on SQL and data analysis\n- Fluent in English and Mandarin\n- Manage a product team of 15+ people\n- Experience in fintech or payments",zh:"資深產品經理，AI 平台（範例）\n- 5 年以上 B2B SaaS 產品管理經驗\n- 推出過讓非技術使用者願意用的 LLM 或 AI 功能\n- 定義成功指標，推動新版本的導入和採用\n- 帶領工程師和設計師組成的跨職能團隊\n- 能自己寫 SQL、做數據分析\n- 中文和英文都要流利，能和海外團隊溝通\n- 帶領 15 人以上的產品團隊\n- 有金融或支付產業的產品經驗"};let isSample=false;
+const showSample=()=>{$('jd').value=SAMPLE[lang];isSample=true;$('sampleNote').hidden=false};
 const run=()=>{
  const w=T[lang],i=li();
  const R=reqs($('jd').value);
@@ -846,14 +851,16 @@ const run=()=>{
 };
 const setLang=l=>{
  lang=l;try{localStorage.setItem('lang',l)}catch(e){}
- drawStatic();run();
+ drawStatic();if(isSample)showSample();run();
 };
 $('lang').addEventListener('click',()=>setLang(lang==='zh'?'en':'zh'));
 $('run').addEventListener('click',run);
-$('clear').addEventListener('click',()=>{$('jd').value='';run();$('jd').focus()});
+$('clear').addEventListener('click',()=>{$('jd').value='';isSample=false;$('sampleNote').hidden=true;run();$('jd').focus()});
+$('sampleBtn').addEventListener('click',()=>{showSample();run()});
+$('jd').addEventListener('input',()=>{if(isSample){isSample=false;$('sampleNote').hidden=true}});
 $('goFit').addEventListener('click',e=>{e.preventDefault();$('fit').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setTimeout(()=>$('jd').focus({preventScroll:true}),400)});
 
-drawStatic();run();
+drawStatic();if(!$('jd').value.trim())showSample();run();
 
 /* optional closer read with Claude, for viewers who have it */
 window.claude?.use?.('sample').then(sample=>{
