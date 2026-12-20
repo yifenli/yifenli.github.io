@@ -908,7 +908,7 @@ let iIdx=0,iElapsed=0,iPaused=false,iTimer=null,iLast=0,iOpen=false,iEnded=false
 /* Analytics. Events collect in window.lizEvents. When PH.key holds a PostHog project key AND the site runs on its own host,
    posthog/array.js (posthog-js 1.457.10, self-hosted) loads and sends them. On claude.ai the key stays empty: the page cannot send data out there.
    Privacy: no cookies or storage (memory only), no person profiles, no autocapture, no session recording. */
-const PH={key:'',host:'https://us.i.posthog.com'};
+const PH={key:'phc_nJRM6oYFSdYS3QKZ8E8L4FUES8h32C8EyduBynF5b5eK',host:'https://us.i.posthog.com'};
 let phReady=false;
 const track=(name,data={})=>{const ev=Object.assign({name,t:Date.now(),lang},data);try{(window.lizEvents=window.lizEvents||[]).push(ev)}catch(e){}
  if(phReady){try{const{name:n,t,...props}=ev;window.posthog.capture(n,props)}catch(e){}}};
