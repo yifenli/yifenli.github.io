@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客製需求快速交付｜Liz 作品集個案</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:#1d2433;background:#f6f8fb;line-height:1.7}
+main{max-width:1040px;margin:0 auto;padding:40px 24px 80px}
+.hero{background:#0f2a44;color:#fff;border-radius:16px;padding:36px 36px 28px;margin-bottom:24px}
+.hero h1{font-size:28px;line-height:1.35;margin:6px 0 14px}
+.eyebrow{margin:0;color:#8cc8f2;font-size:14px;letter-spacing:.04em}
+.lead{font-size:17px;margin:0 0 12px;color:#e6eef7}
+.note{font-size:13px;color:#a9bfd4;margin:0}
+section{background:#fff;border:1px solid #e3e8ef;border-radius:14px;padding:24px 28px;margin:18px 0}
+h2{font-size:20px;margin:0 0 12px;color:#0f2a44}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:none;border:none;padding:0;margin:0}
+.kpi{background:#fff;border:1px solid #e3e8ef;border-radius:14px;padding:16px}
+.kpi b{display:block;font-size:24px;color:#1574c4}
+.kpi span{font-size:13px;color:#5a6577}
+.small{font-size:13px;color:#5a6577}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 14px}
+th,td{border-bottom:1px solid #e9edf3;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:600}
+.callout{background:#f0f7ff;border-left:4px solid #1574c4;border-radius:8px;padding:12px 16px;margin:12px 0}
+.callout p{margin:6px 0}
+.flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin:12px 0}.flow div{flex:1;min-width:160px;background:#f0f7ff;border:1px solid #cfe3f7;border-radius:10px;padding:12px;font-weight:600;color:#0f2a44}.flow small{display:block;font-weight:400;color:#5a6577;margin-top:4px}.flow span{align-self:center;color:#1574c4;font-weight:700}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #e9edf3}
+.steps li:last-child{border-bottom:0}
+.steps b{color:#0f2a44}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+figure{margin:0}
+.lf{background:#f3f5f8;border:1px solid #dfe5ec;border-radius:10px;padding:10px}
+.lf svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:#5a6577;margin-top:6px}
+.bx{fill:#fff;stroke:#c3ccd7;stroke-width:1.5}
+.ln{fill:#dde3ea}.ink{fill:#8592a3}.ac{fill:#1574c4}.pk{fill:#ff5c8a}.ok{fill:#2fa36b}
+.lf text{font-size:11px;fill:#5a6577;font-family:inherit}
+.grow{transform-box:fill-box;transform-origin:left center;animation:grow 1.2s ease-out both}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .5s ease-out both}
+.slide{animation:slide .9s ease-out both}
+.blink{animation:blink 2s ease-in-out infinite}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes slide{from{transform:translateX(120px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.grow,.pop,.slide,.blink{animation:none}}
+@media (max-width:760px){.kpis,.gallery{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr}.steps li{grid-template-columns:1fr;gap:2px}.hero h1{font-size:22px}}
+@media print{section{break-inside:avoid}}
+
+/* neumorphism layer */
+:root{--bg:#E0E5EC;--ink:#31344B;--soft:#4A5266;--acc:#6C5CE7;--acct:#5a4bd6;--dk:#B8B9BE;--lt:#FFFFFF;--raise:6px 6px 12px var(--dk),-6px -6px 12px var(--lt);--inset:inset 4px 4px 8px var(--dk),inset -4px -4px 8px var(--lt)}
+body{background:var(--bg);color:var(--ink)}
+.hero{background:var(--bg);color:var(--ink);border-radius:24px;box-shadow:var(--raise)}
+.eyebrow{color:var(--acct)}
+.lead{color:var(--ink)}
+.note,.small,.kpi span{color:var(--soft)}
+section{background:var(--bg);border:0;border-radius:22px;box-shadow:var(--raise)}
+h2{color:var(--ink)}
+.kpis{background:none;box-shadow:none}
+.kpi{background:var(--bg);border:0;border-radius:18px;box-shadow:var(--raise)}
+.kpi b{color:var(--acct)}
+th{background:#d5dbe4}
+th,td{border-bottom-color:#c8ced8}
+.callout{background:var(--bg);border-left:4px solid var(--acc);border-radius:14px;box-shadow:var(--inset)}
+.flow div{background:var(--bg);border:0;border-radius:14px;box-shadow:var(--raise);color:var(--ink)}
+.flow small{color:var(--soft)}
+.flow span{color:var(--acct)}
+.steps li{border-bottom-color:#c8ced8}
+.steps b{color:var(--ink)}
+.lf{background:var(--bg);border:0;border-radius:16px;box-shadow:var(--inset)}
+.bx{fill:var(--bg);stroke:#c3cad5}
+.ln{fill:#c3cad5}.ink{fill:#7d8496}.ac{fill:var(--acc)}.pk{fill:#b9b1f3}.ok{fill:#4A5266}
+.lf text{fill:var(--soft)}
+.sw{display:none}
+</style></head>
+<body><main>
+<header class="hero">
+  <p class="eyebrow">作品集・個案</p>
+  <h1>把客戶的客製需求，用 AI 快速做到可以試用</h1>
+  <p class="lead">我是這個專案的產品經理，也親手用 AI 做出原型。需求、規則和紅線由我定，程式由 AI 寫，最後由我驗證、放行。我想驗證的是一件事：客製需求能不能從「每次重做」變成一套可以重複的流程。</p>
+  <p class="note">這份個案刻意只寫到方法的層次：公司、客戶、產品和功能細節都不寫，數字只寫大概，畫面一律用 low-fi 示意。</p>
+</header>
+
+<section class="kpis">
+  <div class="kpi"><b>約 1 小時</b><span>簡單需求<br>做到可以使用</span></div>
+  <div class="kpi"><b>不到 1 天</b><span>一般需求<br>做到開給客戶試用</span></div>
+  <div class="kpi"><b>數小時</b><span>規則複雜的需求<br>做到可以使用</span></div>
+  <div class="kpi"><b>10 支</b><span>服務逐一實測<br>每支都留操作紀錄</span></div>
+</section>
+<p class="small">說明：計時只算到「可以讓客戶試用」，之後的驗收不在內。</p>
+
+<section>
+  <h2>1. 問題</h2>
+  <ul>
+    <li>每家客戶都有自己的規則，標準功能接不住，過去只能走客製，貴又慢。</li>
+    <li>我的假設：AI 把寫程式的成本壓低了。只要需求和規則講清楚，客製就能變成可以重複提供的服務。</li>
+    <li>要驗證的是這條流程：</li>
+  </ul>
+  <div class="flow"><div>確認需求<br><small>人把規則講清楚</small></div><span>→</span><div>AI 找解法並做出來<br><small>先寫測試再寫程式</small></div><span>→</span><div>內部先試<br><small>用接近真實的資料</small></div><span>→</span><div>開給指定客戶<br><small>人確認後才放行</small></div></div>
+</section>
+
+<section>
+  <h2>2. 我做了什麼</h2>
+  <ul class="steps">
+    <li><b>先定紅線</b><span>分級接上系統：從只讀，做到寫入前先試跑。寫入只開一條路、一定先試跑再確認、不碰刪除。</span></li>
+    <li><b>挑題目</b><span>選幾種不同型態的真實需求當題目，從只讀、試算到會寫入資料，並先定好成功標準。</span></li>
+    <li><b>簡化介面</b><span>覺得資訊太多，要求整個重想，前後改了好幾版，最後只留「今天有沒有要你處理的事」。</span></li>
+    <li><b>交付實驗</b><span>用三種複雜度的需求，實測「一天內做到可以試用」做不做得到。我同時當需求方和 PM，用接近真實的資料抓 AI 判錯的地方。</span></li>
+    <li><b>留下證據</b><span>每支服務都實際操作一遍並留紀錄，整理成使用者操作手冊。</span></li>
+    <li><b>提案</b><span>給管理層的方向提案。每個數字附來源，沒實測過的一律標「待量測」。</span></li>
+    <li><b>架構與選型</b><span>用對照實驗決定技術方向，不靠開會爭論。</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>3. 原型長什麼樣（low-fi 示意）</h2>
+  <div class="gallery">
+    <figure><div class="lf"><svg viewBox="0 0 300 190" aria-hidden="true">
+      <rect x="6" y="6" width="288" height="178" rx="8" class="bx"/>
+      <rect x="20" y="20" width="110" height="10" rx="3" class="ink"/>
+      <g class="pop" style="animation-delay:.2s"><rect x="20" y="44" width="260" height="36" rx="6" class="bx"/><circle cx="36" cy="62" r="5" class="pk blink"/><rect x="50" y="57" width="130" height="9" rx="3" class="ln"/><rect x="226" y="53" width="44" height="18" rx="5" class="ac"/></g>
+      <g class="pop" style="animation-delay:.5s"><rect x="20" y="88" width="260" height="36" rx="6" class="bx"/><circle cx="36" cy="106" r="5" class="ink"/><rect x="50" y="101" width="150" height="9" rx="3" class="ln"/><rect x="226" y="97" width="44" height="18" rx="5" class="ln"/></g>
+      <g class="pop" style="animation-delay:.8s"><rect x="20" y="132" width="260" height="36" rx="6" class="bx"/><circle cx="36" cy="150" r="5" class="ok"/><rect x="50" y="145" width="110" height="9" rx="3" class="ln"/><text x="226" y="154">完成</text></g>
+    </svg></div><figcaption>使用者端：打開只看到今天要處理的事，其他都收起來。</figcaption></figure>
+
+    <figure><div class="lf"><svg viewBox="0 0 300 190" aria-hidden="true">
+      <rect x="6" y="6" width="288" height="178" rx="8" class="bx"/>
+      <text x="18" y="28">收到</text><text x="88" y="28">做出來</text><text x="158" y="28">內部試</text><text x="228" y="28">開給客戶</text>
+      <rect x="16" y="36" width="62" height="140" rx="5" class="ln" opacity=".45"/><rect x="86" y="36" width="62" height="140" rx="5" class="ln" opacity=".45"/><rect x="156" y="36" width="62" height="140" rx="5" class="ln" opacity=".45"/><rect x="226" y="36" width="62" height="140" rx="5" class="ln" opacity=".45"/>
+      <rect x="22" y="44" width="50" height="26" rx="4" class="bx"/><rect x="22" y="76" width="50" height="26" rx="4" class="bx"/>
+      <rect x="92" y="44" width="50" height="26" rx="4" class="bx"/><rect x="132" y="48" width="6" height="6" rx="3" class="pk blink"/>
+      <g class="slide" style="animation-delay:.6s"><rect x="162" y="44" width="50" height="26" rx="4" class="bx"/><rect x="168" y="54" width="30" height="6" rx="3" class="ac"/></g>
+      <rect x="232" y="44" width="50" height="26" rx="4" class="bx"/><rect x="232" y="76" width="50" height="26" rx="4" class="bx"/><rect x="232" y="108" width="50" height="26" rx="4" class="bx"/>
+    </svg></div><figcaption>內部看板：哪個需求卡在哪一步、卡了多久，一眼看出來。</figcaption></figure>
+
+    <figure><div class="lf"><svg viewBox="0 0 300 190" aria-hidden="true">
+      <rect x="6" y="6" width="288" height="178" rx="8" class="bx"/>
+      <rect x="20" y="20" width="40" height="8" rx="3" class="ln"/><rect x="70" y="16" width="210" height="16" rx="4" class="bx"/>
+      <rect x="20" y="44" width="40" height="8" rx="3" class="ln"/><rect x="70" y="40" width="210" height="16" rx="4" class="bx"/>
+      <text x="20" y="78">試算預覽</text>
+      <rect x="20" y="86" width="260" height="9" rx="3" class="ln grow" style="animation-delay:.3s"/>
+      <rect x="20" y="101" width="220" height="9" rx="3" class="ln grow" style="animation-delay:.6s"/>
+      <rect x="20" y="116" width="250" height="9" rx="3" class="pk grow" style="animation-delay:.9s"/>
+      <rect x="20" y="131" width="180" height="9" rx="3" class="ln grow" style="animation-delay:1.2s"/>
+      <rect x="20" y="152" width="70" height="22" rx="6" class="bx"/><text x="38" y="167">返回</text>
+      <g class="pop" style="animation-delay:1.8s"><rect x="196" y="152" width="84" height="22" rx="6" class="ac"/><text x="214" y="167" style="fill:#fff">確認寫入</text></g>
+    </svg></div><figcaption>會改到資料的服務：先試算給人看，人按確認才寫入，寫完再讀回來核對。</figcaption></figure>
+
+    <figure><div class="lf"><svg viewBox="0 0 300 190" aria-hidden="true">
+      <rect x="6" y="6" width="288" height="178" rx="8" class="bx"/>
+      <rect x="6" y="6" width="288" height="22" rx="8" class="ln"/>
+      <rect x="18" y="40" width="60" height="132" rx="4" class="ln" opacity=".6"/>
+      <rect x="90" y="40" width="100" height="10" rx="3" class="ln"/><rect x="90" y="58" width="90" height="10" rx="3" class="ln"/><rect x="90" y="76" width="96" height="10" rx="3" class="ln"/>
+      <g class="slide" style="animation-delay:.4s"><rect x="196" y="28" width="98" height="156" class="bx"/><rect x="206" y="40" width="60" height="9" rx="3" class="ac"/><rect x="206" y="60" width="78" height="22" rx="4" class="bx"/><rect x="206" y="88" width="78" height="22" rx="4" class="bx"/><rect x="206" y="116" width="78" height="22" rx="4" class="bx"/></g>
+    </svg></div><figcaption>嵌在使用者原本的系統裡：點開側邊面板就能用，不用學新系統。</figcaption></figure>
+  </div>
+  <p class="small">這裡只畫出概念，不放真實畫面。</p>
+</section>
+
+<section>
+  <h2>4. 人和 AI 怎麼分工</h2>
+  <table>
+    <thead><tr><th>步驟</th><th>人</th><th>AI</th></tr></thead>
+    <tbody>
+      <tr><td>聽需求</td><td>貼上原文、標出矛盾，用選項回答問題。</td><td>拆成不確定的問題，每題附建議。</td></tr>
+      <tr><td>查現況</td><td>決定能不能用某個做法、要不要另外申請授權。</td><td>只讀現有系統，回報實際做法與風險。</td></tr>
+      <tr><td>做出來</td><td>在紅線前同意或拒絕。</td><td>先寫測試再寫程式；寫入只開一條路。</td></tr>
+      <tr><td>試用與放行</td><td>用接近真實的資料實測，確認後才開給客戶。</td><td>修正、補測試、留下紀錄。</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <p><b>最重要的一課：</b>有一支服務的 AI 測試全部通過，但我換成接近真實的資料一跑，就發現邊界情況算錯了。<b>AI 自己的測試抓不到，人用真資料實測才抓得到。</b>之後我把「PM 實測」固定寫進流程，沒過就退回 AI。</p>
+    <p><b>只有人能判斷的事：</b>需求自相矛盾時怎麼取捨、業務上的定義怎麼訂、授權和成本值不值得、要不要分階段做。</p>
+    <p><b>誠實的地方：</b>我請 AI 用技術主管的角度審這份紀錄，它指出我把成果講得太滿、幾個數字的算法混在一起。我照著改了。</p>
+  </div>
+  <table>
+    <thead><tr><th>需求型態</th><th>需求到可試用</th><th>怎麼驗證</th></tr></thead>
+    <tbody>
+      <tr><td>只讀、產出報表或檔案</td><td>約 1 小時</td><td>只讀實際跑一次，核對結果</td></tr>
+      <tr><td>試算，不儲存</td><td>約 1 小時</td><td>在使用者實際操作的畫面上驗證</td></tr>
+      <tr><td>會寫入資料、規則複雜</td><td>數小時（估算）</td><td>先只讀驗證，之後真的寫入並讀回核對</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. 架構原則</h2>
+  <ul>
+    <li>使用者在原本的系統裡點開就能用，不用學新系統。</li>
+    <li>只用既有的資料和接口，不另外蓋一套資料。</li>
+    <li>安全檢查集中在一層：允許清單、寫入開關、個資過濾、擋重複送出。</li>
+    <li>寫入一律走「試跑 → 人確認 → 寫入 → 讀回確認」。</li>
+  </ul>
+  <div class="flow"><div>使用者原本的系統<br><small>點開側邊面板</small></div><span>→</span><div>安全檢查層<br><small>允許清單、寫入開關、個資過濾</small></div><span>→</span><div>既有資料與接口<br><small>不另外蓋資料</small></div></div>
+</section>
+
+<section>
+  <h2>6. 技術選型：用實驗代替爭論</h2>
+  <p>要不要換成現成的工作流工具，我沒有開會爭論，而是請 AI 拿兩種型態的服務各做一版，跟原本的寫法逐項比較：改一個步驟要動多少地方、安全檢查會不會變弱、失敗能不能重試、部署成本、團隊會不會用。</p>
+  <table>
+    <thead><tr><th>情境</th><th>結論</th><th>理由</th></tr></thead>
+    <tbody>
+      <tr><td>要人確認、會寫入的服務</td><td>值得換</td><td>暫停等人確認、出錯後重跑不重複，原寫法要自己做，工具本來就有。</td></tr>
+      <tr><td>只算、不寫入的服務</td><td>單做這一支不值得</td><td>用不到工具的強項，改動反而更多。</td></tr>
+      <tr><td>兩種一起考慮</td><td>可行，先用在試驗</td><td>最大的風險是同一套邏輯存在兩份，而不是工具本身。</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>7. 推廣、商業模式與定價</h2>
+  <div class="gallery">
+    <div>
+      <p>給管理層的方向提案，前後改了十版左右，結構是：</p>
+      <ol>
+        <li>為什麼是現在：AI 把客製的成本壓低了</li>
+        <li>它是什麼：使用者在原本的系統裡就能打開自己的服務</li>
+        <li>怎麼運作：人負責判斷，AI 負責動手</li>
+        <li>哪些交給 AI、哪些一定要人</li>
+        <li>三個特色：交付快、專屬於客戶、不重複開發</li>
+        <li>實戰案例：就是上面三種型態的需求</li>
+        <li>定價：提出幾種收費方式給管理層討論</li>
+        <li>回收：做一次、能重複提供給很多客戶，並定好上線後要追蹤的數字</li>
+      </ol>
+      <p class="small">每一頁都附資料來源；沒實測過的數字一律標「待量測」。具體的定價方案和金額不放。</p>
+      <p>同時幫這個服務取名、做標誌，並做了一支不到一分鐘的行銷短片。短片用程式逐格產生，畫面是示意重畫，不含客戶資料。</p>
+    </div>
+    <figure><div class="lf"><svg viewBox="0 0 300 190" aria-hidden="true">
+      <rect x="6" y="6" width="288" height="178" rx="8" class="bx"/>
+      <g class="pop" style="animation-delay:.2s"><rect x="18" y="20" width="82" height="60" rx="5" class="bx"/><rect x="28" y="32" width="50" height="8" rx="3" class="ink"/><rect x="28" y="48" width="62" height="6" rx="3" class="ln"/><rect x="28" y="60" width="40" height="6" rx="3" class="ln"/></g>
+      <g class="pop" style="animation-delay:.6s"><rect x="109" y="20" width="82" height="60" rx="5" class="bx"/><rect x="119" y="30" width="62" height="40" rx="4" class="ln"/><rect x="150" y="36" width="26" height="28" class="ac" opacity=".7"/></g>
+      <g class="pop" style="animation-delay:1s"><rect x="200" y="20" width="82" height="60" rx="5" class="bx"/><circle cx="241" cy="44" r="12" class="pk"/><rect x="220" y="62" width="42" height="6" rx="3" class="ink"/></g>
+      <rect x="18" y="98" width="264" height="6" rx="3" class="ln"/>
+      <rect x="18" y="98" width="264" height="6" rx="3" class="ac grow" style="animation-duration:3s"/>
+      <text x="18" y="128">提案</text><text x="18" y="146" style="fill:#8592a3">為什麼現在 → 是什麼 → 怎麼運作</text>
+      <text x="18" y="168">定價與回收</text><rect x="100" y="160" width="60" height="9" rx="3" class="ln"/><rect x="168" y="160" width="44" height="9" rx="3" class="ln"/><rect x="220" y="160" width="62" height="9" rx="3" class="ln"/>
+    </svg></div><figcaption>行銷短片的分鏡和提案結構示意。</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>8. 我怎麼讓 AI 穩定地做這件事</h2>
+  <ul>
+    <li><b>做成固定流程：</b>「新增一支服務」寫成 AI 的固定步驟，下次照同一套做。</li>
+    <li><b>獨立審查員：</b>放行前，先讓另一個 AI 只負責檢查紅線，它只回報、不改檔、不簽核。</li>
+    <li><b>狀態檔接力：</b>每個子題一份狀態檔，記決策、待決和下一步，換一個新對話也能接著做。</li>
+    <li><b>經驗彙整：</b>每做完一支服務，就把踩過的雷寫下來，讓後面的設計直接用。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>9. 這份個案怎麼寫的</h2>
+  <ul class="small">
+    <li>不寫公司、客戶、產品和同事名稱，也不寫具體是什麼功能或規則。</li>
+    <li>不放真實畫面截圖、內部網址或系統細節，畫面都用 low-fi 示意。</li>
+    <li>數字只寫大概的範圍；具體定價、營收、客戶數這類營運數字不放。</li>
+  </ul>
+</section>
+</main></body></html>

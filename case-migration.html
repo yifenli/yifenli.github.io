@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retiring a version customers still rely on | Liz Li case</title>
+<style>
+:root{--bg:#E0E5EC;--ink:#31344B;--soft:#4A5266;--acc:#6C5CE7;--acct:#5a4bd6;--line:#c8ced8;--dk:#B8B9BE;--lt:#FFFFFF;--raise:6px 6px 12px var(--dk),-6px -6px 12px var(--lt);--inset:inset 4px 4px 8px var(--dk),inset -4px -4px 8px var(--lt)}
+@media (prefers-color-scheme:dark){:root{--bg:#2a2f3a;--ink:#e6e8ee;--soft:#aab1c2;--acct:#b3a8ff;--line:#3a4050;--dk:#1f232b;--lt:#353b49}}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hanken Grotesk","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
+main{max-width:980px;margin:0 auto;padding:32px 22px 72px}
+.bar{display:flex;justify-content:flex-end;margin-bottom:14px}
+button{font:inherit;color:var(--ink);background:var(--bg);border:0;border-radius:12px;padding:8px 16px;box-shadow:var(--raise);cursor:pointer}
+button:active{box-shadow:var(--inset)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hero,section{background:var(--bg);border-radius:22px;box-shadow:var(--raise);padding:26px 28px;margin:0 0 20px}
+.eyebrow{margin:0;color:var(--acct);font-size:14px;font-weight:600;letter-spacing:.03em}
+h1{font-size:clamp(24px,3.4vw,32px);line-height:1.3;margin:8px 0 12px}
+h2{font-size:20px;margin:0 0 10px;line-height:1.35}
+p{margin:0 0 10px}
+.small{font-size:14px;color:var(--soft)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 4px}
+.kpi{border-radius:16px;box-shadow:var(--inset);padding:14px 16px}
+.kpi b{display:block;font-size:24px;color:var(--acct);font-weight:600;line-height:1.2}
+.kpi span{font-size:14px;color:var(--soft)}
+.opt{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0}
+.opt div{border-radius:16px;box-shadow:var(--inset);padding:14px 16px}
+.opt b{display:block;margin-bottom:4px}
+.opt .pick{box-shadow:var(--raise);outline:2px solid var(--acc);outline-offset:-2px}
+ol.dec{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ol.dec li{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start}
+ol.dec .n{width:34px;height:34px;border-radius:50%;box-shadow:var(--raise);display:grid;place-items:center;font-weight:600;color:var(--acct)}
+ol.dec b{display:block}
+.chart{border-radius:16px;box-shadow:var(--inset);padding:14px 10px 6px}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font-size:12px;fill:var(--soft);font-family:inherit}
+.ax{stroke:var(--line);stroke-width:1}
+.goal{stroke:var(--soft);stroke-width:1.2;stroke-dasharray:5 5}
+.lineA{fill:none;stroke:var(--acc);stroke-width:3}
+.gapline{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:3 5;opacity:.7}
+.dot{fill:var(--acc)}
+.callout{border-left:4px solid var(--acc);border-radius:14px;box-shadow:var(--inset);padding:12px 16px;margin:12px 0}
+ul{margin:6px 0 10px;padding-left:20px}
+li{margin:4px 0}
+@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}.opt{grid-template-columns:1fr}.hero,section{padding:20px}}
+@media (prefers-reduced-motion:no-preference){.lineA{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.6s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+[hidden]{display:none!important}
+</style></head>
+<body><main>
+<div class="bar"><button id="lang" type="button">中文</button></div>
+
+<!-- English -->
+<div data-l="en">
+<header class="hero">
+  <p class="eyebrow">Case study · Product strategy and migration</p>
+  <h1>When should we retire a version customers still rely on?</h1>
+  <p>We shipped a new schedule-review experience at an HR SaaS company. Existing customers could keep the old one, so both versions ran side by side, and every month of that cost the team maintenance and split attention. Our first plan, made before launch, was a date: announce that the old version retires in mid-2026 and switch everyone over. We also kept a way back to the old version inside the new one, so nobody felt forced. That kindness had a cost: old-version use didn't fade on its own. Four months after launch, about four in ten customers still hadn't touched the new version, and more customers were trying it and going back. Customers pushed back, and the date could not hold.</p>
+  <p class="small">I was the PM on this. Company, product and customer names are left out, and customer counts are masked. Percentages are from the team's own usage tracking.</p>
+  <div class="kpis">
+    <div class="kpi"><b>16.7% → 40.6%</b><span>Customers using only the new version, in 7 months</span></div>
+    <div class="kpi"><b>78%</b><span>Have used the new version at least once</span></div>
+    <div class="kpi"><b>50%</b><span>Usage gate set before retirement talks</span></div>
+    <div class="kpi"><b>4</b><span>Gates, from first buy-in to retirement</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>1 · The options we had</h2>
+  <p>When the date stopped working, these were the options on the table. Each was reasonable, and each had a real cost.</p>
+  <div class="opt">
+    <div><b>Keep the date and switch everyone</b>Our first plan. Fast and simple, but customers going back showed the new version still had friction. Forcing it would break daily scheduling.</div>
+    <div><b>Leave the choice to customers</b>No complaints. But many never switch, so the cost of two versions has no end.</div>
+    <div class="pick"><b>Gate it on usage (what we did)</b>Agree on one usage number first, move different customers in different ways, and talk about retirement only once the data supports it.</div>
+  </div>
+  <p class="small">What we gave up: a clean, early retirement date. We accepted a longer period of running both versions in exchange for not breaking customers' scheduling.</p>
+</section>
+
+<section>
+  <h2>2 · The calls that shaped it</h2>
+  <ol class="dec">
+    <li><span class="n">1</span><div><b>One north-star number, agreed before any date</b>The share of schedule-review customers who use only the new version. Once it passes 50%, the old version gets two to three more months, then retires. No date until then. Under it, four checks: reach (who has tried it), conversion (are old-only customers shrinking), retention (does anyone go back) and feedback.</div></li>
+    <li><span class="n">2</span><div><b>Different paths for different customers</b>New customers started on the new version by default. Existing customers kept the choice. Only after new-only users outnumbered old-only users did we switch existing customers to the new version by default, and only those whose last two months were already almost all on the new version. Nobody who still relied on the old one was forced over.</div></li>
+    <li><span class="n">3</span><div><b>Remove the reasons people stayed</b>A one-question survey asked customers who went back why they did. We filled the gaps it and the tracking pointed to: missing scheduling options, labels and notes, an Excel export where people choose what to print, and a monthly view that fits a whole month on one page, which answered feedback that the old version showed a whole month at a glance. Training, in-app guidance and a help entry point went out alongside.</div></li>
+    <li><span class="n">4</span><div><b>Let two crossover points decide the next step</b>First, new-only users passed old-only users. Later, new-only passed customers using both. After the second, we agreed with sales and consultants to start announcing the retirement early, in several rounds, with account teams checking in on the customers who still use the old version.</div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>3 · What happened</h2>
+  <div class="chart" role="img" aria-label="Customers using only the new version, by monthly period from May to December: 16.7, 25.7, 34.0, 37.7, 38.1, 38.9 and 40.6 percent. Goal 50 percent.">
+    <svg viewBox="0 0 640 250">
+      <line class="ax" x1="50" y1="210" x2="620" y2="210"/>
+      <line class="goal" x1="50" y1="60" x2="620" y2="60"/><text x="56" y="52">Goal 50%</text>
+      <text x="16" y="214">0%</text><text x="10" y="64">50%</text>
+      <polyline class="lineA" points="70,159.9 155,132.9 240,108.0 325,96.9 410,95.7 495,93.3 580,88.2"/>
+      <circle class="dot" cx="70" cy="159.9" r="4.5"/><circle class="dot" cx="580" cy="88.2" r="5.5"/>
+      <text x="62" y="182">16.7%</text><text x="560" y="76">40.6%</text>
+      <text x="58" y="232">May</text><text x="143" y="232">Jun</text><text x="230" y="232">Jul</text><text x="313" y="232">Aug</text><text x="398" y="232">Sep</text><text x="483" y="232">Oct</text><text x="545" y="232">Nov–Dec</text>
+    </svg>
+  </div>
+  <p class="small">Each point is about one month. The base is customers who use schedule review; customers who don't use it at all are left out.</p>
+  <p>Customers using only the new version rose from 16.7% to 40.6% in seven months, and 78% have used it at least once. We have not reached the 50% gate yet.</p>
+  <div class="callout"><p><b>What I can and can't claim.</b> The rise came from several levers at once: new customers starting on the new version, the vetted list switched by default, the product fixes and the guidance. I can't yet say how much each one contributed, so I don't call it all customers choosing the new version.</p></div>
+</section>
+
+<section>
+  <h2>4 · What's still open</h2>
+  <p>78% have tried the new version, but only 40.6% use it alone. When people try something and go back, that usually points to friction, not unwillingness. The question now is what the friction is for the rest.</p>
+  <ul>
+    <li><b>Product gap:</b> a step they still need that only the old version does.</li>
+    <li><b>Habit:</b> the new version works, but changing a daily routine takes a push.</li>
+    <li><b>Their own operations:</b> a rule or process on the customer's side that the new version doesn't fit yet.</li>
+  </ul>
+  <p>Each answer leads somewhere different: build the missing step, guide and default, or decide to let a small group retire on a later schedule. My next step is to split the remaining customers by these three causes, using the return survey and new in-product tracking of where people get stuck, before choosing.</p>
+</section>
+</div>
+
+<!-- Chinese -->
+<div data-l="zh" hidden>
+<header class="hero">
+  <p class="eyebrow">案例・產品策略與轉版</p>
+  <h1>客戶還在依賴的舊版，什麼時候可以下架？</h1>
+  <p>我們在一家人資 SaaS 公司推出新版的班表審核。既有客戶可以繼續用舊版，所以新舊兩版並行，每多一個月，團隊就多一份維護成本，注意力也被分散。我們上線前的第一版計畫是一個日期：預告舊版在 2026 年年中下架，全部客戶一起切換。我們也在新版裡保留回到舊版的入口，避免客戶覺得被強迫；代價是舊版的使用不會自己消失。上線四個月後，仍有大約四成客戶完全沒碰過新版，試過新版又退回舊版的客戶也明顯變多。客戶有反彈，原訂日期守不住。</p>
+  <p class="small">我是這個專案的產品經理。公司、產品和客戶名稱都不寫，客戶數也遮掉；百分比來自團隊自己的使用追蹤。</p>
+  <div class="kpis">
+    <div class="kpi"><b>16.7% → 40.6%</b><span>只用新版的客戶比例，7 個月</span></div>
+    <div class="kpi"><b>78%</b><span>至少用過一次新版</span></div>
+    <div class="kpi"><b>50%</b><span>先講好的使用率門檻，過了才談下架</span></div>
+    <div class="kpi"><b>4</b><span>道關卡，從取得共識到下架</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>1 · 當時有哪些選項</h2>
+  <p>原訂日期守不住之後，桌上有這幾個選項。每個都說得通，也都有真實的代價。</p>
+  <div class="opt">
+    <div><b>守住日期，所有客戶一刀切</b>這是第一版計畫，簡單又快；但客戶試了又回去，代表新版還有摩擦，硬切會打斷每天的排班。</div>
+    <div><b>讓客戶自己選</b>不會有抱怨；但很多客戶永遠不會換，兩版並行的成本沒有盡頭。</div>
+    <div class="pick"><b>用使用率當門檻（我們的做法）</b>先講好一個數字，不同客戶用不同方式轉換，等數據站得住腳才談下架。</div>
+  </div>
+  <p class="small">我們放棄的是：一個乾淨、提早的下架日期。我們接受兩版並行更久，換取不打斷客戶的排班。</p>
+</section>
+
+<section>
+  <h2>2 · 影響結果的幾個決定</h2>
+  <ol class="dec">
+    <li><span class="n">1</span><div><b>先講好一個北極星數字，再談日期</b>「有使用班表審核的客戶中，只用新版的比例」。過了 50%，再給舊版兩到三個月才下架；在那之前不訂日期。底下再看四件事：觸及（多少客戶用過）、轉換（只用舊版的客戶有沒有變少）、留存（用了會不會退回）和回饋。</div></li>
+    <li><span class="n">2</span><div><b>不同客戶走不同路</b>新客戶預設用新版；既有客戶保留選擇。等「只用新版」的客戶超過「只用舊版」之後，才把既有客戶改成預設新版，而且只挑過去兩個月幾乎都在用新版的客戶。還依賴舊版的客戶，一個都沒有被強迫切換。</div></li>
+    <li><span class="n">3</span><div><b>拿掉客戶留在舊版的理由</b>用一題問卷問退回舊版的客戶為什麼回去，再依問卷和追蹤數據補缺口：缺少的排班選項、標籤和備註、可以自己勾選要印什麼的 Excel 匯出，以及一頁看完整個月的月檢視（直接回應「舊版一頁看整個月比較方便」的回饋）。同時做教育訓練、畫面內引導和教學入口。</div></li>
+    <li><span class="n">4</span><div><b>讓兩個交叉點決定下一步</b>第一次，只用新版的客戶超過只用舊版；後來，又超過兩版都用的客戶。第二次之後，我們和業務、顧問達成共識，提早分幾波預告下架，並由客戶經營團隊持續關心還在用舊版的重點客戶。</div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>3 · 結果</h2>
+  <div class="chart" role="img" aria-label="只用新版的客戶比例，5 月到 12 月每期：16.7%、25.7%、34.0%、37.7%、38.1%、38.9%、40.6%；目標 50%。">
+    <svg viewBox="0 0 640 250">
+      <line class="ax" x1="50" y1="210" x2="620" y2="210"/>
+      <line class="goal" x1="50" y1="60" x2="620" y2="60"/><text x="56" y="52">目標 50%</text>
+      <text x="16" y="214">0%</text><text x="10" y="64">50%</text>
+      <polyline class="lineA" points="70,159.9 155,132.9 240,108.0 325,96.9 410,95.7 495,93.3 580,88.2"/>
+      <circle class="dot" cx="70" cy="159.9" r="4.5"/><circle class="dot" cx="580" cy="88.2" r="5.5"/>
+      <text x="62" y="182">16.7%</text><text x="560" y="76">40.6%</text>
+      <text x="58" y="232">5 月</text><text x="143" y="232">6 月</text><text x="230" y="232">7 月</text><text x="313" y="232">8 月</text><text x="398" y="232">9 月</text><text x="480" y="232">10 月</text><text x="548" y="232">11–12 月</text>
+    </svg>
+  </div>
+  <p class="small">每一點約一個月。分母是有使用班表審核的客戶，完全沒用的客戶不算在內。</p>
+  <p>七個月內，只用新版的客戶比例從 16.7% 上升到 40.6%，78% 的客戶至少用過一次新版。目前還沒達到 50% 的門檻。</p>
+  <div class="callout"><p><b>這個數字能說什麼、不能說什麼。</b>成長同時來自幾個槓桿：新客戶預設新版、審核過的名單改成預設、產品補強和引導。我還沒辦法拆出每一個各貢獻多少，所以不會把它全部說成「客戶主動選了新版」。</p></div>
+</section>
+
+<section>
+  <h2>4 · 還沒解的問題</h2>
+  <p>78% 的客戶用過新版，但只有 40.6% 只用新版。試了又回去，通常代表有摩擦，而不是不願意。現在要回答的是：剩下的客戶卡在哪裡？</p>
+  <ul>
+    <li><b>產品缺口：</b>還有某個步驟只有舊版做得到。</li>
+    <li><b>使用習慣：</b>新版能用，但改變每天的習慣需要推一把。</li>
+    <li><b>客戶自己的營運限制：</b>客戶端的規則或流程，新版還沒對上。</li>
+  </ul>
+  <p>三種原因通往不同的做法：補上缺少的步驟、加強引導和預設，或決定讓一小群客戶晚一點再下架。我的下一步，是用退回問卷和新加的產品內追蹤（看客戶卡在哪一步），先把剩下的客戶按這三種原因分開，再做選擇。</p>
+</section>
+</div>
+</main>
+<script>
+{
+const q=new URLSearchParams(location.search).get('lang');
+let lang=q==='zh'?'zh':'en';
+const b=document.getElementById('lang');
+const set=l=>{lang=l;document.documentElement.lang=l==='zh'?'zh-Hant':'en';document.querySelectorAll('[data-l]').forEach(d=>d.hidden=d.dataset.l!==l);b.textContent=l==='zh'?'EN':'中文';document.title=l==='zh'?'客戶還在依賴的舊版，什麼時候可以下架？｜Liz 案例':'Retiring a version customers still rely on | Liz Li case'};
+b.addEventListener('click',()=>set(lang==='zh'?'en':'zh'));
+set(lang);
+}
+</script>
+</body></html>
