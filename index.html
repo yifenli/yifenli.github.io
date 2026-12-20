@@ -950,7 +950,7 @@ const tick=()=>{const now=performance.now();if(!iPaused){iElapsed+=(now-iLast)/1
  if(iElapsed>=TOTAL){endIntro();return}
  let k=0;while(k<SCENES.length-1&&iElapsed>=sceneStart(k+1))k++;
  if(k!==iIdx){iIdx=k;drawIntro()}};
-const openIntro=(src)=>{iSrc=src==='replay'?'replay':'auto';iOpen=true;iEnded=false;$('iPause').hidden=false;iIdx=0;iElapsed=0;iPaused=false;track('intro_open',{source:iSrc});const el=$('intro');el.classList.remove('paused');el.hidden=false;document.body.classList.add('introOn');drawIntro();
+const openIntro=(src)=>{iSrc=src==='replay'||src==='cv'?src:'auto';iOpen=true;iEnded=false;$('iPause').hidden=false;iIdx=0;iElapsed=0;iPaused=false;track('intro_open',{source:iSrc});const el=$('intro');el.classList.remove('paused');el.hidden=false;document.body.classList.add('introOn');drawIntro();
  iLast=performance.now();clearInterval(iTimer);iTimer=setInterval(tick,100);$('iSkip').focus()};
 $('iSkip').addEventListener('click',()=>{track(iEnded?'intro_enter_site':'intro_skip',{second:Math.round(iElapsed),scene:iIdx+1});closeIntro()});
 $('iPause').addEventListener('click',()=>{iPaused=!iPaused;$('intro').classList.toggle('paused',iPaused);iLast=performance.now();$('iPause').textContent=iPaused?T[lang].iPl:T[lang].iPa});
@@ -963,8 +963,8 @@ document.addEventListener('keydown',e=>{if(!iOpen)return;if(e.key==='Escape'){e.
   if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 $('replay').addEventListener('click',()=>openIntro('replay'));
 {let seen=false;try{seen=localStorage.getItem('introSeen')==='1'}catch(e){}
- const fromCV=/(^|[?&#])(from=cv|intro=0)(&|$)/.test((location.search||'')+(location.hash||''));
- if(!fromCV)openIntro()}
+ const q=(location.search||'')+(location.hash||''),skip=/(^|[?&#])intro=0(&|$)/.test(q),fromCV=/(^|[?&#])from=cv(&|$)/.test(q);
+ if(!skip)openIntro(fromCV?'cv':'auto')}
 
 addEventListener('claude:export',e=>e.detail.setRows('#rows',lastRows.map(x=>({Requirement:x.r,Evidence:x.ev,Status:x.k}))));
 }
