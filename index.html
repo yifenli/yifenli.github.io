@@ -391,7 +391,7 @@ h1,h2,h3,p,li,dd{text-wrap:pretty}
   <button id="menuBtn" type="button" aria-expanded="false" aria-controls="navlinks" data-t="menu">Menu</button>
   <div class="links" id="navlinks"><a href="#cases" data-t="n1">Cases</a><a href="#results" data-t="n2">Impact</a><a href="#prototypes" data-t="n3">AI work</a><a href="#releases" data-t="n4">Career</a><a href="#contact" data-t="n5">Contact</a></div>
   <button type="button" class="btn nb" id="replay" data-t="iReN">▶ 35-sec intro</button>
-  <a class="btn nb cvdl" href="https://drive.google.com/file/d/13AhKJjkpuZCf1x9CAhpdIhNcBkuZ3hAL/view" target="_blank" rel="noopener" data-t="cvN">CV (PDF)</a>
+  <a class="btn nb cvdl" href="https://drive.google.com/file/d/1hTim-fJz87k3RIYgaA3pG1MtvEm24wcC/view" target="_blank" rel="noopener" data-t="cvN">CV (PDF)</a>
   <button id="lang" type="button" aria-label="Switch language">中文</button>
 </div></nav>
 
@@ -540,7 +540,7 @@ h1,h2,h3,p,li,dd{text-wrap:pretty}
     <h2 data-t="kH">Let's talk</h2>
     <p class="lead" data-t="kL">Senior PM roles · Taipei or remote in Taiwan</p>
     <p class="addr">yifenliz.li@gmail.com</p>
-    <div class="row"><a class="btn main" href="mailto:yifenliz.li@gmail.com" data-t="mail">Email me</a><a class="btn" href="https://www.linkedin.com/in/yifenli" rel="noopener">LinkedIn</a><a class="btn cvdl" href="https://drive.google.com/file/d/13AhKJjkpuZCf1x9CAhpdIhNcBkuZ3hAL/view" target="_blank" rel="noopener" data-t="cv">Download CV (PDF)</a></div>
+    <div class="row"><a class="btn main" href="mailto:yifenliz.li@gmail.com" data-t="mail">Email me</a><a class="btn" href="https://www.linkedin.com/in/yifenli" rel="noopener">LinkedIn</a><a class="btn cvdl" href="https://drive.google.com/file/d/1hTim-fJz87k3RIYgaA3pG1MtvEm24wcC/view" target="_blank" rel="noopener" data-t="cv">Download CV (PDF)</a></div>
   </div>
 </div></section>
 
@@ -627,7 +627,7 @@ const EXPLORE=[
   p:['Helped define the parameters at the core of an AI scheduling engine, judged by how much managers still edit. Turned an LLM into a simple summary tool for care staff, with two versions to pick from. Led a 3-person AI and data team to ship a first AI product.','參與定義 AI 排班引擎核心的參數，用店長還要改多少判斷品質；把 LLM 做成照護人員好上手的摘要工具，產出兩種版本讓人選；帶 3 人 AI 與數據團隊推出公司第一個 AI 產品。'],
   w:['Jubo Healthcare, 2019 to 2025; MAYO Human Capital, now','智齡科技 Jubo（2019–2025）；MAYO 人資科技（現職）'],go:'#featAI',gk:'xG'},
  {id:'scale',o:['Scale an enterprise SaaS product','把企業 SaaS 產品做大'],r:['MRR 3.6× in 12 months (NT$0.94M to NT$3.4M); 10,000+ users','12 個月 MRR 成長為 3.6 倍（94 萬到 340 萬台幣）；1 萬名以上使用者'],
-  p:['Defined the B2B go-to-market plan and ran funnel improvements. Scaled the platform with 2 PMs, 5 designers and 14 engineers. Built and led 10-person PM and design, and customer success teams.','訂 B2B 市場進入策略、優化銷售漏斗；與 2 位 PM、5 位設計師、14 位工程師擴展平台；建立並帶領 10 人的 PM 與設計團隊，以及客戶成功團隊。'],
+  p:['Defined the B2B go-to-market plan and adjusted it with data. Scaled the platform with 2 PMs, 5 designers and 14 engineers. Built and led 10-person PM and design, and customer success teams.','訂 B2B 市場進入策略並以數據調整；與 2 位 PM、5 位設計師、14 位工程師擴展平台；建立並帶領 10 人的 PM 與設計團隊，以及客戶成功團隊。'],
   w:['Jubo Healthcare','智齡科技 Jubo'],go:'#releases',gk:'xC'},
  {id:'pmf',o:['Find product-market fit','找到產品市場契合'],r:['A daycare product from 0 to about 20% segment share in 24 months: 150 of 720 institutions','日照產品從 0 開始，24 個月市佔約 20%：720 家機構中的 150 家'],
   p:['Took the product from 0 to 1 through sharp positioning and repeated product-market-fit checks.','靠清楚的產品定位和一再驗證產品市場契合度，把產品從 0 做到 1。'],
@@ -794,7 +794,7 @@ const drawStatic=()=>{
  document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
  document.querySelectorAll('[data-t]').forEach(el=>{const v=w[el.dataset.t];if(typeof v==='string')el.textContent=v});
  $('lang').textContent=w.lang;
- document.querySelectorAll('.cvdl').forEach(a=>a.setAttribute('href',lang==='zh'?'https://drive.google.com/file/d/1XPY-qNqXG3MT94a9yHJHHaHgfKLGnDzy/view':'https://drive.google.com/file/d/13AhKJjkpuZCf1x9CAhpdIhNcBkuZ3hAL/view'));
+ document.querySelectorAll('.cvdl').forEach(a=>a.setAttribute('href',lang==='zh'?'https://drive.google.com/file/d/1FX8TLYNELh8wNWI9JXRen8o-CEr-hm8I/view':'https://drive.google.com/file/d/1hTim-fJz87k3RIYgaA3pG1MtvEm24wcC/view'));
  const i=li();
  $('minis').innerHTML=MINIS.map(m=>`<div><strong>${m[0]}</strong><span>${m[1+i]}</span></div>`).join('');
  $('anums').innerHTML=ANUMS.map(x=>`<div><strong>${Array.isArray(x[0])?x[0][i]:x[0]}</strong><span>${x[1+i]}</span></div>`).join('');
@@ -897,7 +897,7 @@ Return JSON: {"rows":[{"requirement":string,"evidence":[evidence ids],"label":"f
 
 
 /* ---------- 30-second intro ---------- */
-const CV_URL=()=>lang==='zh'?'https://drive.google.com/file/d/1XPY-qNqXG3MT94a9yHJHHaHgfKLGnDzy/view':'https://drive.google.com/file/d/13AhKJjkpuZCf1x9CAhpdIhNcBkuZ3hAL/view';
+const CV_URL=()=>lang==='zh'?'https://drive.google.com/file/d/1FX8TLYNELh8wNWI9JXRen8o-CEr-hm8I/view':'https://drive.google.com/file/d/1hTim-fJz87k3RIYgaA3pG1MtvEm24wcC/view';
 const SCENES=[
  {d:4,en:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-g spL" d="M220 210 H500" style="--d:1.3s"/><path class="ln-g spR" d="M500 210 H780" style="--d:1.3s"/><path class="ln-a dr" pathLength="1" d="M0 470 H480 Q500 470 500 450 V218" style="--d:0s;--t:1.3s"/><path class="ln-a dr" pathLength="1" d="M500 218 V140 Q500 120 520 120 H1000" style="--d:1.45s;--t:1.2s"/></svg><p class="icap fi" style="--d:.4s">Every ceiling is temporary.</p><p class="isub fi" style="--d:1.4s">3 industries. 1 line. Hardware, healthcare SaaS, HR SaaS.</p>`,zh:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-g spL" d="M220 210 H500" style="--d:1.3s"/><path class="ln-g spR" d="M500 210 H780" style="--d:1.3s"/><path class="ln-a dr" pathLength="1" d="M0 470 H480 Q500 470 500 450 V218" style="--d:0s;--t:1.3s"/><path class="ln-a dr" pathLength="1" d="M500 218 V140 Q500 120 520 120 H1000" style="--d:1.45s;--t:1.2s"/></svg><p class="icap fi" style="--d:.4s">每個天花板，都只是暫時的。</p><p class="isub fi" style="--d:1.4s">3 個產業，1 條線：硬體、醫療照護 SaaS、人資 SaaS。</p>`},
  {d:4,en:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-a dr" pathLength="1" d="M0 120 H280 Q320 120 320 160 V280 Q320 300 340 300 H400" style="--d:0s;--t:0.9s"/><path class="ln-a dr" pathLength="1" d="M400 260 H600 V340 H400 Z" style="--d:0.7s;--t:1s"/><path class="ln-g dr" pathLength="1" d="M440 260 V340 M560 260 V340" style="--d:1.3s;--t:0.5s"/><path class="ln-a dr" pathLength="1" d="M455 260 Q500 196 545 260" style="--d:1.5s;--t:0.6s"/><g class="fi" style="--d:1.9s"><circle class="cell" cx="500" cy="236" r="16"/></g><path class="ln-a dr" pathLength="1" d="M500 188 V138 M462 200 L434 166 M538 200 L566 166 M444 228 L404 214 M556 228 L596 214" style="--d:2.0s;--t:0.7s"/><path class="ln-a dr" pathLength="1" d="M600 300 H1000" style="--d:2.2s;--t:0.8s"/></svg><p class="ichap fi" style="--d:.2s">Industry 1 · Hardware</p><p class="icap fi" style="--d:.4s">Global chipLED line. Annual revenue US$42M.</p><p class="isub fi" style="--d:1.2s">2018–2019 · LITE-ON · Overseas product manager</p>`,zh:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-a dr" pathLength="1" d="M0 120 H280 Q320 120 320 160 V280 Q320 300 340 300 H400" style="--d:0s;--t:0.9s"/><path class="ln-a dr" pathLength="1" d="M400 260 H600 V340 H400 Z" style="--d:0.7s;--t:1s"/><path class="ln-g dr" pathLength="1" d="M440 260 V340 M560 260 V340" style="--d:1.3s;--t:0.5s"/><path class="ln-a dr" pathLength="1" d="M455 260 Q500 196 545 260" style="--d:1.5s;--t:0.6s"/><g class="fi" style="--d:1.9s"><circle class="cell" cx="500" cy="236" r="16"/></g><path class="ln-a dr" pathLength="1" d="M500 188 V138 M462 200 L434 166 M538 200 L566 166 M444 228 L404 214 M556 228 L596 214" style="--d:2.0s;--t:0.7s"/><path class="ln-a dr" pathLength="1" d="M600 300 H1000" style="--d:2.2s;--t:0.8s"/></svg><p class="ichap fi" style="--d:.2s">第一個產業・硬體</p><p class="icap fi" style="--d:.4s">賣到全世界的 chipLED，年營收 4,200 萬美元。</p><p class="isub fi" style="--d:1.2s">2018–2019 · 光寶科技 · 海外產品經理</p>`},
