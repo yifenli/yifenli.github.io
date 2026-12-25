@@ -16,8 +16,8 @@
   const letter = () => { const m = mail(), f = pass(); $('#intro').textContent = f.text + '\n' + f.url; $('#mail').href = `mailto:${MAIL}?subject=${encodeURIComponent(m.s)}&body=${encodeURIComponent(m.b.replace(/\n/g, '\r\n'))}` };
   co.addEventListener('input', letter); ro.addEventListener('input', letter);
   const pass = () => ({ url: `${SITE}?from=fwd&lang=${zh() ? 'zh' : 'en'}#impact`, title: zh() ? '李奕芬 Liz Li，資深產品經理' : 'Liz Li, Senior Product Manager',
-    text: zh() ? '推薦一位資深產品經理：李奕芬 Liz Li（AI 產品、B2B SaaS，台北）\n・12 個月把月經常性營收做到 3.6 倍\n・日照產品從 0 開始，24 個月市占約 20%\n・建立並帶領 10 人 PM 與設計團隊，創立 10 人客戶成功團隊\n・現在負責 AI 排班與出勤產品\n三分鐘看完：'
-      : 'A senior product manager worth a look: Liz Li (AI products, B2B SaaS, Taipei)\n- Grew monthly recurring revenue 3.6× in 12 months\n- Took an elder day care product from zero to about 20% share in 24 months\n- Built a 10-person PM and design team and founded a 10-person customer success team\n- Now leads AI scheduling and time and attendance products\nHer site:' });
+    text: zh() ? '推薦一位資深產品經理：李奕芬 Liz Li（AI 產品、B2B SaaS，台北）\n・12 個月把月經常性營收做到 3.6 倍\n・日照產品從 0 開始，24 個月市占約 20%\n・從零建立 PM 團隊和客戶成功團隊\n・現在負責 AI 排班與出勤產品\n三分鐘看完：'
+      : 'A senior product manager worth a look: Liz Li (AI products, B2B SaaS, Taipei)\n- Grew monthly recurring revenue 3.6× in 12 months\n- Took an elder day care product from zero to about 20% share in 24 months\n- Built the PM team and the customer success team from scratch\n- Now leads AI scheduling and time and attendance products\nHer site:' });
   const copied = $('#copied'), noted = $('#noted');
   const copy = async text => { let ok = false;
     try { await navigator.clipboard.writeText(text); ok = true } catch (e) { const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); try { ok = document.execCommand('copy') } catch (e2) {} t.remove() }
