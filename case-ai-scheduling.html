@@ -1,175 +1,89 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How good is an AI-made schedule? | Liz Li case</title>
-<style>
-:root{--bg:#F6F4F0;--ink:#31344B;--soft:#4A5266;--acc:#6C5CE7;--acct:#5a4bd6;--line:#E4DED4;--dk:#DCD6CC;--lt:#FFFFFF;--raise:6px 6px 12px var(--dk),-6px -6px 12px var(--lt);--inset:inset 4px 4px 8px var(--dk),inset -4px -4px 8px var(--lt)}
-@media (prefers-color-scheme:dark){:root{--bg:#2a2f3a;--ink:#e6e8ee;--soft:#aab1c2;--acct:#b3a8ff;--line:#3a4050;--dk:#1f232b;--lt:#353b49}}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hanken Grotesk","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
-main{max-width:980px;margin:0 auto;padding:32px 22px 72px}
-.bar{display:flex;justify-content:flex-end;margin-bottom:14px}
-button{font:inherit;color:var(--ink);background:var(--bg);border:0;border-radius:12px;padding:8px 16px;box-shadow:var(--raise);cursor:pointer}
-button:active{box-shadow:var(--inset)}
-button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.hero,section{background:var(--bg);border-radius:22px;box-shadow:var(--raise);padding:26px 28px;margin:0 0 20px}
-.eyebrow{margin:0;color:var(--acct);font-size:14px;font-weight:600;letter-spacing:.03em}
-h1{font-size:clamp(24px,3.4vw,32px);line-height:1.3;margin:8px 0 12px}
-h2{font-size:20px;margin:0 0 10px;line-height:1.35}
-p{margin:0 0 10px}
-.small{font-size:14px;color:var(--soft)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 4px}
-.kpi{border-radius:16px;box-shadow:var(--inset);padding:14px 16px}
-.kpi b{display:block;font-size:24px;color:var(--acct);font-weight:600;line-height:1.2}
-h1,h2,p,li,span{text-wrap:pretty}
-.kpi span{font-size:14px;color:var(--soft)}
-.opt{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0}
-.opt div{border-radius:16px;box-shadow:var(--inset);padding:14px 16px}
-.opt b{display:block;margin-bottom:4px}
-.opt .pick{box-shadow:var(--raise);outline:2px solid var(--acc);outline-offset:-2px}
-ol.dec{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-ol.dec li{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start}
-ol.dec .n{width:34px;height:34px;border-radius:50%;box-shadow:var(--raise);display:grid;place-items:center;font-weight:600;color:var(--acct)}
-ol.dec b{display:block}
-.chart{border-radius:16px;box-shadow:var(--inset);padding:14px 10px 6px}
-.chart svg{width:100%;height:auto;display:block}
-.chart text{font-size:12px;fill:var(--soft);font-family:inherit}
-.ax{stroke:var(--line);stroke-width:1}
-.goal{stroke:var(--soft);stroke-width:1.2;stroke-dasharray:5 5}
-.lineA{fill:none;stroke:var(--acc);stroke-width:3}
-.gapline{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:3 5;opacity:.7}
-.dot{fill:var(--acc)}
-.callout{border-left:4px solid var(--acc);border-radius:14px;box-shadow:var(--inset);padding:12px 16px;margin:12px 0}
-ul{margin:6px 0 10px;padding-left:20px}
-li{margin:4px 0}
-@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}.opt{grid-template-columns:1fr}.hero,section{padding:20px}}
-@media (prefers-reduced-motion:no-preference){.lineA{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.6s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}}
-[hidden]{display:none!important}
-</style></head>
-<body><main>
-<div class="bar"><button id="lang" type="button">中文</button></div>
+<html lang="en" class="flat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When is an AI-made schedule good enough? Liz Li, case study</title>
+<meta name="description" content="How a PM judged an AI shift-scheduling product by how much managers still edit, with a small roster to try.">
+<link rel="canonical" href="https://yifenli.github.io/case-ai-scheduling.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Liz Li 李奕芬">
+<meta property="og:title" content="When is an AI-made schedule good enough? Liz Li, case study">
+<meta property="og:description" content="How a PM judged an AI shift-scheduling product by how much managers still edit, with a small roster to try.">
+<meta property="og:url" content="https://yifenli.github.io/case-ai-scheduling.html">
+<meta property="og:image" content="https://yifenli.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Liz Li, Senior Product Manager, beside loose pieces of paperwork that fall into place on a floor of glowing blocks">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=841af0a9">
+<script>
+// before first paint: pick the language (?lang= wins, then the last choice, then the browser), and use still pictures only where 3D is missing
+(function(d){var q=new URLSearchParams(location.search).get('lang'),s;try{s=localStorage.getItem('lang')}catch(e){}
+var l=q||s||((navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en');d.lang=l==='zh'?'zh-Hant':'en';
+if(l==='zh')['tc-400','tc-700'].forEach(function(f){var k=document.createElement('link');k.rel='preload';k.as='font';k.type='font/woff2';k.crossOrigin='';k.href='fonts/'+f+'.woff2';document.head.appendChild(k)});
+if(window.WebGL2RenderingContext)d.classList.remove('flat')})(document.documentElement);
+</script>
+</head>
+<body class="case">
+<canvas id="stage" aria-hidden="true"></canvas>
 
-<div data-l="en">
-<header class="hero">
-  <p class="eyebrow">Case study · Applied AI</p>
-  <h1>How do you know an AI-made schedule is good enough?</h1>
-  <p>Store managers build each month's shifts by hand, balancing labor law with what employees can and can't work. It takes hours of work every month. We built AI shift scheduling at an HR SaaS company: it drafts a full month that follows labor law and respects employee preferences, and the manager decides what to keep.</p>
-  <p class="small">I was the PM. Company, product and customer names are left out.</p>
-  <div class="kpis">
-    <div class="kpi"><b>1 month</b><span>Drafted in one run, within labor law and preferences</span></div>
-    <div class="kpi"><b>Pilot</b><span>Tested with real customers</span></div>
-    <div class="kpi"><b>Manager decides</b><span>AI suggests, the manager accepts or rejects</span></div>
-    <div class="kpi"><b>Edit rate</b><span>The quality measure we chose</span></div>
+<nav class="bar" aria-label="Site / 網站">
+  <a class="me" href="./"><span lang="zh-Hant">李奕芬 Liz Li</span><span lang="en">Liz Li</span></a>
+  <span class="gap"></span>
+  <a class="more" href="./"><span lang="zh-Hant">回首頁</span><span lang="en">Home</span></a>
+  <a data-cv href="https://drive.google.com/file/d/11ZFosRDhhXsu-wxik1DzfHsp-Le6uRlF/view" target="_blank" rel="noopener"><span lang="zh-Hant">履歷</span><span lang="en">CV</span></a>
+  <button id="lang" type="button"><span lang="zh-Hant">EN</span><span lang="en">中文</span></button>
+  <a class="go" href="./#talk"><span lang="zh-Hant">聊聊</span><span lang="en">Let’s talk</span></a>
+</nav>
+
+<main>
+<header data-scene="roster">
+  <div class="col">
+    <h1><span lang="zh-Hant">AI 排的班表，<br>怎樣才算夠好？</span><span lang="en">When is an <span class="nb">AI-made</span> schedule good enough?</span></h1>
+    <p class="say"><span lang="zh-Hant">合規是底線。店長還要改多少，才是產品的價值。</span><span lang="en">Compliance is the baseline. The real test is how much a manager still edits.</span></p>
+    <p class="try"><span lang="zh-Hant">點班表，自己改改看</span><span lang="en">Tap the shifts and change them</span></p>
+    <div class="score wait"><b class="num" id="rate3">0<small>%</small></b><p><span lang="zh-Hant">示意修改率</span><span lang="en">Illustrative edit rate</span><br><span id="rate-n" aria-live="polite"></span></p></div>
   </div>
+  <dl class="facts"><div><dt><span lang="zh-Hant">角色</span><span lang="en">Role</span></dt><dd><span lang="zh-Hant">產品經理</span><span lang="en">Product manager</span></dd></div><div><dt><span lang="zh-Hant">產業</span><span lang="en">Industry</span></dt><dd><span lang="zh-Hant">人資 SaaS</span><span lang="en">HR SaaS</span></dd></div><div><dt><span lang="zh-Hant">階段</span><span lang="en">Stage</span></dt><dd><span lang="zh-Hant">真實客戶試用</span><span lang="en">Pilot with real customers</span></dd></div></dl>
 </header>
-
-<section>
-  <h2>Evaluation &amp; guardrails at a glance</h2>
-  <ul>
-    <li><b>How we judge quality:</b> the manager's edit rate on the AI's draft (how much they change and how long it takes), not an abstract accuracy score.</li>
-    <li><b>Guardrails:</b> labor-law rules and employee preferences are the engine's parameters, and the manager stays in the loop: every change is a suggestion they accept or reject, so nothing enters the schedule unreviewed.</li>
-    <li><b>Next evaluation step:</b> measure the edit rate across every pilot customer and sort edits into missing rules, preference weighting and calls only a manager can make.</li>
-  </ul>
-</section>
-
-<section>
-  <h2>1 · What "good" means</h2>
-  <p>A schedule can be legal and still useless to the person who runs the store. So we didn't judge the AI by an abstract accuracy score. We chose to judge it by the <b>edit rate</b>: after the AI drafts the month, how much does the manager still have to change, and how long does that take?</p>
-  <p>That number lines up with the reason anyone would use the feature at all: fewer hours spent on scheduling.</p>
-</section>
-
-<section>
-  <h2>2 · When the AI is wrong: keeping the manager in the loop</h2>
-  <p>The AI proposes and the manager decides. Its changes come as suggestions that the manager accepts or rejects, so a wrong suggestion doesn't go straight into the schedule. That lowers the risk but doesn't remove it: a manager can miss a mistake that looks reasonable, or one change can ripple into other people's shifts. Making mistakes easy to spot is part of the product. Managers know their people in ways no data shows, and the design keeps that judgment with them.</p>
-</section>
-
-<section>
-  <h2>3 · My part: turning scheduling know-how into parameters</h2>
-  <p>Before anything was built, I worked through how managers actually schedule: which labor-law rules apply, and which employee preferences they weigh. I then took part in defining these as the parameters the engine works with. Those parameters became the core of the scheduling engine the AI engineers built.</p>
-</section>
-
-<section>
-  <h2>4 · What the pilot showed</h2>
-  <p>We ran a pilot with real customers. The signal we watched was how much of the AI's first draft managers kept, and how much they still had to change by hand.</p>
-  <div class="callout"><p><b>What I can and can't claim.</b> Pilot feedback is a signal, not a result. I don't share pilot figures here, because they are the company's.</p></div>
-</section>
-
-<section>
-  <h2>5 · What's still open</h2>
-  <p>Managers still edit part of every draft. The useful question is what kind of edits those are.</p>
-  <ul>
-    <li><b>Rules the engine doesn't know yet:</b> worth turning into new parameters.</li>
-    <li><b>Preferences it weighed differently:</b> worth tuning.</li>
-    <li><b>Judgment calls only the manager can make:</b> these should stay human, and the product should make them fast.</li>
-  </ul>
-  <p>During the pilot we had customer feedback, not a systematic count. Next, I'd measure the edit rate across every pilot customer, sort the edits into these three groups, and decide what to build from there.</p>
-</section>
-</div>
-
-<div data-l="zh" hidden>
-<header class="hero">
-  <p class="eyebrow">案例・應用 AI</p>
-  <h1>AI 排出來的班表，怎樣才算夠好？</h1>
-  <p>店長每個月都要手動排班，一邊顧法規，一邊顧員工哪些時段能上、哪些不能。每個月都要花上好幾個小時。我們在一家人資 SaaS 公司做了 AI 智慧排班：它會在符合法規、照顧員工偏好的前提下，排出整個月的班表，最後由店長決定要留哪些。</p>
-  <p class="small">我是這個專案的產品經理。公司、產品和客戶名稱都不寫。</p>
-  <div class="kpis">
-    <div class="kpi"><b>1 個月</b><span>一次排完，符合法規與員工偏好</span></div>
-    <div class="kpi"><b>試用</b><span>真實客戶實際使用</span></div>
-    <div class="kpi"><b>店長決定</b><span>AI 給建議，店長決定採不採用</span></div>
-    <div class="kpi"><b>修改率</b><span>我們選定的品質指標</span></div>
+<div class="read">
+  <p class="lead"><span lang="zh-Hant">店長每個月手動排班，要顧法規，也要顧每個人的偏好，得花上好幾個小時。我們做的 AI 一次排出整個月，再由店長決定要留哪些。</span><span lang="en">Store managers build each month’s shifts by hand, balancing labor law with what each person can work. It takes hours. Our AI drafts the whole month at once, and the manager decides what to keep.</span></p>
+  <section class="play" aria-labelledby="ph">
+    <h2 id="ph"><span lang="zh-Hant">你來當一次店長</span><span lang="en">You are the manager</span></h2>
+    <p class="say"><span lang="zh-Hant">AI 排好了一週的班。有三件事它不知道，點一下，幫它改掉。</span><span lang="en">The AI has drafted a week. There are three things it doesn’t know. Tap to fix them.</span></p>
+    <div class="desk">
+      <ul class="hints">
+        <li><button type="button" data-fix="rule" aria-pressed="false"><b><span lang="zh-Hant">週六有活動，早班要 3 個人</span><span lang="en">Event on Saturday, 3 people in the morning</span></b></button><p><span lang="zh-Hant">AI 不知道的規則。值得加進引擎的參數。</span><span lang="en">A rule it didn’t have. Worth a new parameter.</span></p></li>
+        <li><button type="button" data-fix="taste" aria-pressed="false"><b><span lang="zh-Hant">雅婷比較想上早班</span><span lang="en">Tina prefers mornings</span></b></button><p><span lang="zh-Hant">它看輕了的偏好。值得調整權重。</span><span lang="en">A preference it underweighted. Worth tuning.</span></p></li>
+        <li><button type="button" data-fix="human" aria-pressed="false"><b><span lang="zh-Hant">阿哲週四要陪媽媽看診</span><span lang="en">Jay takes his mom to the doctor on Thursday</span></b></button><p><span lang="zh-Hant">只有店長知道的事。留給人判斷，讓它改得快。</span><span lang="en">Only the manager knows this. Keep it human and make it quick.</span></p></li>
+      </ul>
+      <div>
+        <table id="roster"></table>
+        <div class="meter"><b class="num" id="rate" aria-live="polite">0<small>%</small></b><p><span lang="zh-Hant">示意修改率</span><span lang="en">Illustrative edit rate</span><br><span id="count"></span></p><button class="btn" id="again" type="button"><span lang="zh-Hant">重來</span><span lang="en">Start over</span></button></div>
+      </div>
+    </div>
+    <p class="at"><span lang="zh-Hant">人名和班表都是示意，不是客戶資料。每一格也可以自己點著改。</span><span lang="en">People and shifts are made up, not customer data. You can also tap any cell to change it.</span></p>
+  </section>
+  <div class="notes">
+    <section><h2><span lang="zh-Hant">合規之後，為什麼看「還要改多少」</span><span lang="en">Once it’s legal, why look at edits?</span></h2><p><span lang="zh-Hant">一份班表可以完全合法，卻對店長沒有用。店長用這個功能，是為了少花時間排班，所以我們看 AI 排完之後，他還要動手改多少。</span><span lang="en">A schedule can be fully legal and still useless to the manager. People use this feature to spend less time scheduling, so we looked at how much they still had to change after the AI was done.</span></p></section>
+    <section><h2><span lang="zh-Hant">我做的事</span><span lang="en">My part</span></h2><p><span lang="zh-Hant">開工前先弄懂店長怎麼排班，再參與把法規和偏好定成引擎的參數。這套參數成為 AI 工程師打造引擎的核心。</span><span lang="en">Before anything was built, I worked through how managers really schedule. Then I helped define labor-law rules and preferences as the engine’s parameters. Those became the core of what the AI engineers built.</span></p></section>
+    <section><h2><span lang="zh-Hant">AI 出錯的時候</span><span lang="en">When the AI is wrong</span></h2><p><span lang="zh-Hant">每個調整都是建議，店長沒採用，就不會進班表。風險還是在：看起來合理的錯，店長可能沒發現。所以讓錯誤容易被看出來，也是產品的事。</span><span lang="en">Every change is a suggestion. Nothing enters the schedule unless the manager accepts it. Some risk stays: a plausible mistake can slip past. So making mistakes easy to spot is part of the product.</span></p></section>
+    <section><h2><span lang="zh-Hant">還沒解的問題</span><span lang="en">Still open</span></h2><p><span lang="zh-Hant">試用拿到的是客戶回饋，還不是有系統的統計。下一步是量每個試用客戶的修改率，分成上面那三類，再決定做什麼。試用數字屬於公司，這裡不寫。</span><span lang="en">The pilot gave us customer feedback, not a systematic count. Next is measuring the edit rate for every pilot customer, sorting edits into the three kinds above, then deciding what to build. Pilot figures belong to the company, so they aren’t here.</span></p></section>
   </div>
-</header>
-
-<section>
-  <h2>評測與護欄，一次看</h2>
-  <ul>
-    <li><b>怎麼判斷品質：</b>看店長對 AI 初稿的修改率（改了多少、花多少時間），不用抽象的準確率。</li>
-    <li><b>護欄：</b>法規和員工偏好是引擎的參數；店長留在流程裡（人機協作，HITL），每個調整都是建議，由店長採用或不採用，沒有經過店長的內容不會進到班表。</li>
-    <li><b>下一步的評測：</b>量所有試用客戶的修改率，把修改分成「缺的規則」「偏好權衡」「只有店長能做的判斷」三類。</li>
-  </ul>
-</section>
-
-<section>
-  <h2>1 · 什麼叫「好」</h2>
-  <p>一份班表可以完全合法，卻對店長一點用都沒有。所以我們不用抽象的準確率評估 AI，而是決定看<b>修改率</b>：AI 排完之後，店長還要改多少、花多少時間。</p>
-  <p>這個數字直接對應使用者為什麼要用這個功能：少花時間排班。</p>
-</section>
-
-<section>
-  <h2>2 · AI 出錯時：把店長留在流程裡</h2>
-  <p>AI 提建議，店長做決定。AI 的調整都是建議，店長可以採用或不採用，所以錯的建議不會直接進到班表裡。這降低了風險，但沒有消除：看起來合理的錯誤，店長可能沒發現；改一個人的班，也可能牽動其他人。讓錯誤容易被看出來，也是產品要做的事。店長對員工的了解，很多是資料看不到的，這個設計把判斷留在店長手上。</p>
-</section>
-
-<section>
-  <h2>3 · 我的角色：把排班的經驗變成參數</h2>
-  <p>開工前，我先弄懂店長實際怎麼排班：哪些法規要守、員工的哪些偏好要考慮。接著參與把這些定義成排班引擎使用的參數，這套參數成為 AI 工程師打造排班引擎的核心。</p>
-</section>
-
-<section>
-  <h2>4 · 試用期看到的結果</h2>
-  <p>我們找了真實客戶試用。我們看的訊號是：AI 第一版班表，店長留下多少、還要自己改多少。</p>
-  <div class="callout"><p><b>能說什麼、不能說什麼。</b>試用回饋是訊號，不是結果。試用數字屬於公司，所以這裡不寫。</p></div>
-</section>
-
-<section>
-  <h2>5 · 還沒解的問題</h2>
-  <p>每一版班表，店長多少還是要改一些。真正有用的問題是：改的是哪一種？</p>
-  <ul>
-    <li><b>引擎還不知道的規則：</b>值得變成新的參數。</li>
-    <li><b>引擎權衡得不一樣的偏好：</b>值得調整。</li>
-    <li><b>只有店長能做的判斷：</b>應該留給人，產品要讓它改得很快。</li>
-  </ul>
-  <p>試用期間我們拿到的是客戶回饋，還不是有系統的統計。下一步，我會量所有試用客戶的修改率，把修改分成這三類，再決定要做什麼。</p>
-</section>
+  <p class="act next"><a class="btn main" href="./#talk"><span lang="zh-Hant">聊聊類似的問題</span><span lang="en">Talk about a problem like this</span></a><a class="btn" href="case-migration.html"><span lang="zh-Hant">下一個案例：舊版什麼時候下架</span><span lang="en">Next case: retiring an old version</span></a></p>
 </div>
 </main>
-<script>
-{
-const q=new URLSearchParams(location.search).get('lang');
-let lang=q==='zh'?'zh':'en';
-const b=document.getElementById('lang');
-const set=l=>{lang=l;document.documentElement.lang=l==='zh'?'zh-Hant':'en';document.querySelectorAll('[data-l]').forEach(d=>d.hidden=d.dataset.l!==l);b.textContent=l==='zh'?'EN':'中文';document.title=l==='zh'?'AI 排出來的班表，怎樣才算夠好？｜Liz 案例':'How good is an AI-made schedule? | Liz Li case'};
-b.addEventListener('click',()=>set(lang==='zh'?'en':'zh'));
-set(lang);
-}
-</script>
-</body></html>
+
+<div id="labels" aria-hidden="true"><span data-s="roster" data-a="r0" class="nm"><span lang="zh-Hant">小美</span><span lang="en">Mia</span></span><span data-s="roster" data-a="r1" class="nm"><span lang="zh-Hant">阿哲</span><span lang="en">Jay</span></span><span data-s="roster" data-a="r2" class="nm"><span lang="zh-Hant">雅婷</span><span lang="en">Tina</span></span><span data-s="roster" data-a="r3" class="nm"><span lang="zh-Hant">志明</span><span lang="en">Ming</span></span><span data-s="roster" data-a="r4" class="nm"><span lang="zh-Hant">佩君</span><span lang="en">Amy</span></span><span data-s="roster" data-a="d0" class="wk"><span lang="zh-Hant">一</span><span lang="en">Mon</span></span><span data-s="roster" data-a="d1" class="wk"><span lang="zh-Hant">二</span><span lang="en">Tue</span></span><span data-s="roster" data-a="d2" class="wk"><span lang="zh-Hant">三</span><span lang="en">Wed</span></span><span data-s="roster" data-a="d3" class="wk"><span lang="zh-Hant">四</span><span lang="en">Thu</span></span><span data-s="roster" data-a="d4" class="wk"><span lang="zh-Hant">五</span><span lang="en">Fri</span></span><span data-s="roster" data-a="d5" class="wk"><span lang="zh-Hant">六</span><span lang="en">Sat</span></span><span data-s="roster" data-a="d6" class="wk"><span lang="zh-Hant">日</span><span lang="en">Sun</span></span></div>
+
+<script src="lights.js?v=e79d73a6"></script>
+<script src="common.js?v=c771bfd5"></script>
+<script src="scenes.js?v=fb228725"></script>
+<script src="play.js?v=5d96a603"></script>
+<script src="roster.js?v=ca83513e"></script>
+</body>
+</html>

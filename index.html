@@ -1,974 +1,257 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liz Li product spec</title>
-<meta name="claude:search" content="A bilingual (English and Traditional Chinese) portfolio site for a senior product manager, written as a short product spec. Visitors paste a job description to see each requirement matched to evidence, scan key results and career versions, and browse AI-built work samples grouped by product stage from strategy to measurement, plus a side project. Clean white document look with deep-sea blue bands and a pink signal colour, like a résumé or PRD site.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;
---bg:light-dark(#F6F4F0,#2a2f3a);--paper:var(--bg);--line:light-dark(#E4DED4,#3a4050);
---ink:light-dark(#31344B,#e6e8ee);--soft:light-dark(#4A5266,#aab1c2);
---sea:var(--bg);--sky:#6C5CE7;--sky2:light-dark(#b9b1f3,#5b5299);--skyink:light-dark(#5a4bd6,#b3a8ff);--accbg:#6C5CE7;--accon:#ffffff;
---pink:light-dark(#c2410c,#ff9a62);--pinkink:var(--skyink);--gapink:light-dark(#b03a0a,#ff9a62);--solid:light-dark(#31344B,#e6e8ee);
---onsea:var(--ink);--onsea2:var(--soft);--onsea3:var(--soft);--searule:var(--line);--seatag:var(--tagrel);--seatagink:var(--ink);--tagrel:light-dark(#ECE6DC,#3a4152);--tagrelink:var(--ink);--onsolid:light-dark(#F6F4F0,#2a2f3a);--mkln:light-dark(#DDD6CB,#454c5c);--mkst:light-dark(#B3AA9C,#5d6577);--focus:var(--skyink);
---dk:light-dark(#DCD6CC,#1f232b);--lt:light-dark(#FFFFFF,#353b49);--raise:6px 6px 12px var(--dk),-6px -6px 12px var(--lt);--raise-s:4px 4px 8px var(--dk),-4px -4px 8px var(--lt);--inset:inset 4px 4px 8px var(--dk),inset -4px -4px 8px var(--lt)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-a{color:var(--skyink)}
-h1,h2,h3{line-height:1.1;margin:0;font-weight:600}
-h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.01em}
-h3{font-size:19px}
-p{margin:0}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.lead{color:var(--soft);font-size:17px;margin-top:10px}
-.scroll{overflow-x:auto}
-button,.btn{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-button.main,.btn.main{background:var(--ink);color:var(--bg)}
-button:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-button[disabled]{opacity:.5;cursor:wait}
-details summary{cursor:pointer;color:var(--skyink);font-weight:600;font-size:15px;min-height:32px;list-style:none;display:inline-flex;align-items:center;gap:6px}
-details summary::-webkit-details-marker{display:none}
-details summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;font-size:14px;line-height:1}
-details[open] summary::before{content:"–"}
-
-/* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--sea);color:var(--onsea)}
-nav{padding:0 max(5vw,16px)}
-nav .wrap{display:flex;gap:4px 20px;align-items:center;padding:8px 0}
-nav b{font-weight:700;margin-right:auto}
-nav .links{display:flex;gap:18px;overflow-x:auto;white-space:nowrap}
-nav a{color:var(--onsea2);text-decoration:none;font-size:15px;flex:none;padding:8px 0}
-nav a:hover{color:var(--onsea)}
-nav .btn.nb{min-height:36px;padding:6px 14px;font-size:14px;flex:none;white-space:nowrap;border-radius:18px}
-@media(max-width:560px){nav .btn.nb{padding:6px 10px;font-size:13px}nav b{display:none}}
-#lang{border-color:var(--sky);color:var(--onsea);min-height:38px;padding:6px 14px;border-radius:20px;flex:none}
-@media(max-width:760px){nav .links{display:none}}
-
-/* top */
-.top{background:var(--sea);color:var(--onsea);padding-top:clamp(22px,3vw,40px);padding-bottom:0}
-.meta{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px;color:var(--onsea3);border-top:1px solid var(--searule);border-bottom:1px solid var(--searule);padding:8px 0;margin-bottom:clamp(22px,3.5vw,44px)}
-.meta .open{color:var(--sky)}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
-.hero h1{font-size:clamp(44px,7vw,80px);font-weight:300;letter-spacing:-.02em;line-height:1}
-.role{font-size:18px;color:var(--sky);margin-top:14px;font-weight:500}
-.claim{font-size:clamp(24px,2.8vw,34px);line-height:1.25;margin-top:24px;font-weight:500}
-.hero .sub{color:var(--onsea2);margin-top:12px}
-.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.top .btn{border-color:var(--onsea);color:var(--onsea)}.top .btn.main{background:var(--sky);border-color:var(--sky);color:var(--sea)}
-
-/* matcher */
-.tool{background:var(--bg);color:var(--ink);border-radius:16px 16px 0 0;padding:clamp(18px,2.4vw,28px);box-shadow:0 -12px 40px rgba(0,0,0,.25)}
-.tool h2{font-size:24px}
-.tool label{display:block;font-size:15px;color:var(--soft);margin:6px 0 8px}
-textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;resize:vertical}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
-.small{font-size:14px;color:var(--soft)}
-.sum{margin-top:16px}
-.sum p{font-size:17px}
-.sum p b{font-size:28px;font-weight:600}
-.split{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line);margin:8px 0 6px}
-.split i{display:block}
-.k-fact{background:var(--solid)}.k-rel{background:var(--sky)}.k-gap{background:var(--pink)}
-.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--soft)}
-.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
-th{text-align:left;font-weight:600;font-size:14px;color:var(--soft);padding:8px 10px;border-bottom:1.5px solid var(--line)}
-td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-td small{display:block;color:var(--soft);font-size:13.5px;margin-top:3px}
-.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap}
-.tag.fact{background:var(--solid);color:var(--onsolid)}
-.tag.rel{background:var(--tagrel);color:var(--tagrelink)}
-.tag.gap{border:1.5px solid var(--pink);color:var(--pinkink)}
-.tblwrap{max-height:440px;overflow:auto}
-#aiBox{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
-#aiNote{margin-top:8px}
-
-/* results */
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px;margin-top:32px}
-.fig strong{display:block;font-size:clamp(36px,4.2vw,56px);font-weight:300;line-height:1;letter-spacing:-.02em}
-.fig strong em{font-style:normal;color:var(--pinkink)}
-.fig p{color:var(--soft);margin-top:8px;font-size:15px;line-height:1.35}
-.fig .fco{color:var(--pinkink);font-size:13.5px;margin-top:10px;font-weight:600}
-
-/* releases */
-.rel{background:var(--paper)}
-.gantt{margin-top:28px}
-.g{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:12px;align-items:center;padding:5px 0}
-.g span{font-size:15px}
-.g .tr{position:relative;height:20px}
-.g .tr i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--skyink);opacity:.35}
-.g.cur .tr i{background:var(--pink);opacity:1}
-.g.big .tr i{opacity:1;background:var(--solid)}
-.yrs{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-left:182px;margin-top:4px}
-.notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
-.note{background:var(--bg);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px}
-.note .v{font-size:14px;font-weight:600;color:var(--pinkink)}
-.note .when{color:var(--soft);font-size:14px}
-.note .head{font-size:16.5px;margin-top:4px;font-weight:500}
-.note ul{margin:8px 0 0;padding-left:18px}
-.note li{margin-bottom:5px;font-size:15px}
-.note details{margin-top:auto;padding-top:8px}
-@supports (grid-template-rows:subgrid){.note{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:6px}.note details{margin-top:0;align-self:start}}
-
-/* prototypes */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chips button{border-radius:22px;font-weight:500;min-height:40px;padding:6px 16px}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.protos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;margin-top:22px}
-.p{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
-.p .pic{height:150px;background:var(--sea);position:relative;overflow:hidden}
-.p .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.p .st{font-size:13px;font-weight:600;color:var(--pinkink)}
-.p .what{color:var(--soft);font-size:15px}
-.p details{margin-top:auto;padding-top:6px}
-.p details p{font-size:15px;margin-top:6px}
-.p details p+p{color:var(--soft);font-size:14px}
-.pic svg{position:absolute;inset:0;width:100%;height:100%}
-.fog{position:absolute;inset:0;font:13px/1.15 ui-monospace,Menlo,monospace;color:var(--sky);white-space:pre;overflow:hidden;padding:8px;cursor:crosshair;touch-action:none}
-.fog::after{content:"";position:absolute;inset:0;background:radial-gradient(circle 64px at var(--x,50%) var(--y,50%),transparent 0,transparent 40%,rgba(10,37,64,.96) 100%);pointer-events:none}
-.fog .cat{color:var(--pink);font-weight:700}
-.fogtip{position:absolute;right:10px;bottom:8px;font-size:13px;color:var(--onsea2);z-index:1}
-
-
-
-/* featured case */
-.feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);margin-top:28px;background:var(--sea);color:var(--onsea);border-radius:18px;padding:clamp(20px,3vw,36px);align-items:center}
-.feat h3{font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin-top:6px}
-.feat p{color:var(--onsea2);margin-top:10px}
-.flab{font-size:14px;font-weight:600;color:var(--pink)}
-.fnums{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;margin-top:20px}
-.fnums strong{display:block;font-size:clamp(24px,2.6vw,34px);font-weight:400;color:var(--onsea);line-height:1.05}
-.fnums span{display:block;font-size:13.5px;color:var(--onsea3);margin-top:4px;line-height:1.3}
-.flesson{border-left:3px solid var(--pink);padding-left:12px}
-.flesson b{color:var(--onsea)}
-.feat .small{color:var(--onsea3)}
-.feat .row .btn,.feat button.main{background:var(--sky);border-color:var(--sky);color:var(--sea)}
-.fpic{margin:0}.fpic img{width:100%;height:auto;border-radius:12px;display:block;background:#fff}
-dialog{width:min(1100px,96vw);height:min(90vh,1000px);padding:0;border:0;border-radius:14px;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:rgba(5,15,30,.6)}
-.dbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px 8px 18px;border-bottom:1px solid var(--line)}
-dialog iframe{width:100%;height:calc(100% - 62px);border:0;display:block;background:#f6f8fb}
-@media(max-width:900px){.feat{grid-template-columns:minmax(0,1fr)}.fpic{max-width:420px}}
-@media(max-width:560px){.fnums{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-
-/* low-fi animated mockups */
-.mk{height:118px;background:var(--paper);border-radius:9px;margin:-2px -4px 6px;overflow:hidden}
-.mk svg{display:block;width:100%;height:100%}
-.mk .ln{fill:var(--mkln)}.mk .bx{fill:var(--bg);stroke:var(--mkln)}.mk .ink{fill:var(--ink)}.mk .pk{fill:var(--pink)}.mk .sk{fill:var(--sky)}.mk .st{stroke:var(--mkst);fill:none;stroke-width:2}.mk .stp{stroke:var(--pink);fill:none;stroke-width:2.5}
-.mk text{font:600 10px "Hanken Grotesk",sans-serif;fill:var(--ink)}
-.pop,.grow,.slide,.pulse,.drop{transform-box:fill-box;animation-duration:5s;animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:ease-out}
-.pop{animation-name:pop}.grow{animation-name:grow;transform-origin:left center}.slide{animation-name:slide;animation-timing-function:ease-in-out}.pulse{animation-name:pulse;transform-origin:center}.drop{animation-name:drop}
-@keyframes pop{0%,8%{opacity:0;transform:translateY(5px)}16%,86%{opacity:1;transform:none}100%{opacity:0}}
-@keyframes grow{0%,6%{transform:scaleX(0)}22%,86%{transform:scaleX(1)}100%{transform:scaleX(0)}}
-@keyframes slide{0%,10%{transform:translateX(0)}45%,55%{transform:translateX(var(--dx,100px))}90%,100%{transform:translateX(0)}}
-@keyframes pulse{0%,100%{opacity:.35}40%,60%{opacity:1}}
-@keyframes drop{0%,6%{opacity:0;transform:translateY(-22px)}18%,86%{opacity:1;transform:none}100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.pop,.grow,.slide,.pulse,.drop{animation:none}}
-
-/* lifecycle */
-.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px}
-.scale strong{display:block;font-size:clamp(32px,3.6vw,46px);font-weight:300;line-height:1}
-.scale strong em{font-style:normal;color:var(--pinkink)}
-.scale p{color:var(--soft);font-size:15px;margin-top:6px}
-.flow{display:flex;gap:6px;margin-top:34px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
-.flow button{flex:1 0 auto;min-width:112px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;font-weight:600;position:relative;scroll-snap-align:start}
-.flow button small{font-weight:400;color:var(--soft);font-size:13px}
-.flow button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--onsea)}
-.flow button[aria-pressed=true] small{color:var(--sky)}
-.flow button.all{min-width:80px;flex:0 0 auto}
-.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:18px}
-.wk{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
-.wk .stg{font-size:13px;font-weight:600;color:var(--skyink)}
-.wk h3{font-size:17.5px;line-height:1.25}
-.wk p{color:var(--soft);font-size:15px}
-.wk details{margin-top:auto;padding-top:4px}
-.wk details p{color:var(--ink);margin-top:6px;font-size:14.5px}
-.side{margin-top:44px}
-.protos{margin-top:14px}
-@media(max-width:700px){.scale{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* how */
-.how{background:var(--sea);color:var(--onsea)}
-.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
-.rules .ex{color:var(--onsea);border-left:3px solid var(--pink);padding-left:10px;margin-top:12px}
-.rules div{border-top:3px solid var(--sky);padding-top:12px}
-.rules p{color:var(--onsea2);font-size:15px;margin-top:6px}
-.labels{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;align-items:center;color:var(--onsea2);font-size:15px}
-.how .tag.fact{background:var(--sky);color:var(--sea)}.how .tag.rel{background:var(--seatag);color:var(--seatagink)}
-
-/* next release */
-.next .v{font-size:14px;color:var(--soft);letter-spacing:.04em}
-.next h2{margin-top:6px}
-.next .lead{max-width:46em}
-.asks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
-.asks div{border-top:3px solid var(--pink);padding-top:12px}
-.asks p{color:var(--soft);font-size:15px;margin-top:6px}
-.next .row{margin-top:26px}
-@media(max-width:900px){.asks{grid-template-columns:minmax(0,1fr)}}
-/* edu + contact */
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px)}
-.edu{padding-left:20px;margin:18px 0 0}
-.edu li{margin-bottom:8px}
-.contact .addr{font-size:clamp(20px,2.4vw,26px);font-weight:500;margin-top:16px}
-.contact .row{margin-top:14px}
-footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
-
-@media(max-width:1000px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.notes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}.tool{border-radius:16px}.top{padding-bottom:28px}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.notes,.rules{grid-template-columns:minmax(0,1fr)}.g{grid-template-columns:minmax(0,104px) minmax(0,1fr)}.yrs{margin-left:116px}.g span{font-size:13.5px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
-
-/* neumorphism layer */
-nav .wrap{position:relative}
-#menuBtn{display:none;min-height:38px;padding:6px 14px;border-radius:20px;flex:none;font-size:15px}
-@media(max-width:760px){#menuBtn{display:inline-flex}nav.open .links{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:2px;background:var(--bg);padding:8px max(5vw,16px) 16px;box-shadow:0 12px 18px -8px var(--dk)}nav.open .links a{padding:10px 0;font-size:16px}}
-.more{justify-content:center;margin-top:22px}
-.more[hidden],.cvdl[hidden]{display:none}
-.wk p,.fig p,.scale p,.rules p,.asks p,.p .what,.note li{font-size:16px}
-.small,.legend,.note .when,.flow button small,.tool label{font-size:15px}
-.fnums span,td small{font-size:14.5px}
-.wk details p{font-size:15.5px}
-nav{background:var(--bg);box-shadow:0 6px 14px -6px var(--dk)}
-nav a:hover{color:var(--skyink)}
-#lang{border:0;box-shadow:var(--raise-s);color:var(--ink);background:var(--bg)}
-.top{background:var(--bg);color:var(--ink);padding-bottom:clamp(30px,4vw,52px)}
-.meta .open,.role{color:var(--skyink)}
-button,.btn{border:0;border-radius:14px;background:var(--bg);color:var(--ink);box-shadow:var(--raise)}
-button:active,.btn:active{box-shadow:var(--inset)}
-button.main,.btn.main,.top .btn.main,.feat button.main,.feat .row .btn{background:var(--accbg);color:var(--accon);box-shadow:var(--raise)}
-button.main:active,.btn.main:active{box-shadow:inset 3px 3px 6px rgb(0 0 0 / .25)}
-.top .btn{color:var(--ink)}
-.tool{border-radius:24px;box-shadow:var(--raise);background:var(--bg)}
-textarea{border:0;background:var(--bg);border-radius:14px;box-shadow:var(--inset)}
-.split{background:var(--bg);box-shadow:var(--inset);height:14px;border-radius:8px}
-.k-rel{background:var(--sky2)}
-.tag.gap{color:var(--gapink)}
-#aiBox{border-top:0}
-.figs{gap:26px}
-.fig{padding:20px 22px;border-radius:20px;box-shadow:var(--raise)}
-.rel{background:var(--bg)}
-.g .tr{border-radius:7px;box-shadow:var(--inset)}
-.g .tr i{background:var(--sky2);opacity:1;border-radius:7px}
-.g.cur .tr i{background:var(--sky)}
-.g.big .tr i{background:var(--solid)}
-.note{border-radius:20px;box-shadow:var(--raise)}
-.p,.wk{border:0;border-radius:20px;box-shadow:var(--raise)}
-.p .pic{background:var(--bg);box-shadow:var(--inset);margin:10px 10px 0;border-radius:14px}
-.mk{background:var(--bg);box-shadow:var(--inset);border-radius:14px;margin:0 0 8px}
-.mk .pk{fill:var(--sky)}.mk .sk{fill:var(--sky2)}.mk .stp{stroke:var(--sky)}
-.flow{gap:12px;padding:10px 10px 16px;margin-inline:-10px}
-.flow button{border:0;background:var(--bg);box-shadow:var(--raise-s);border-radius:14px}
-.flow button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:var(--inset)}
-.flow button[aria-pressed=true] small{color:var(--skyink)}
-.chips button{border:0;box-shadow:var(--raise-s)}
-.chips button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:var(--inset)}
-.feat{background:var(--bg);color:var(--ink);border-radius:26px;box-shadow:var(--raise)}
-.feat p,.feat .small,.fnums span{color:var(--soft)}
-.fnums strong,.flesson b{color:var(--ink)}
-.flab{color:var(--skyink)}
-.flesson{border-left-color:var(--sky)}
-dialog{background:var(--bg);border-radius:22px}
-dialog::backdrop{background:rgb(49 52 75 / .55)}
-dialog iframe{background:var(--bg)}
-.how{background:var(--bg);color:var(--ink)}
-.rules{gap:24px}
-.rules div{border-top:0;padding:22px;border-radius:20px;box-shadow:var(--raise)}
-.rules p,.labels{color:var(--soft)}
-.rules .ex{color:var(--ink);border-left-color:var(--sky)}
-.how .tag.fact{background:var(--solid);color:var(--onsolid)}.how .tag.rel{background:var(--tagrel);color:var(--tagrelink)}
-.asks{gap:24px}
-.asks div{border-top:0;padding:22px;border-radius:20px;box-shadow:var(--raise)}
-.asks h3{color:var(--skyink)}
-footer{border-top:0}
-.minis{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.minis div{padding:10px 16px;border-radius:14px;box-shadow:var(--inset)}
-.minis strong{display:block;font-size:24px;font-weight:500;line-height:1.15}
-.minis span{font-size:14.5px;color:var(--soft)}
-.tool h2{font-size:22px;line-height:1.25}
-.xopts{display:grid;gap:10px;margin-top:14px}
-.xopts button{text-align:left;padding:11px 16px;font-size:16px;min-height:44px;justify-content:flex-start}
-.xopts button[aria-pressed=true]{box-shadow:var(--inset);color:var(--skyink);font-weight:600}
-.xpanel{margin-top:16px;padding:18px 20px;border-radius:18px;box-shadow:var(--inset)}
-.xpanel h3{font-size:19px;line-height:1.3}
-.xpanel dl{margin:10px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:8px 14px}
-.xpanel dt{font-weight:600;color:var(--skyink);font-size:15px}
-.xpanel dd{margin:0;font-size:16px}
-.xpanel .go{display:inline-block;margin-top:12px;font-weight:600}
-#cases .feat+.feat{margin-top:30px}
-.fitband .tool{max-width:960px;border-radius:24px}
-.fitnote{margin-top:6px}
-.samplenote{margin:0 0 8px;color:var(--skyink);font-weight:500}
-td small{display:block;color:var(--soft);margin-top:4px}
-@media(max-width:760px){.xpanel dl{grid-template-columns:1fr;gap:2px}.xpanel dd{margin-bottom:8px}}
-
-/* 30-second intro */
-#intro{position:fixed;inset:0;z-index:100;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
-#intro[hidden]{display:none}
-#intro.out{opacity:0;transition:opacity .6s ease}
-body.introOn{overflow:hidden}
-.ibar{display:flex;align-items:center;gap:10px;padding:14px max(4vw,16px)}
-.ibar .sp{flex:1}
-.iname{font-size:16px;font-weight:600;color:var(--ink)}
-@media(max-width:760px){.iname{font-size:14px;flex-basis:100%;order:-1}.ibar{flex-wrap:wrap}}
-.ibar button{min-height:40px;padding:8px 16px;font-size:15px}
-.istage{position:relative;flex:1;display:grid;place-items:center;padding:0 max(6vw,20px)}
-.iscene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 max(6vw,20px);opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
-.iscene.on{opacity:1;visibility:visible;transition:opacity .5s ease}
-.iscene .ey{font-size:15px;font-weight:600;letter-spacing:.06em;color:var(--skyink);text-transform:uppercase}
-.iscene h2{font-size:clamp(38px,7vw,84px);font-weight:300;letter-spacing:-.02em;line-height:1.05;margin-top:12px}
-.iscene .lead2{font-size:clamp(18px,2.4vw,26px);color:var(--soft);margin-top:16px;max-width:900px}
-.iscene .quote{font-size:clamp(28px,4.6vw,56px);font-weight:500;line-height:1.2;max-width:1000px}
-.iscene .quote em{font-style:normal;color:var(--skyink)}
-.iscene h3{font-size:clamp(24px,3.4vw,40px);font-weight:500;line-height:1.2;max-width:1000px}
-.itl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px;width:min(100%,1000px)}
-.itl div,.inums div,.icards div{padding:20px 22px;border-radius:20px;box-shadow:var(--raise);text-align:left}
-.itl b{display:block;font-size:26px;font-weight:300;color:var(--skyink)}
-.itl strong{display:block;font-size:19px;margin-top:4px}
-.itl span,.inums span,.icards p{display:block;font-size:16px;color:var(--soft);margin-top:4px}
-.inums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px;width:min(100%,1000px)}
-.inums strong{display:block;font-size:clamp(40px,5.4vw,68px);font-weight:300;line-height:1;letter-spacing:-.02em}
-.icards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px;width:min(100%,1000px)}
-.icards strong{display:block;font-size:21px}
-.ichips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
-.ichips span{font-size:16px;font-weight:500;padding:7px 14px;border-radius:20px;box-shadow:var(--raise-s)}
-.iacts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
-.iscene svg{width:min(92vw,960px);height:auto;max-height:58vh;overflow:visible}
-#intro [hidden]{display:none!important}
-.iscene svg.iend{max-height:22vh}
-h1,h2,h3,p,li,dd{text-wrap:pretty}
-.ln-a{fill:none;stroke:var(--sky);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.ln-g{fill:none;stroke:var(--mkst);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.dotA{fill:var(--sky)}.cell{fill:var(--sky2)}.pillOn{fill:var(--sky)}
-.svt{fill:var(--ink);font-size:46px;font-weight:300;letter-spacing:-.01em}.svt.big{font-size:84px;fill:var(--skyink)}
-.dr{stroke-dasharray:1;stroke-dashoffset:1}
-.iscene.on .dr{animation:drw var(--t,1.2s) cubic-bezier(.55,0,.25,1) forwards;animation-delay:var(--d,0s)}
-@keyframes drw{to{stroke-dashoffset:0}}
-.fi{opacity:0}
-.iscene.on .fi{animation:fin .6s ease forwards;animation-delay:var(--d,0s)}
-@keyframes fin{to{opacity:1}}
-.iscene.on .spL{animation:spl .7s ease forwards;animation-delay:var(--d,0s)}
-.iscene.on .spR{animation:spr .7s ease forwards;animation-delay:var(--d,0s)}
-@keyframes spl{to{transform:translate(-70px,-14px) rotate(-6deg);opacity:.35}}
-@keyframes spr{to{transform:translate(70px,-14px) rotate(6deg);opacity:.35}}
-.spL{transform-origin:100% 50%;transform-box:fill-box}.spR{transform-origin:0 50%;transform-box:fill-box}
-.iscene.on .pulse{animation:fin .6s ease forwards,ipulse 1.6s ease-in-out infinite;animation-delay:var(--d,0s),calc(var(--d,0s) + .6s)}
-@keyframes ipulse{50%{opacity:.45}}
-#intro.paused .iscene *{animation-play-state:paused!important}
-.ichap{font-size:15px;font-weight:600;letter-spacing:.06em;color:var(--skyink);padding:5px 14px;border-radius:20px;box-shadow:var(--raise-s);margin-top:6px}
-.icap{font-size:clamp(24px,3.3vw,40px);font-weight:500;line-height:1.25;margin-top:10px;max-width:960px;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
-.isub{font-size:clamp(15px,1.7vw,19px);color:var(--soft);margin-top:10px}
-.iscene.on .rise{animation:rise .7s ease both}
-.iscene.on .rise.d1{animation-delay:.35s}.iscene.on .rise.d2{animation-delay:.7s}.iscene.on .rise.d3{animation-delay:1.05s}.iscene.on .rise.d4{animation-delay:1.4s}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.iprog{height:6px;margin:0 max(4vw,16px) 18px;border-radius:3px;box-shadow:var(--inset);overflow:hidden}
-.iprog i{display:block;height:100%;width:0;background:var(--sky)}
-.idots{display:flex;justify-content:center;gap:8px;padding-bottom:10px}
-.idots button{width:12px;height:12px;min-height:0;padding:0;border-radius:50%;box-shadow:var(--raise-s)}
-.idots button[aria-current=true]{background:var(--sky);box-shadow:none}
-@media(max-width:760px){.itl,.inums,.icards{grid-template-columns:1fr;gap:12px;margin-top:18px}.itl div,.inums div,.icards div{padding:12px 16px}.inums strong{font-size:36px}.iscene h2{font-size:40px}}
-@media(prefers-reduced-motion:reduce){.dr{stroke-dashoffset:0}.fi{opacity:1}.iscene.on .dr,.iscene.on .fi,.iscene.on .spL,.iscene.on .spR,.iscene.on .pulse{animation:none}.iscene.on .rise{animation:none}.iscene,.iscene.on,#intro.out{transition:none}}
-</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-</head>
-<body>
-<div id="intro" role="dialog" aria-modal="true" aria-labelledby="iTitle" hidden>
-  <div class="ibar"><span class="iname" id="iTitle" data-t="iT">Yifen (Liz) Li · Senior PM, applied AI and enterprise SaaS</span><span class="sp"></span><button type="button" id="iPause" data-t="iPa">Pause</button><button type="button" id="iLang">中文</button><button type="button" class="main" id="iSkip" data-t="iSk">Skip to the site</button></div>
-  <div class="istage" id="istage" aria-live="polite"></div>
-  <div class="idots" id="idots"></div>
-  <div class="iprog" aria-hidden="true"><i id="iprog"></i></div>
-</div>
-
-<nav aria-label="Sections"><div class="wrap">
-  <b data-t="navname">Liz Li</b>
-  <button id="menuBtn" type="button" aria-expanded="false" aria-controls="navlinks" data-t="menu">Menu</button>
-  <div class="links" id="navlinks"><a href="#cases" data-t="n1">Cases</a><a href="#results" data-t="n2">Impact</a><a href="#prototypes" data-t="n3">AI work</a><a href="#releases" data-t="n4">Career</a><a href="#contact" data-t="n5">Contact</a></div>
-  <button type="button" class="btn nb" id="replay" data-t="iReN">▶ 35-sec intro</button>
-  <a class="btn nb cvdl" href="https://drive.google.com/file/d/1hTim-fJz87k3RIYgaA3pG1MtvEm24wcC/view" target="_blank" rel="noopener" data-t="cvN">CV (PDF)</a>
-  <button id="lang" type="button" aria-label="Switch language">中文</button>
-</div></nav>
-
-<header class="top band" id="top"><div class="wrap">
-  <div class="meta"><span data-t="m1">Product spec v3.0</span><span class="open" data-t="m2">Every version pushes past the last</span><span data-t="m3">Taipei, Taiwan</span></div>
-  <div class="hero">
-    <div>
-      <h1 data-t="name">Yifen (Liz) Li</h1>
-      <p class="role" data-t="role">Senior PM · AI products and B2B SaaS</p>
-      <p class="claim" data-t="claim">I make AI features people actually use.</p>
-      <p class="sub" data-t="sub">8+ years in product, 7+ in B2B SaaS. I build my own prototypes with AI.</p>
-      <div class="minis" id="minis"></div>
-      <div class="acts">
-        <a class="btn main" href="#cases" data-t="b1">See case studies</a>
-        <a class="btn" href="#fit" id="goFit" data-t="b2">Check against your job description</a>
-      </div>
-    </div>
-
-    <section class="tool" id="explore" aria-labelledby="xpH">
-      <h2 id="xpH" data-t="xpH">Explore my experience by what your team needs</h2>
-      <div class="xopts" role="group" aria-labelledby="xpH" id="xopts"></div>
-      <div class="xpanel" id="xpanel" aria-live="polite"></div>
-    </section>
-
-  </div>
-</div></header>
-
-<section class="band" id="cases"><div class="wrap">
-  <h2 data-t="cxH">Selected case studies</h2>
-  <p class="lead" data-t="cxL">The calls I made, what they cost, and what is still open.</p>
-  <article class="feat" id="featAI">
-    <div class="ftxt">
-      <span class="flab" data-t="aLab">Case 1 · Applied AI</span>
-      <h3 data-t="aH">How do you know an AI-made schedule is good enough?</h3>
-      <p data-t="aP">AI drafts a full month of shifts within labor law and employee preferences, and the manager accepts or rejects each suggestion (human in the loop). We chose to judge quality by how much managers still had to edit.</p>
-      <div class="fnums" id="anums"></div>
-      <p class="flesson"><b data-t="aLb">Still open</b> <span data-t="aL">Managers still edit part of each draft. Next is sorting those edits: missing rules, preferences to tune, or calls that should stay human.</span></p>
-      <div class="row"><a class="btn main opencase" href="case-ai-scheduling.html" data-src="case-ai-scheduling.html" data-tt="aH2" data-t="fBtn">Read the full case</a></div>
-    </div>
-    <figure class="fpic"><div class="mk" style="height:auto;margin:0;border-radius:12px"><svg viewBox="0 0 300 250" aria-hidden="true"><rect x="10" y="10" width="280" height="230" rx="10" class="bx"/><rect x="26" y="26" width="110" height="10" rx="3" class="ink"/><rect x="30" y="52" width="28" height="22" rx="4" class="sk pop" style="animation-delay:0.00s"/><rect x="64" y="52" width="28" height="22" rx="4" class="ln pop" style="animation-delay:0.05s"/><rect x="98" y="52" width="28" height="22" rx="4" class="ln pop" style="animation-delay:0.10s"/><rect x="132" y="52" width="28" height="22" rx="4" class="sk pop" style="animation-delay:0.15s"/><rect x="166" y="52" width="28" height="22" rx="4" class="ln pop" style="animation-delay:0.20s"/><rect x="200" y="52" width="28" height="22" rx="4" class="ln pop" style="animation-delay:0.25s"/><rect x="234" y="52" width="28" height="22" rx="4" class="sk pop" style="animation-delay:0.30s"/><rect x="30" y="82" width="28" height="22" rx="4" class="ln pop" style="animation-delay:0.35s"/><rect x="64" y="82" width="28" height="22" rx="4" class="ln pop" style="animation-delay:0.40s"/><rect x="98" y="82" width="28" height="22" rx="4" class="pk pop" style="animation-delay:0.45s"/><rect x="132" y="82" width="28" height="22" rx="4" class="ln pop" style="animation-delay:0.50s"/><rect x="166" y="82" width="28" height="22" rx="4" class="ln pop" style="animation-delay:0.55s"/><rect x="200" y="82" width="28" height="22" rx="4" class="sk pop" style="animation-delay:0.60s"/><rect x="234" y="82" width="28" height="22" rx="4" class="ln pop" style="animation-delay:0.65s"/><rect x="30" y="112" width="28" height="22" rx="4" class="ln pop" style="animation-delay:0.70s"/><rect x="64" y="112" width="28" height="22" rx="4" class="sk pop" style="animation-delay:0.75s"/><rect x="98" y="112" width="28" height="22" rx="4" class="ln pop" style="animation-delay:0.80s"/><rect x="132" y="112" width="28" height="22" rx="4" class="ln pop" style="animation-delay:0.85s"/><rect x="166" y="112" width="28" height="22" rx="4" class="sk pop" style="animation-delay:0.90s"/><rect x="200" y="112" width="28" height="22" rx="4" class="ln pop" style="animation-delay:0.95s"/><rect x="234" y="112" width="28" height="22" rx="4" class="ln pop" style="animation-delay:1.00s"/><rect x="30" y="142" width="28" height="22" rx="4" class="sk pop" style="animation-delay:1.05s"/><rect x="64" y="142" width="28" height="22" rx="4" class="ln pop" style="animation-delay:1.10s"/><rect x="98" y="142" width="28" height="22" rx="4" class="ln pop" style="animation-delay:1.15s"/><rect x="132" y="142" width="28" height="22" rx="4" class="sk pop" style="animation-delay:1.20s"/><rect x="166" y="142" width="28" height="22" rx="4" class="ln pop" style="animation-delay:1.25s"/><rect x="200" y="142" width="28" height="22" rx="4" class="pk pop" style="animation-delay:1.30s"/><rect x="234" y="142" width="28" height="22" rx="4" class="sk pop" style="animation-delay:1.35s"/><rect x="30" y="172" width="28" height="22" rx="4" class="ln pop" style="animation-delay:1.40s"/><rect x="64" y="172" width="28" height="22" rx="4" class="ln pop" style="animation-delay:1.45s"/><rect x="98" y="172" width="28" height="22" rx="4" class="sk pop" style="animation-delay:1.50s"/><rect x="132" y="172" width="28" height="22" rx="4" class="ln pop" style="animation-delay:1.55s"/><rect x="166" y="172" width="28" height="22" rx="4" class="ln pop" style="animation-delay:1.60s"/><rect x="200" y="172" width="28" height="22" rx="4" class="sk pop" style="animation-delay:1.65s"/><rect x="234" y="172" width="28" height="22" rx="4" class="ln pop" style="animation-delay:1.70s"/><rect x="196" y="206" width="76" height="22" rx="6" class="sk"/><rect x="112" y="206" width="76" height="22" rx="6" class="ln"/></svg></div></figure>
-  </article>
-  <article class="feat" id="featLLM">
-    <div class="ftxt">
-      <span class="flab" data-t="lLab">Case 2 · Applied AI</span>
-      <h3 data-t="lH">When AI writes in a voice users don't recognize</h3>
-      <p data-t="lP">A beta LLM feature summarized care records for non-technical care staff. Its writing style didn't match how they normally describe their work, so we gave two versions and let each person pick.</p>
-      <div class="fnums" id="lnums"></div>
-      <p class="flesson"><b data-t="lLb">What the number means</b> <span data-t="lL">43% counts customers who tried it at least once. Today I'd also track who kept using it.</span></p>
-    </div>
-    <figure class="fpic"><div class="mk" style="height:auto;margin:0;border-radius:12px"><svg viewBox="0 0 300 250" aria-hidden="true"><rect x="10" y="10" width="280" height="230" rx="10" class="bx"/><rect x="26" y="26" width="120" height="10" rx="3" class="ink"/><rect x="26" y="50" width="248" height="8" rx="3" class="ln"/><rect x="26" y="66" width="220" height="8" rx="3" class="ln"/><rect x="26" y="82" width="236" height="8" rx="3" class="ln"/><rect x="26" y="114" width="118" height="96" rx="10" class="bx pop"/><rect x="156" y="114" width="118" height="96" rx="10" class="bx pop" style="animation-delay:.4s"/><rect x="38" y="128" width="70" height="8" rx="3" class="sk"/><rect x="38" y="144" width="92" height="7" rx="3" class="ln"/><rect x="38" y="158" width="80" height="7" rx="3" class="ln"/><rect x="168" y="128" width="70" height="8" rx="3" class="pk"/><rect x="168" y="144" width="92" height="7" rx="3" class="ln"/><rect x="168" y="158" width="86" height="7" rx="3" class="ln"/><rect x="38" y="186" width="44" height="14" rx="5" class="ln"/><rect x="168" y="186" width="44" height="14" rx="5" class="pk pulse"/></svg></div></figure>
-  </article>
-  <article class="feat" id="featMig">
-    <div class="ftxt">
-      <span class="flab" data-t="mLab">Case 3 · Product strategy and migration</span>
-      <h3 data-t="mH">When should we retire a version customers still rely on?</h3>
-      <p data-t="mP">Our first plan was a retirement date, and customers pushed back. We replaced the date with a usage number, moved different customers in different ways, and closed the gaps that kept people on the old version.</p>
-      <div class="fnums" id="mnums"></div>
-      <p class="flesson"><b data-t="mLb">Still open</b> <span data-t="mL">78% have tried the new version, but 40.6% use only it. Next is finding out why the rest go back.</span></p>
-      <div class="row"><a class="btn main opencase" href="case-migration.html" data-src="case-migration.html" data-tt="mH2" data-t="fBtn">Read the full case</a></div>
-    </div>
-    <figure class="fpic"><div class="mk" style="height:auto;margin:0;border-radius:12px"><svg viewBox="0 0 300 250" aria-hidden="true"><rect x="10" y="10" width="280" height="230" rx="10" class="bx"/><rect x="26" y="26" width="110" height="10" rx="3" class="ink"/><line x1="30" y1="205" x2="272" y2="205" stroke="var(--mkst)" stroke-width="1.5"/><line x1="30" y1="80" x2="272" y2="80" stroke="var(--mkst)" stroke-width="1.5" stroke-dasharray="6 6"/><rect x="226" y="62" width="44" height="12" rx="3" class="ln"/><path d="M34 172 L74 147 L114 124 L154 114 L194 113 L234 111 L264 106" fill="none" stroke="var(--sky)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="pop"/><circle cx="34" cy="172" r="5" class="sk"/><circle cx="264" cy="106" r="7" class="pk pulse"/><rect x="34" y="216" width="60" height="10" rx="3" class="ln"/><rect x="120" y="216" width="60" height="10" rx="3" class="sk"/><rect x="206" y="216" width="60" height="10" rx="3" class="pk"/></svg></div></figure>
-  </article>
-  <article class="feat" id="feat">
-    <div class="ftxt">
-      <span class="flab" data-t="fLab">Featured case</span>
-      <h3 data-t="fH">Project: turn a client request into something usable in a validation environment, fast</h3>
-      <p data-t="fP">I set the requirements and guardrails, AI built it, and I verified it on realistic data before release.</p>
-      <div class="fnums" id="fnums"></div>
-      <p class="flesson"><b data-t="fLb">The lesson</b> <span data-t="fL">AI's own tests passed, but realistic data exposed an edge case. PM validation on real data is now a fixed step.</span></p>
-      
-      <div class="row"><a class="btn main opencase" href="case-custom-services.html" data-src="case-custom-services.html" data-tt="fH2" data-t="fBtn">Read the full case</a><span class="small" data-t="fZh">The full case is in Chinese.</span></div>
-    </div>
-    <figure class="fpic"><div class="mk" style="height:auto;margin:0;border-radius:12px"><svg viewBox="0 0 300 250" aria-hidden="true"><rect x="10" y="10" width="280" height="230" rx="10" class="bx"/><rect x="24" y="24" width="120" height="10" rx="3" class="ink"/><rect x="24" y="50" width="50" height="8" rx="3" class="ln"/><rect x="84" y="46" width="190" height="16" rx="4" class="bx"/><rect x="24" y="74" width="50" height="8" rx="3" class="ln"/><rect x="84" y="70" width="190" height="16" rx="4" class="bx"/><rect x="24" y="98" width="50" height="8" rx="3" class="ln"/><rect x="84" y="94" width="190" height="16" rx="4" class="bx"/><text x="24" y="132">Preview</text><rect x="24" y="140" width="250" height="10" rx="3" class="ln grow" style="animation-delay:.4s"/><rect x="24" y="156" width="220" height="10" rx="3" class="ln grow" style="animation-delay:.8s"/><rect x="24" y="172" width="250" height="10" rx="3" class="pk grow" style="animation-delay:1.2s"/><rect x="24" y="188" width="190" height="10" rx="3" class="ln grow" style="animation-delay:1.6s"/><rect x="24" y="208" width="80" height="22" rx="6" class="bx"/><g class="pop" style="animation-delay:2.4s"><rect x="190" y="208" width="84" height="22" rx="6" class="sk"/><text x="208" y="223">Confirm</text></g></svg></div></figure>
-  </article>
-  <dialog id="caseDlg" aria-label="Full case"><div class="dbar"><b id="caseTitle">Full case</b><button id="closeCase" type="button" data-t="close">Close</button></div><iframe id="caseFrame" title="Full case study"></iframe></dialog>
-</div></section>
-
-<section class="band" id="results"><div class="wrap">
-  <h2 data-t="rH">Results that held up</h2>
-  <div class="figs" id="figs"></div>
-</div></section>
-
-<section class="band" id="prototypes"><div class="wrap">
-  <h2 data-t="pH">Built with AI, across the whole product cycle</h2>
-  <p class="lead" data-t="pL">I decide the problem and make the calls. AI reads the data, checks the code and builds the first draft.</p>
-  <div class="scale" id="scale"></div>
-  <div class="flow" role="group" aria-label="Product stages" id="flow"></div>
-  <div class="works" id="works"></div>
-  <div class="row more"><button id="moreWorks" type="button"></button></div>
-  <h3 class="side" data-t="sideH">Side project</h3>
-  <div class="protos" id="protos"></div>
-</div></section>
-
-<section class="band how" id="how"><div class="wrap">
-  <h2 data-t="hH">Three calls I never hand to AI</h2>
-  <div class="rules" id="rules"></div>
-</div></section>
-
-<section class="band rel" id="releases"><div class="wrap">
-  <h2 data-t="cH">Career release notes</h2>
-  <div class="gantt" id="gantt"></div>
-  <div class="yrs" aria-hidden="true"><span>2008</span><span>2012</span><span>2016</span><span>2020</span><span>2024</span><span data-t="now">now</span></div>
-  <div class="notes" id="notes"></div>
-</div></section>
-
-<section class="band next" id="next"><div class="wrap">
-  <div class="v" data-t="xV">Runs in every version</div>
-  <h2 data-t="xH">What keeps pushing me past the ceiling</h2>
-  <p class="lead" data-t="xL">Each version of my career broke through the last one's ceiling: hardware to data, data to product, product to AI.</p>
-  <p class="lead" data-t="xN"></p>
-  <div class="asks" id="asks"></div>
-  <div class="row"><a class="btn main" href="#contact" data-t="xB">If your team works this way, let's talk</a></div>
-</div></section>
-
-<section class="band fitband" id="fitband"><div class="wrap">
-    <section class="tool" id="fit" aria-labelledby="fitH">
-    <h2 id="fitH" data-t="fitH">Does this spec fit your role?</h2>
-    <label for="jd" data-t="fitL">Paste a job description.</label>
-    <p class="small samplenote" id="sampleNote" data-t="sampN">This is a made-up sample job description, checked below. Replace it with yours.</p>
-    <textarea id="jd" rows="10"></textarea>
-    <div class="row">
-      <button class="main" id="run" type="button" data-t="run">Check fit</button>
-      <button id="clear" type="button" data-t="clr">Clear</button>
-      <button id="sampleBtn" type="button" data-t="sampB">Show the sample</button>
-    </div>
-    <p class="small fitnote" data-t="fitN">This is a keyword match with checks for years, team size, language and industry. It can be wrong, so read the evidence column.</p>
-    <p class="small" style="margin-top:4px"><span data-t="priv">The basic check runs in your browser and sends nothing.</span></p>
-    <div class="sum" id="sum"></div>
-    <div class="tblwrap scroll"><table class="stack" id="tbl"><thead><tr><th data-t="th1">Requirement</th><th data-t="th2">Evidence</th><th data-t="th3">Status</th></tr></thead><tbody id="rows"></tbody></table></div>
-    <div id="aiBox" hidden>
-      <div class="row" style="margin-top:0">
-        <button id="aiRun" type="button" data-t="ai">Closer read by Claude</button>
-        <span class="small" data-t="aiN">Sends the job description to Claude for analysis, using your own Claude account.</span>
-      </div>
-      <p class="small" id="aiNote" aria-live="polite"></p>
-    </div>
-  </section>
-</div></section>
-
-<section class="band" id="contact"><div class="wrap two">
-  <div>
-    <h2 data-t="eH">Education</h2>
-    <ul class="edu" id="edu"></ul>
-  </div>
-  <div class="contact">
-    <h2 data-t="kH">Let's talk</h2>
-    <p class="lead" data-t="kL">Senior PM roles · Taipei or remote in Taiwan</p>
-    <p class="addr">yifenliz.li@gmail.com</p>
-    <div class="row"><a class="btn main" href="mailto:yifenliz.li@gmail.com" data-t="mail">Email me</a><a class="btn" href="https://www.linkedin.com/in/yifenli" rel="noopener">LinkedIn</a><a class="btn cvdl" href="https://drive.google.com/file/d/1hTim-fJz87k3RIYgaA3pG1MtvEm24wcC/view" target="_blank" rel="noopener" data-t="cv">Download CV (PDF)</a></div>
-  </div>
-</div></section>
-
-
-
-<footer class="band"><div class="wrap"><span data-t="foot">December 2026</span></div></footer>
-
-<script>
+<title>Liz Li 李奕芬, Senior PM for AI and B2B SaaS</title>
+<meta name="description" content="Senior Product Manager in Taipei for AI products and B2B SaaS. Try her job in an interactive 3D page. 李奕芬，資深產品經理，專長 AI 產品與 B2B SaaS，台北。">
+<link rel="canonical" href="https://yifenli.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Liz Li 李奕芬">
+<meta property="og:title" content="Liz Li 李奕芬, Senior Product Manager">
+<meta property="og:description" content="動手試做她的工作：理順流程、改 AI 班表、決定舊版怎麼下架。Try her job for yourself.">
+<meta property="og:url" content="https://yifenli.github.io/">
+<meta property="og:image" content="https://yifenli.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Liz Li, Senior Product Manager, beside loose pieces of paperwork that fall into place on a floor of glowing blocks">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
 {
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-/* ---------- words ---------- */
-const T={
-en:{navname:'Liz Li',fLab:'Case 4 · Prototype and validate',fH:'Project: turn a client request into something usable in a validation environment, fast',fP:'I set the requirements and guardrails, AI built it, and I verified it on realistic data before release.',fLb:'The lesson',fL:'Define how you will validate at the same time as you define the requirement. That is how you know where delivery ends. AI\'s own tests passed, and only realistic data exposed an edge case.',fBtn:'Read the full case',fZh:'The full case is in Chinese.',fH2:'Custom services · full case',close:'Close',fAlt:'Low-fi sketch: preview the result, then confirm before anything is written',n1:'Cases',n2:'Impact',n3:'AI work',n4:'Career',n5:'Contact',
- m1:'Product spec v3.0',m2:'Every version pushes past the last',m3:'Taipei, Taiwan',
- name:'Yifen (Liz) Li',role:'Senior PM · Applied AI and enterprise SaaS',claim:'I turn complex enterprise workflows into AI products people trust and adopt.',sub:'8+ years in product, 7+ in B2B SaaS. I build my own prototypes with AI.',
- b1:'See case studies',b2:'Check against your job description',
- xpH:'Explore my experience by what your team needs',iT:'Yifen (Liz) Li · Senior PM, applied AI and enterprise SaaS',iPa:'Pause',iPl:'Play',iSk:'Skip to the site',iRe:'Watch the 35-second intro',iReN:'▶ 35-sec intro',cvN:'CV (PDF)',iEn:'Go to the site',xR:'Result',xP:'My part',xW:'Where',xG:'Read the case',xC:'See it in my career',
- cxH:'Selected case studies',cxL:'The calls I made, what they cost, and what is still open.',mLab:'Case 3 · Product strategy and migration',mH:'When should we retire a version customers still rely on?',mP:'Our first plan was a retirement date, and customers pushed back. We replaced the date with a usage number, moved different customers in different ways, and closed the gaps that kept people on the old version.',mLb:'Still open',mL:'78% have tried the new version, but 40.6% use only it. Next is finding out why the rest go back.',mH2:'Retiring an old version · full case',
- aLab:'Case 1 · Applied AI',aH:'How do you know an AI-made schedule is good enough?',aP:'AI drafts a full month of shifts within labor law and employee preferences, and the manager accepts or rejects each suggestion (human in the loop). We chose to judge quality by how much managers still had to edit.',aLb:'Still open',aL:'Managers still edit part of each draft. Next is sorting those edits: missing rules, preferences to tune, or calls that should stay human.',aH2:'AI shift scheduling · full case',
- lLab:'Case 2 · Applied AI',lH:'When AI writes in a voice users don\'t recognize',lP:'A beta LLM feature summarized care records for non-technical care staff. Its writing style didn\'t match how they normally describe their work, so we gave two versions and let each person pick.',lLb:'What the number means',lL:'43% counts customers who tried it at least once. Today I\'d also track who kept using it.',
- fitN:'This is a keyword match with checks for years, team size, language and industry. It can be wrong, so read the evidence column.',
- fitH:'Check against your job description',fitL:'Paste the requirement lines from a job description.',sampN:'This is a made-up sample job description, checked below. Replace it with yours.',sampB:'Show the sample',run:'Check',clr:'Clear',
- priv:'The basic check runs in your browser and sends nothing.',
- th1:'Requirement',th2:'Evidence',th3:'Status',ai:'Closer read by Claude',aiN:'Sends the job description to Claude for analysis, using your own Claude account.',
- rH:'Results that held up',cH:'Career release notes',now:'now',more:'More',
- pH:'How I build with AI',pL:'I decide the problem and make the calls. AI reads the data, checks the code and builds the first draft.',call:'Key call',sideH:'Side project',all:'All',works:n=>n===1?'1 work':`${n} works`,shows:'What it shows',
- hH:'Three calls I never hand to AI',lab:'Every claim is labelled:',lf:'Fact',lr:'Inference',lg:'Gap',
- menu:'Menu',cv:'Download CV (PDF)',fewer:'Show highlights only',allWorks:n=>`See all ${n} works`,xV:'Runs in every version',xH:'What keeps pushing me past the ceiling',xL:'Each version of my career broke through the last one\'s ceiling: hardware to data, data to product, product to AI.',xN:'I have led product, customer success and a business unit, so I know how one product decision moves a whole company. AI is moving fast, and I want to test my own limits: to build, in this generation, product strength that shows up as real outcomes. A hands-on senior role or leading a team again both work for me; what matters is the problem and the people.',xB:'If your team works this way, let\'s talk',
- eH:'Education',kH:"Let's talk",kL:'Senior PM roles · Taipei or remote in Taiwan',mail:'Email me',foot:'December 2026',phN:'Visits and clicks are counted anonymously with PostHog. No cookies.',
- sum:(a,p,b)=>`<b>${a}</b> of ${b} requirements match, ${p} partly`,L:{fact:'Match',rel:'Partly',gap:'Not shown'},
- none:'Not shown yet. Happy to discuss.',empty:'Paste a few requirement lines to see the match.',
- aiBusy:'Claude is reading…',aiDone:(f,i,g)=>`Claude: ${f} facts, ${i} inferences, ${g} gaps. Press Check fit to go back.`,aiFail:'Claude couldn\'t finish. The match above still stands.',aiRate:'Claude is busy. Try again in a minute.',aiPaste:'Paste a job description first.',
- lang:'中文',filters:{all:'All',product:'Products',work:'Work',tool:'Tools',game:'Games'},fogtip:'Move over the mist'},
-zh:{navname:'李奕芬 Liz',fLab:'案例 4・原型驗證',fH:'專案：把客戶的需求，快速做到驗證環境可以使用',fP:'需求和規則由我定，程式由 AI 寫，最後由我用接近真實的資料驗證、放行。',fLb:'最重要的一課',fL:'界定需求的同時，要定義驗證機制，才知道交付的邊界。AI 自己的測試全部通過，換成接近真實的資料才發現邊界問題。',fBtn:'看完整案例',fZh:'',fH2:'專屬服務・完整個案',close:'關閉',fAlt:'Low-fi 示意：先試算結果，確認後才寫入',n1:'案例',n2:'成果',n3:'AI 工作',n4:'經歷',n5:'聯絡',
- m1:'產品規格書 v3.0',m2:'每一版都要突破上一版',m3:'台灣台北',
- name:'李奕芬 Liz Li',role:'資深產品經理 · 應用 AI 與企業 SaaS',claim:'我把複雜的企業工作流程，做成使用者信任、願意持續用的 AI 產品。',sub:'8 年以上產品經驗，其中 7 年以上在 B2B SaaS。自己用 AI 做原型。',
- b1:'看案例',b2:'用你的職缺描述比對',
- xpH:'依你團隊的需要，看我的經驗',iT:'李奕芬 Liz Li · 資深產品經理，應用 AI 與企業 SaaS',iPa:'暫停',iPl:'播放',iSk:'直接看網站',iRe:'看 35 秒介紹',iReN:'▶ 35 秒介紹',cvN:'履歷 PDF',iEn:'進入網站',xR:'成果',xP:'我做的事',xW:'在哪裡',xG:'看完整案例',xC:'看職涯紀錄',
- cxH:'精選案例',cxL:'我做了什麼決定、放棄了什麼、還有什麼沒解。',mLab:'案例 3・產品策略與轉版',mH:'客戶還在依賴的舊版，什麼時候可以下架？',mP:'第一版計畫是訂一個下架日期，結果客戶反彈。我們改用使用率取代日期，不同客戶走不同的轉換路徑，並補上讓客戶留在舊版的缺口。',mLb:'還沒解的問題',mL:'78% 的客戶用過新版，但只有 40.6% 只用新版。下一步是找出其他人為什麼回到舊版。',mH2:'舊版下架・完整案例',
- aLab:'案例 1・應用 AI',aH:'AI 排出來的班表，怎樣才算夠好？',aP:'AI 在符合法規、照顧員工偏好的前提下排出整月班表，每個建議都由店長決定採不採用（人機協作，HITL）。我們決定用「店長還要改多少」來判斷品質。',aLb:'還沒解的問題',aL:'店長每一版還是要改一些。下一步是把這些修改分類：缺的規則、要調的偏好，還是應該留給人的判斷。',aH2:'AI 智慧排班・完整案例',
- lLab:'案例 2・應用 AI',lH:'AI 寫的紀錄，不像照護人員會說的話',lP:'beta LLM 功能幫非技術背景的照護人員把照護紀錄寫成摘要。它的寫法和照護人員平常的敘述方式不一樣，所以我們改成產出兩種版本，讓使用者自己選。',lLb:'這個數字的意思',lL:'43% 算的是用過至少一次的客戶。現在的我，會再追蹤有多少人持續使用。',
- fitN:'這是關鍵字比對，會檢查年資、團隊人數、語言和產業，但仍可能判斷錯，請以「證據」欄為準。',
- fitH:'用你的職缺描述比對',fitL:'貼上職缺描述裡的條件。',sampN:'下面是一份虛構的範例職缺和比對結果。換成你的職缺描述，就能比對。',sampB:'看範例',run:'開始比對',clr:'清除',
- priv:'基本比對在你的瀏覽器裡進行，不會送出資料。',
- th1:'需求',th2:'證據',th3:'狀態',ai:'讓 Claude 細讀',aiN:'會把職缺描述送給 Claude 分析，用的是你自己的 Claude 帳號。',
- rH:'上線後站得住的成果',cH:'職涯版本紀錄',now:'現在',more:'更多',
- pH:'我怎麼用 AI 做產品',pL:'我定問題、做判斷、拍板；AI 讀資料、查程式碼、做出初稿。',call:'關鍵決策',sideH:'個人專案',all:'全部',works:n=>`${n} 件作品`,shows:'展現的能力',
- hH:'我不交給 AI 的三件事',lab:'每個說法都標清楚：',lf:'事實',lr:'推論',lg:'待補',
- menu:'選單',cv:'下載履歷 PDF',fewer:'只看精選',allWorks:n=>`看全部 ${n} 件作品`,xV:'每一版都在跑的核心',xH:'讓我一直突破天花板的事',xL:'我職涯的每一版，都在突破上一版的天花板：從硬體到數據，從數據到產品，從產品到 AI。',xN:'我帶過產品和客戶成功團隊，也代理過事業部總經理，所以知道一個產品決策會怎麼牽動整間公司。AI 技術正快速演進，我也想挑戰自己的極限，在這個世代真正做出看得見成果（outcome）的產品力。資深的第一線角色，或再次帶團隊，我都可以；我看重的是問題本身和一起做的人。',xB:'如果你的團隊也是這樣，我們聊聊',
- eH:'學歷與證照',kH:'聊聊吧',kL:'資深 PM 職缺 · 台北或台灣遠端',mail:'寄信給我',foot:'2026 年 12 月',phN:'本站用 PostHog 匿名統計瀏覽和點擊，不使用 cookie。',
- sum:(a,p,b)=>`${b} 項需求中，<b>${a}</b> 項相符，${p} 項部分相符`,L:{fact:'相符',rel:'部分相符',gap:'沒有證據'},
- none:'目前還沒有，歡迎聊聊。',empty:'貼上幾行職缺需求就能比對。',
- aiBusy:'Claude 正在細讀…',aiDone:(f,i,g)=>`Claude：${f} 項事實、${i} 項推論、${g} 項待補。按「開始比對」可回到原本結果。`,aiFail:'Claude 沒能完成，上面的比對結果仍然有效。',aiRate:'Claude 現在很忙，請稍後再試。',aiPaste:'請先貼上職缺描述。',
- lang:'EN',filters:{all:'全部',product:'產品',work:'工作原型',tool:'工具',game:'遊戲'},fogtip:'用游標撥開迷霧'}
-};
-
-/* ---------- data ---------- */
-const FIGS=[
- ['40.6<em>%</em>','Schedule-review customers using only the new version, up from 16.7% in 7 months. Goal: 50%','使用班表審核的客戶中，只用新版的比例；7 個月從 16.7% 上升，目標 50%',['MAYO Human Capital · 2025–2026','MAYO 人資科技 · 2025–2026']],
- ['3.6<em>×</em>','MRR in 12 months, from NT$0.94M to NT$3.4M','12 個月 MRR 成長為 3.6 倍（94 萬到 340 萬台幣）',['Jubo Healthcare · 2019–2025','智齡科技 Jubo · 2019–2025']],
- ['~20<em>%</em>','Daycare segment share in 24 months from launch: 150 of 720 institutions','日照產品上市 24 個月的市佔：720 家機構中的 150 家',['Jubo Healthcare · 2019–2025','智齡科技 Jubo · 2019–2025']],
- ['43<em>%</em>','Customers who write care logs and tried a beta LLM summary feature within 4 months','有寫照護日誌的客戶中，4 個月內用過 beta LLM 摘要功能的比例',['Jubo Healthcare · 2019–2025','智齡科技 Jubo · 2019–2025']],
- ['&lt;2.6<em>%</em>','Yearly customer churn, counted by customers','年客戶流失率，以客戶數計算',['Jubo Healthcare · 2019–2025','智齡科技 Jubo · 2019–2025']],
- ['US$42<em>M</em>','Annual revenue of the chipLED line I owned','我負責的 chipLED 產品線年營收（美元）',['LITE-ON Technology · 2018–2019','光寶科技 · 2018–2019']]
-];
-const Y0=2008,Y1=2027;
-const G=[
- ['MAYO Human Capital','MAYO 人資科技',2025.08,2027,'cur'],
- ['Jubo Healthcare','智齡科技 Jubo',2019.5,2025.08,'big'],
- ['LITE-ON','光寶科技',2018.17,2019.5,'big'],
- ['CECI Engineering','台灣世曦工程顧問',2017.67,2018.33,''],
- ['NTU, MS','台大碩士',2015,2017.5,''],
- ['NTU iNSIGHT Center','台大 iNSIGHT Center',2012.5,2015.25,''],
- ['Test Rite','特力集團',2008.83,2011.83,'']
-];
-const MINIS=[['3.6×','MRR in 12 months','12 個月 MRR 成長倍數'],['~20%','Share, 0 to 1 in 24 months','從 0 到 1，24 個月市佔'],['16.7→40.6%','Customers moved to a new version','客戶轉到新版的比例']];
-const ANUMS=[[['1 month','1 個月'],'Drafted in one run','一次排完整個月'],[['Pilot','試用'],'Tested with real customers','由真實客戶試用'],[['Manager','店長'],'Accepts or rejects each suggestion','決定採不採用每個建議'],[['Edit rate','修改率'],'The quality measure we chose','我們選定的品質指標']];
-const LNUMS=[['43%','Care-log customers who tried it in 4 months','有寫照護日誌的客戶中，4 個月內用過的比例'],['2','Versions offered, so staff could pick','產出兩種版本讓人選'],[['4 mo','4 個月'],'From beta launch','從 beta 上線起算']];
-const MNUMS=[['16.7→40.6%','Only-new-version customers, 7 months','只用新版的客戶，7 個月'],['78%','Have used the new version','用過新版的客戶']];
-const EXPLORE=[
- {id:'ai',o:['Build an AI product people adopt','做出使用者真的會用的 AI 產品'],r:['43% of care-log customers tried a beta LLM summary feature within 4 months; AI scheduling piloted with real customers','有寫照護日誌的客戶中，43% 在 4 個月內用過 beta LLM 摘要功能；AI 排班已由真實客戶試用'],
-  p:['Helped define the parameters at the core of an AI scheduling engine, judged by how much managers still edit. Turned an LLM into a simple summary tool for care staff, with two versions to pick from. Led a 3-person AI and data team to ship a first AI product.','參與定義 AI 排班引擎核心的參數，用店長還要改多少判斷品質；把 LLM 做成照護人員好上手的摘要工具，產出兩種版本讓人選；帶 3 人 AI 與數據團隊推出公司第一個 AI 產品。'],
-  w:['Jubo Healthcare, 2019 to 2025; MAYO Human Capital, now','智齡科技 Jubo（2019–2025）；MAYO 人資科技（現職）'],go:'#featAI',gk:'xG'},
- {id:'scale',o:['Scale an enterprise SaaS product','把企業 SaaS 產品做大'],r:['MRR 3.6× in 12 months (NT$0.94M to NT$3.4M); 10,000+ users','12 個月 MRR 成長為 3.6 倍（94 萬到 340 萬台幣）；1 萬名以上使用者'],
-  p:['Defined the B2B go-to-market plan and adjusted it with data. Scaled the platform with 2 PMs, 5 designers and 14 engineers. Built and led 10-person PM and design, and customer success teams.','訂 B2B 市場進入策略並以數據調整；與 2 位 PM、5 位設計師、14 位工程師擴展平台；建立並帶領 10 人的 PM 與設計團隊，以及客戶成功團隊。'],
-  w:['Jubo Healthcare','智齡科技 Jubo'],go:'#releases',gk:'xC'},
- {id:'pmf',o:['Find product-market fit','找到產品市場契合'],r:['A daycare product from 0 to about 20% segment share in 24 months: 150 of 720 institutions','日照產品從 0 開始，24 個月市佔約 20%：720 家機構中的 150 家'],
-  p:['Took the product from 0 to 1 through sharp positioning and repeated product-market-fit checks.','靠清楚的產品定位和一再驗證產品市場契合度，把產品從 0 做到 1。'],
-  w:['Jubo Healthcare','智齡科技 Jubo'],go:'#releases',gk:'xC'},
- {id:'migrate',o:['Lead a complex product migration','帶領複雜的產品轉版'],r:['Customers using only the new version: 16.7% to 40.6% in 7 months. The 50% goal is not reached yet','只用新版的客戶比例 7 個月從 16.7% 到 40.6%；還沒達到 50% 目標'],
-  p:['As the PM: a usage gate instead of a retirement date, separate paths for new and existing customers, and fixes for the gaps that kept people on the old version.','身為產品經理：用使用率門檻取代下架日期，新舊客戶走不同的轉換路徑，補上讓客戶留在舊版的缺口。'],
-  w:['MAYO Human Capital, 2025 to now','MAYO 人資，2025 至今'],go:'#featMig',gk:'xG'},
- {id:'proto',o:['Prototype and validate new ideas','快速做原型、驗證想法'],r:['Client requests quickly usable in a validation environment; 27 prototype versions for a new platform; a live product of my own','客戶需求快速做到驗證環境可以使用；新平台 27 版原型；自己做的產品已上線'],
-  p:['I set the requirements and guardrails, AI builds, and I check the result on realistic data before anything reaches a client.','需求和規則由我定，AI 動手做，交給客戶前由我用接近真實的資料驗證。'],
-  w:['MAYO Human Capital; Cats Cloud, my own product','MAYO 人資；個人產品 Cats Cloud'],go:'#feat',gk:'xG'}
-];
-const NOTES=[
- {v:'v3.0',w:['2025 – now','2025 – 現在'],h:['MAYO Human Capital','MAYO 人資科技'],r:['Senior PM, AI and Strategic Transformation','資深產品經理，AI 與策略轉型'],
-  hd:['Making AI how HR software gets built and delivered.','讓 AI 成為人資軟體打造與交付的方式。'],
-  b:[['Made custom work repeatable: AI builds, people decide, quickly usable in a validation environment','讓客製變成可重複的服務：AI 動手、人做判斷，快速做到驗證環境可以使用'],['AI scheduling: helped define the engine\'s parameters; piloted with real customers, judged by how much managers still edit','AI 排班：參與定義引擎參數；真實客戶試用，用店長還要改多少判斷品質'],['Prioritizes on evidence and turns laws and field data into rules engineers can build','用證據排優先，把法規和現場資料變成 RD 能開發的規則'],['Moved customers to a new version by usage, not a date: only-new-version customers went from 16.7% to 40.6% in 7 months','用使用率、而不是日期帶客戶轉版：只用新版的客戶比例 7 個月從 16.7% 到 40.6%'],['Made AI part of the team\'s daily work with 7+ reusable AI workflows','自建 7 個以上 AI 流程，讓 AI 成為團隊日常']]},
- {v:'v2.x',w:['2019 – 2025','2019 – 2025'],h:['Jubo Healthcare','智齡科技 Jubo'],r:['Data PM to Senior PM, AI and Data Science; acting BU general manager in 2022','從數據產品經理到 AI 與數據科學資深產品經理；2022 年代理事業部總經理'],
-  hd:['Grew MRR 3.6× in 12 months and shipped the company\'s first AI product.','12 個月 MRR 成長為 3.6 倍，推出公司第一個 AI 產品。'],
-  b:[['Daycare product 0 to 1, about 20% share in 24 months','日照產品從 0 到 1，24 個月市佔約 20%'],['43% of care-log customers tried a beta LLM summary feature in 4 months','有寫照護日誌的客戶中，43% 在 4 個月內用過 beta LLM 摘要功能'],['Platform to 10,000+ users; led 10-person PM and design team','平台擴展到 1 萬名以上使用者，帶 10 人 PM 與設計團隊'],['Founded the customer success team; yearly customer churn under 2.6%','創立客戶成功團隊，把年客戶流失率壓在 2.6% 以下']]},
- {v:'v1.0',w:['2018 – 2019','2018 – 2019'],h:['LITE-ON Technology','光寶科技'],r:['Overseas Product Manager','海外產品經理'],
-  hd:['Owned a US$42M-a-year global chipLED portfolio.','負責年營收 4,200 萬美元的全球 chipLED 產品線。'],
-  b:[['Tier-1 customers across the US, Europe and Asia','客戶遍及美、歐、亞的一線大廠'],['New IC-embedded product with a Korean customer, built across Taiwan and China','與韓國客戶合作 IC 內嵌新產品，跨台灣與中國交付']]},
- {v:'v0.x',w:['2008 – 2018','2008 – 2018'],h:['Earlier versions','早期版本'],r:['Training, research, project control','培訓、研究計畫、專案管控'],
-  hd:['Foundations in people, research and delivery.','打下人、研究和交付的底子。'],
-  b:[['CECI Engineering: project control for a social housing project','台灣世曦工程顧問：社會住宅案專案管控'],['NTU iNSIGHT Center: ran Stanford ME310 and government research programs','台大 iNSIGHT Center：執行 Stanford ME310 與政府研究計畫'],['Test Rite: management training for 100+ managers','特力集團：規劃 100 多位主管的管理培訓']]}
-];
-const svg=i=>`<svg viewBox="0 0 340 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${i}</svg>`;
-const PICS={
- cats:svg(`<rect x="24" y="18" width="292" height="114" rx="8" fill="#fff"/><rect x="24" y="18" width="292" height="26" rx="8" style="fill:var(--tagrel)"/><rect x="24" y="36" width="292" height="8" style="fill:var(--tagrel)"/>
-  <text x="38" y="36" font-size="12" font-weight="600" fill="#31344B">Date ✓</text><text x="128" y="36" font-size="12" font-weight="600" fill="#31344B">Item ✓</text><text x="218" y="36" font-size="12" font-weight="600" fill="#31344B">Amount ✓</text>
-  ${[0,1,2,3].map(i=>`<rect x="38" y="${56+i*18}" width="60" height="8" rx="3" style="fill:var(--mkln)"/><rect x="128" y="${56+i*18}" width="${70-i*8}" height="8" rx="3" style="fill:var(--mkln)"/><rect x="218" y="${56+i*18}" width="44" height="8" rx="3" style="fill:${i==2?'var(--pink)':'var(--mkln)'}"/>`).join('')}`)
-};
-const PROTOS=[
- {k:'product',id:'cats',st:['Live','已上線'],t:['Cats Cloud','Cats Cloud 雲端記帳'],w:['Cloud bookkeeping where each shop runs its own books.','多店家各自記帳的雲端記帳系統。'],
-  c:['Rebuilt import around the Excel files customers already have.','匯入流程改成配合客戶手上現有的 Excel。'],s:['React, Supabase, Vercel. I debug production issues myself.','React、Supabase、Vercel，正式環境的問題我自己除錯。']}
-];
-
-const FNUMS=[[['~1 h','約 1 小時'],'Simple request to usable','簡單需求做到可用'],[['Hours','數小時'],'Complex rule logic to usable','複雜規則做到可用'],['10','Services tested one by one','逐一實測的服務數']];
-const SCALE=[['300<em>+</em>','AI work sessions in 6 months','6 個月內 300 次以上 AI 工作對話'],['~100','Shareable pages made','約 100 個可分享的網頁成品'],['7<em>+</em>','Reusable AI skills I built','自建 7 個以上可重複的 AI 流程'],['6','Product stages covered','涵蓋 6 個產品階段']];
-const STAGES=[['Strategy','策略與願景'],['Discovery','需求探索'],['Spec','規格定義'],['Prototype','原型驗證'],['Delivery','開發交付'],['Launch','上線推廣'],['Measure','追蹤成效']];
-const WORKS=[
- {m:'split',s:0,t:['Positioning two overlapping initiatives','兩個相近專案的產品定位'],w:['Drew one clear line between two projects that sounded alike.','替兩個名字像、範圍重疊的專案劃出清楚界線。'],d:['One-sentence boundary, backed by four frameworks, plus a four-step rule for triaging new requests.','一句話劃界線，用四個框架佐證，再訂出新需求進來時的四步分類規則。']},
- {m:'graph',s:1,top:1,t:['Attendance knowledge graph','出勤模組知識圖譜'],w:['Thousands of linked settings, mapped and checked against the code.','上千個互相牽動的設定，畫成圖並對照程式碼驗證。'],d:['Flags open disputes, known limits and orphan nodes, so new hires and engineers share one language.','標出待仲裁、已知邊界和孤立節點，讓新人和 RD 有共同語言。']},
- {m:'doc',s:2,t:['New product: roadmap-level spec','新專案：整個產品的 roadmap 層級'],w:['Shaping a 0-to-1 product: who it serves, what comes first, how it ships in phases.','從 0 到 1 定義新產品：給誰用、先做什麼、分幾期上線。'],d:['Scope, phasing and trade-offs across the whole product, reviewed with AI playing designer and engineer before any build.','整個產品的範圍、分期和取捨，開發前先請 AI 扮設計師和工程師來審。']},
- {m:'toggle',s:2,t:['Regulation change: a series of features','法規調整：一系列功能的層級'],w:['When a law changes, finding every feature it touches and keeping product lines consistent.','法規一改，找出所有受影響的功能，讓各產品線一致。'],d:['Verify the rule, map the impact, split the work, and iterate the spec with clickable screens until engineering and QA agree.','查證法條、盤點影響、分工，再用可點的畫面反覆修正規格，直到 RD 和 QA 都對齊。']},
- {m:'log',s:2,t:['Customer request: one feature, done right','客戶需求：單一功能或操作問題的優化'],w:['Tracing a recurring complaint to its root cause instead of patching the symptom.','把反覆出現的客戶問題追到根因，而不是只修表面。'],d:['Replay real usage to find the cause, then write rules engineers can build, including what must not change.','用真實使用紀錄找原因，再寫成 RD 能開發的規則，也寫明不能改變的既有行為。']},
- {m:'flow',s:3,t:['New platform prototypes, front and back office','新平台前後台原型'],w:['27 versions of clickable prototypes, each checked against the spec.','前後台共 27 版可操作原型，每版都對照規格檢查。'],d:['16 front-office and 11 back-office versions. AI ran a spec-versus-prototype diff to catch missed changes.','前台 16 版、後台 11 版。每版讓 AI 做規格對原型的差異檢查，抓出漏改。']},
- {m:'sheet',s:3,top:1,t:['Schedule export prototype','班表匯出原型'],w:['Exports real styled Excel files before any code is written.','開發前就能真的匯出有樣式的 Excel。'],d:['Pick the columns, export, check. Engineers and sales agreed on it before development. v4 to v6.1.','勾選欄位就能匯出，RD 和業務在開發前就能確認。從 v4 改到 v6.1。']},
- {m:'upload',s:3,t:['Punch backfill generator','打卡補登產生器'],w:['A stopgap tool for consultants while the real fix was built.','正式修正上線前，先幫顧問救火的小工具。'],d:['Upload three files and it works out which punches to backfill. The same rules became the long-term PRD.','上傳三份檔案，自動算出要補登哪些紀錄。同一套規則後來寫成長期解的 PRD。']},
- {m:'tickets',s:4,top:1,t:['Request-to-task AI skill','需求轉任務 AI 流程'],w:['22 requests became 13 root-caused tasks in 3 weeks.','3 週內 22 張需求單變成 13 張附根因的任務卡。'],d:['Reads tickets, checks code for the root cause, opens structured tasks with 23 trace links. Estimated 3 hours saved a week.','讀需求單、查程式碼找根因、開好結構化任務卡，建了 23 條追溯連結。估計每週省約 3 小時。']},
- {m:'timeline',s:6,top:1,t:['Two-track rollout timeline','新版上線雙軸時間線'],w:['A north-star metric decides when the old version can retire.','用北極星指標決定舊版什麼時候能下架。'],d:['A year and a half on two tracks, product and business. Full adoption rose from 16.7% to 40.6%; customer counts masked.','把一年半的歷程分成產品和商業兩條線。全面改用新版的比例從 16.7% 升到 40.6%，客戶家數已遮蔽。']}
-];
-
-const D=d=>`style="animation-delay:${d}s"`;
-const R=(x,y,w,h,c,a='',d=0,r=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" class="${c} ${a}" ${a?D(d):''}/>`;
-const C=(x,y,r,c,a='',d=0)=>`<circle cx="${x}" cy="${y}" r="${r}" class="${c} ${a}" ${a?D(d):''}/>`;
-const SV=i=>`<svg viewBox="0 0 300 118" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${i}</svg>`;
-const MOCK={
- chat:()=>SV(R(14,12,120,94,'bx')+R(22,22,70,14,'ln','pop',0,7)+R(54,42,72,14,'sk','pop',.6,7)+R(22,62,84,14,'ln','pop',1.2,7)+R(54,82,60,14,'sk','pop',1.8,7)+R(146,12,140,94,'bx')+R(156,22,56,34,'ln','pop',2.2)+R(220,22,56,34,'pk','pop',2.6)+R(156,64,120,32,'ln','pop',3)),
- split:()=>SV(`<circle cx="120" cy="59" r="42" class="st"/><circle cx="180" cy="59" r="42" class="st"/>`+`<text x="96" y="63">A</text><text x="196" y="63">B</text>`+`<rect x="148" y="12" width="4" height="94" class="pk grow" style="transform-origin:center top;animation-name:pop;animation-delay:1s"/>`+R(212,96,76,14,'ink','pop',2,4)),
- matrix:()=>SV([0,1,2,3].map(r=>[0,1,2,3,4,5].map(c=>R(18+c*45,12+r*24,40,18,(r+c)%5===3?'pk':'ln','pop',(r+c)*.3)).join('')).join('')),
- graph:()=>{const n=[[40,30],[100,70],[150,28],[200,80],[250,40],[120,104],[270,98]],e=[[0,1],[1,2],[2,4],[1,3],[3,4],[1,5],[3,6]];return SV(e.map(([a,b])=>`<line x1="${n[a][0]}" y1="${n[a][1]}" x2="${n[b][0]}" y2="${n[b][1]}" class="st"/>`).join('')+n.map((p,k)=>C(p[0],p[1],k===3?9:7,k===3?'pk':'sk','pulse',k*.5)).join(''))},
- doc:()=>SV(R(20,8,150,102,'bx')+[0,1,2,3,4,5].map(k=>R(32,20+k*14,k%3===2?80:124,7,'ln','grow',k*.35)).join('')+['P1','P2','P3'].map((t,k)=>`<g class="pop" ${D(2.4+k*.4)}>${R(190,18+k*30,90,22,k===0?'pk':'sk')}<text x="200" y="${33+k*30}">${t}</text></g>`).join('')),
- toggle:()=>SV([14,156].map(x=>R(x,12,130,94,'bx')+[0,1,2].map(k=>R(x+10+k*38,22,32,10,'ln')).join('')+`<rect x="${x+10}" y="34" width="32" height="3" class="pk slide" style="--dx:76px"/>`+R(x+10,48,110,8,'ln')+R(x+10,62,90,8,'ln')+R(x+10,76,100,8,'ln')).join('')),
- log:()=>SV([0,1,2,3,4,5].map(k=>R(20,10+k*17,k===3?180:150+((k*37)%60),10,k===3?'pk':'ln','pop',k*.25)).join('')+`<rect x="14" y="58" width="272" height="16" rx="4" class="sk pulse" style="opacity:.3"/>`+`<g class="pop" ${D(2.6)}>${R(214,58,70,16,'sk',undefined,0,8)}<text x="224" y="70">root cause</text></g>`),
- flow:()=>SV([0,1,2,3].map(k=>R(14+k*72,40,56,38,k===3?'pk':'bx')).join('')+`<line x1="70" y1="59" x2="230" y2="59" class="st"/>`+`<circle cx="74" cy="59" r="6" class="ink slide" style="--dx:150px"/>`),
- notebook:()=>SV(R(14,10,150,98,'bx')+[0,1,2,3,4].map(k=>R(26,22+k*16,k===4?60:120,7,'ln','grow',k*.4)).join('')+['client','rule','date'].map((t,k)=>`<g class="pop" ${D(2.2+k*.45)}>${R(182,16+k*32,100,22,k===1?'pk':'sk',undefined,0,11)}<text x="196" y="${31+k*32}">${t}</text></g>`).join('')),
- sheet:()=>SV(R(14,10,200,98,'bx')+[0,1,2,3,4].map(k=>R(24,20+k*18,10,10,'bx')+R(26,22+k*18,6,6,'pk','pop',k*.35,1)+R(42,22+k*18,150,6,'ln')).join('')+`<g class="pop" ${D(2.4)}>${R(230,38,56,42,'ink',undefined,0,8)}<path d="M258 48v18m-8-7l8 8 8-8" stroke="var(--bg)" stroke-width="3" fill="none"/></g>`),
- upload:()=>SV([0,1,2].map(k=>R(26+k*42,10,30,38,'sk','drop',k*.4)).join('')+R(14,54,150,52,'bx')+[0,1,2].map(k=>R(178,22+k*26,108,16,k===1?'pk':'ln','grow',1.8+k*.4,8)).join('')),
- gates:()=>SV(`<line x1="30" y1="59" x2="270" y2="59" class="st"/>`+[0,1,2,3,4,5].map(k=>C(30+k*48,59,13,'bx')+C(30+k*48,59,9,k===5?'pk':'sk','pop',k*.45)).join('')),
- tickets:()=>SV([0,1,2,3,4,5].map(k=>R(14+(k%2)*44,10+Math.floor(k/2)*34,38,26,'ln','pop',k*.2)).join('')+`<path d="M114 59h40m-8-7l8 7-8 7" class="stp"/>`+[0,1,2].map(k=>R(176,12+k*33,110,26,k===0?'pk':'sk','pop',1.8+k*.4)).join('')),
- steps:()=>SV(R(40,22,110,86,'bx')+R(30,16,110,86,'bx')+R(20,10,110,86,'bx')+[0,1,2,3].map(k=>R(30,22+k*18,8,8,'pk','pop',k*.5,2)+R(44,23+k*18,72,6,'ln')).join('')+R(160,30,126,58,'ln','pop',2.4,8)),
- chart:()=>SV(`<line x1="20" y1="104" x2="286" y2="104" class="st"/>`+[38,62,50,80,70,92].map((h,k)=>`<rect x="${30+k*42}" y="${104-h}" width="26" height="${h}" rx="3" class="${k===5?'pk':'sk'} pop" ${D(k*.3)}/>`).join('')),
- timeline:()=>SV([30,66].map((y,t)=>`<line x1="20" y1="${y}" x2="230" y2="${y}" class="st"/>`+[0,1,2,3].map(k=>C(40+k*56,y,6,t?'sk':'ink','pop',(t*4+k)*.3)).join('')).join('')+R(250,14,22,90,'bx')+`<rect x="252" y="16" width="18" height="86" rx="2" class="pk grow" style="transform-origin:center bottom;animation-name:pop;animation-delay:2.4s"/>`+`<line x1="244" y1="34" x2="278" y2="34" class="stp"/>`)
-};
-
-const RULES=[
- [['1 · The problem','1 · 定義問題'],['AI can draft and research. I decide which problem is worth solving, and for whom.','AI 可以查資料、寫初稿；哪個問題值得解、為誰解，由我決定。'],['Two look-alike projects: I drew the line before anyone built, so the team didn\'t build the same thing twice.','兩個名稱相近的專案，我在開工前劃清界線，團隊沒有重工。']],
- [['2 · The trade-offs','2 · 取捨'],['AI lays out the options. I choose what ships first and what waits.','AI 列出選項；什麼先做、什麼等一等，由我拍板。'],['A new product split into three phases, so the first could ship without waiting for the whole.','新產品切成三期，第一期不必等全部做完就能上線。']],
- [['3 · The release','3 · 放行'],['AI writes and tests. Nothing reaches a client until I check it on realistic data.','AI 寫、AI 測；但沒有我用接近真實的資料驗過，不會到客戶手上。'],['AI\'s own tests all passed; realistic data caught an edge case before any client saw it.','AI 自己的測試全過，是真實資料在客戶看到前抓到了邊界問題。']]
-];
-const ASKS=[
- [['Better decisions come from the team','好的決定來自團隊合作'],['Engineers and designers often bring a different design or catch edge cases I missed, and we decide together after talking it through.','工程師和設計師常提出不同的設計或做法，想到更多面向和我漏掉的邊界情況，我們討論後一起決定。']],
- [['Product strength is the bar','用產品力說話'],['Shipped is not the finish line. Lasting use is. On my current migration, a usage number, not a date, decides when the old version can retire.','上線不是終點，被持續使用才是。這次轉版，決定舊版何時下架的是使用率，不是日期。']],
- [['I connect the dots','把點連起來，創造 1+1>2'],['I am strong at seeing how problems relate. It is not about picking the easy one or the hard one; it is about connecting them so the whole adds up to more than the parts.','我擅長看出不同問題之間的關聯。重點不是挑簡單或困難的做，而是把它們串起來，創造更多 1+1>2 的可能。']]
-]
-const EDU=[
- ['<b>National Taiwan University</b>, MS, Computer-Aided Engineering','<b>國立臺灣大學</b> 土木工程碩士（電腦輔助工程）'],
- ['<b>National Chung Cheng University</b>, BS, Finance','<b>國立中正大學</b> 財務金融學士'],
- ['<b>PMP®</b>, valid to 2028','<b>PMP®</b> 證照，效期至 2028'],
- ['<b>Taiwan AI Academy</b>, 2019','<b>台灣人工智慧學校</b>，2019'],
- ['Mandarin native · English fluent','中文母語 · 英文流利']
-];
-
-/* ---------- fit checker data ---------- */
-const EV=[
- {id:'llm',t:['43% of care-log customers tried a beta LLM summary feature in 4 months','有寫照護日誌的客戶中，43% 在 4 個月內用過 beta LLM 摘要功能'],tags:['llm','large language','generative','genai','gen ai','gpt','ai feature','ai product','ai-powered','adoption','adopt','ai/ml','artificial intelligence','ai','生成式','語言模型','人工智慧','採用']},
- {id:'firstai',t:['Shipped Jubo\'s first AI product with a 3-person AI team','帶 3 人 AI 團隊推出 Jubo 第一個 AI 產品'],tags:['machine learning','ml','model','models','data science','data scientist','ai','deep learning','ai/ml','機器學習','模型','資料科學','演算法']},
- {id:'mayo',t:['AI scheduling at Taiwan\'s leading HRM SaaS: helped define the engine\'s parameters, piloted with real customers','台灣人資 SaaS 龍頭的 AI 排班：參與定義引擎參數，真實客戶試用'],tags:['ai','enterprise','workforce','scheduling','hr tech','hrtech','hcm','hrm','platform','排班','人資','平台','企業']},
- {id:'agents',t:['Directs AI agents daily with an alignment gate','每天指揮 AI agent 分工，開工前先對齊'],tags:['agent','agents','agentic','orchestration','automation','workflow','workflows','prompt','copilot','ai tools','ai-assisted','代理','AI 工具','自動化','工作流程','提示']},
- {id:'proto',t:['Builds own working prototypes with AI; 300+ AI work sessions in 6 months','自己用 AI 做可運作原型；6 個月 300 次以上 AI 工作對話'],tags:['prototype','prototyping','hands-on','hands on','technical','velocity','iterate','iteration','experiment','mvp','原型','實作','動手','技術背景','快速驗證']},
- {id:'growth',t:['Grew MRR 3.6× in 12 months (NT$0.94M to NT$3.4M)','12 個月 MRR 成長為 3.6 倍（94 萬到 340 萬台幣）'],tags:['growth','revenue','mrr','arr','go-to-market','go to market','gtm','funnel','monetization','pricing','commercial','kpi','okr','成長','營收','商業','市場策略','漏斗','定價']},
- {id:'zero',t:['0 to 1 product, about 20% share in 24 months','從 0 到 1 的產品，24 個月市佔約 20%'],tags:['0 to 1','0-to-1','zero to one','new product','product-market fit','product market fit','pmf','launch','launches','market share','greenfield','從零','0到1','新產品','上市','市佔']},
- {id:'scale',t:['Scaled to 10,000+ users with design and engineering','與設計、工程把平台擴展到 1 萬名以上使用者'],tags:['scale','scaling','cross-functional','cross functional','engineering','engineers','design','designers','ux','web','mobile','app','iot','end-to-end','跨部門','跨職能','工程','設計','規模']},
- {id:'lead',t:['Built and led 10-person PM, design and CS teams','建立並帶領 10 人的 PM、設計與客戶成功團隊'],tags:['lead','leadership','manage','management','mentor','mentoring','people','team','hire','hiring','coach','帶領','領導','管理','團隊','招募']},
- {id:'cs',t:['Yearly customer churn under 2.6% with health dashboards','用健康度儀表板把年客戶流失率壓在 2.6% 以下'],tags:['churn','retention','customer success','customer health','dashboard','dashboards','tableau','customer experience','nps','流失','留存','客戶成功','儀表板','客戶體驗']},
- {id:'data',t:['Data PM roots; SQL, BigQuery, Tableau','資料產品經理出身；SQL、BigQuery、Tableau'],tags:['sql','data','analytics','analytical','bigquery','metrics','data-driven','data driven','quantitative','insights','數據','資料','分析','指標']},
- {id:'migrate',t:['Moved customers to a new version: only-new-version share 16.7% to 40.6% in 7 months','帶客戶轉版：只用新版的客戶比例 7 個月從 16.7% 到 40.6%'],tags:['adoption','rollout','roll out','go-to-market','gtm','migration','launch','north star','north-star','outcome','outcomes','product-led','plg','導入','上線','轉換','北極星','採用','推廣']},
- {id:'roadmap',t:['Turns support data into ranked roadmaps','把客服資料變成有排序的 roadmap'],tags:['roadmap','roadmaps','prioritization','prioritize','strategy','strategic','vision','customer feedback','discovery','user research','customer needs','路線圖','優先','策略','願景','使用者研究','客戶需求']},
- {id:'b2b',t:['8+ years in product, 7+ in B2B SaaS for HR and health tech','8 年以上產品經驗，其中 7 年以上在人資與醫療 B2B SaaS'],tags:['b2b','saas','enterprise','software','hr','healthcare','health','regulated','compliance','product management','product manager','pm','軟體','醫療','法規','產品經理']},
- {id:'program',t:['PMP; cross-border delivery across R&D and manufacturing','PMP；跨國協調研發與製造交付'],tags:['program','programme','project','delivery','schedule','risk','risks','stakeholder','stakeholders','pmp','timeline','coordination','execution','dependencies','supply chain','manufacturing','專案','時程','風險','交付','利害關係人','協調','供應鏈']},
- {id:'global',t:['Global chipLED line with US$42M annual revenue, sold to Tier-1 customers','負責年營收 4,200 萬美元的全球 chipLED 產品線，客戶為一線大廠'],tags:['global','international','regional','apac','asia','tier-1','tier 1','customers','partners','hardware','semiconductor','p&l','portfolio','全球','國際','海外','硬體','半導體','客戶']},
- {id:'spec',t:['Writes PRDs and user stories in Agile teams','在敏捷團隊寫 PRD 和 user story'],tags:['prd','prds','spec','specs','specification','user stories','user story','agile','scrum','backlog','lifecycle','documentation','requirements','規格','需求','敏捷','文件']},
- {id:'align',t:['Aligns stakeholders before execution','執行前先讓利害關係人對齊'],tags:['align','alignment','influence','communicate','communication','executive','executives','partner','collaborate','collaboration','consensus','溝通','協作','共識','主管','對齊']},
- {id:'platform',t:['Wrote a 0-to-1 platform PRD and 27 prototype versions','寫了 0 到 1 新平台 PRD 和 27 版原型'],tags:['no-code','low-code','workflow','platform','0 to 1','prd','prototype','prototypes','information architecture','interaction design','工作流','平台','原型','資訊架構','互動設計']},
- {id:'measure',t:['Set tracking plans and a north-star metric; compared PostHog and GA4','訂埋點計畫和北極星指標，比較 PostHog 與 GA4'],tags:['tracking','instrumentation','analytics','north star','north-star','ga4','posthog','adoption','success metrics','metrics','dashboard','埋點','北極星','成效','指標','追蹤']},
- {id:'custom',t:['Built AI-made custom services on existing APIs, tested on realistic data','用 AI 把客製服務接上既有 API，並用接近真實的資料實測'],tags:['api','apis','integration','integrations','custom','customization','consultant','consultants','implementation','enterprise customers','客製','串接','整合','顧問','導入']},
- {id:'edu',t:['MS, National Taiwan University; BS, Finance','台大碩士、財金學士'],tags:['bachelor','bachelors','master','masters','degree','computer science','engineering','ms','bs','mba','學士','碩士','學歷','大學']},
- {id:'lang',t:['Mandarin native, English fluent','中文母語、英文流利'],tags:['english','mandarin','chinese','written','verbal','bilingual','英文','英語','中文']}
-];
-const cjk=/[\u3400-\u9fff]/;
-const RX=EV.map(e=>({...e,rx:e.tags.map(t=>cjk.test(t)?{test:s=>s.includes(t)}:new RegExp('(^|[^a-z0-9])'+t.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')+'([^a-z0-9]|$)','i'))}));
-
-/* ---------- state + render ---------- */
-let lang='en',filt='all',lastRows=[];
-try{lang=localStorage.getItem('lang')||((navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en')}catch(e){lang=(navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en'}
-const li=()=>lang==='zh'?1:0;
-
-const fogCell=()=>{let s='';const ch='.:;~-=+*%#';for(let r=0;r<11;r++){let l='';for(let c=0;c<54;c++)l+=ch[(r*7+c*11+((r*c)%5))%ch.length];if(r===5)l=l.slice(0,32)+' =^.^= '+l.slice(39);s+=l+'\n'}return esc(s).replace('=^.^=','<span class="cat">=^.^=</span>')};
-
-const drawProtos=()=>{
- const i=li(),w=T[lang];
- $('protos').innerHTML=PROTOS.filter(p=>filt==='all'||p.k===filt).map(p=>`<article class="p"><div class="pic">${PICS[p.id]}</div>
- <div class="body"><span class="st">${p.st[i]}</span><h3>${p.t[i]}</h3><p class="what">${p.w[i]}</p><details><summary>${w.call}</summary><p>${p.c[i]}</p><p>${p.s[i]}</p></details></div></article>`).join('');
- const f=$('fogBox');
- if(f){const mv=e=>{const r=f.getBoundingClientRect();f.style.setProperty('--x',(e.clientX-r.left)+'px');f.style.setProperty('--y',(e.clientY-r.top)+'px')};f.addEventListener('pointermove',mv);f.addEventListener('pointerdown',mv)}
-};
-let stage=-1,showAll=false,xsel='ai';
-const drawExplore=()=>{
- const i=li(),w=T[lang],x=EXPLORE.find(e=>e.id===xsel);
- $('xopts').innerHTML=EXPLORE.map(e=>`<button type="button" data-x="${e.id}" aria-pressed="${e.id===xsel}" aria-controls="xpanel">${e.o[i]}</button>`).join('');
- $('xpanel').innerHTML=`<h3>${x.o[i]}</h3><dl><dt>${w.xR}</dt><dd>${x.r[i]}</dd><dt>${w.xP}</dt><dd>${x.p[i]}</dd><dt>${w.xW}</dt><dd>${x.w[i]}</dd></dl><a class="go" href="${x.go}">${w[x.gk]} →</a>`;
-};
-$('xopts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;xsel=b.dataset.x;drawExplore();$('xopts').querySelector(`[data-x="${xsel}"]`).focus()});
-const drawWorks=()=>{
- const i=li(),w=T[lang];
- $('fnums').innerHTML=FNUMS.map(x=>`<div><strong>${Array.isArray(x[0])?x[0][i]:x[0]}</strong><span>${x[1+i]}</span></div>`).join('');
- document.querySelectorAll('[data-alt]').forEach(el=>{el.alt=w[el.dataset.alt]});
- $('scale').innerHTML=SCALE.map(x=>`<div><strong>${x[0]}</strong><p>${x[1+i]}</p></div>`).join('');
- const cnt=k=>WORKS.filter(x=>x.s===k).length;
- $('flow').innerHTML=`<button type="button" class="all" data-s="-1" aria-pressed="${stage===-1}">${w.all}<small>${WORKS.length}</small></button>`+STAGES.map((g,k)=>cnt(k)?`<button type="button" data-s="${k}" aria-pressed="${stage===k}">${g[i]}<small>${w.works(cnt(k))}</small></button>`:'').join('');
- const list=WORKS.filter(x=>stage<0?(showAll||x.top):x.s===stage);
- $('moreWorks').parentElement.hidden=stage>=0;
- $('moreWorks').textContent=showAll?w.fewer:w.allWorks(WORKS.length);
- $('moreWorks').setAttribute('aria-expanded',String(showAll));
- $('works').innerHTML=list.map(x=>`<article class="wk"><div class="mk">${MOCK[x.m]?MOCK[x.m]():''}</div><span class="stg">${STAGES[x.s][i]}</span><h3>${x.t[i]}</h3><p>${x.w[i]}</p><details><summary>${w.shows}</summary><p>${x.d[i]}</p></details></article>`).join('');
-};
-document.querySelectorAll('.opencase').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const f=$('caseFrame'),src=b.dataset.src+'?lang='+lang;if(f.getAttribute('src')!==src)f.setAttribute('src',src);$('caseTitle').textContent=T[lang][b.dataset.tt];const d=$('caseDlg');if(d.showModal)d.showModal();else d.setAttribute('open','')}));
-$('closeCase').addEventListener('click',()=>{const d=$('caseDlg');if(d.close)d.close();else d.removeAttribute('open')});
-{const nv=document.querySelector('nav'),mb=$('menuBtn');mb.addEventListener('click',()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',String(o))});$('navlinks').addEventListener('click',e=>{if(e.target.closest('a')){nv.classList.remove('open');mb.setAttribute('aria-expanded','false')}})}
-$('moreWorks').addEventListener('click',()=>{showAll=!showAll;drawWorks()});
-$('flow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stage=+b.dataset.s;drawWorks()});
-const drawStatic=()=>{
- const w=T[lang];
- document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
- document.querySelectorAll('[data-t]').forEach(el=>{const v=w[el.dataset.t];if(typeof v==='string')el.textContent=v});
- $('lang').textContent=w.lang;
- document.querySelectorAll('.cvdl').forEach(a=>a.setAttribute('href',lang==='zh'?'https://drive.google.com/file/d/1FX8TLYNELh8wNWI9JXRen8o-CEr-hm8I/view':'https://drive.google.com/file/d/1hTim-fJz87k3RIYgaA3pG1MtvEm24wcC/view'));
- const i=li();
- $('minis').innerHTML=MINIS.map(m=>`<div><strong>${m[0]}</strong><span>${m[1+i]}</span></div>`).join('');
- $('anums').innerHTML=ANUMS.map(x=>`<div><strong>${Array.isArray(x[0])?x[0][i]:x[0]}</strong><span>${x[1+i]}</span></div>`).join('');
- $('lnums').innerHTML=LNUMS.map(x=>`<div><strong>${Array.isArray(x[0])?x[0][i]:x[0]}</strong><span>${x[1+i]}</span></div>`).join('');
- $('mnums').innerHTML=MNUMS.map(x=>`<div><strong>${Array.isArray(x[0])?x[0][i]:x[0]}</strong><span>${x[1+i]}</span></div>`).join('');
- drawExplore();
- $('figs').innerHTML=FIGS.map(f=>`<div class="fig"><strong>${f[0]}</strong><p>${f[1+i]}</p><p class="fco">${f[3][i]}</p></div>`).join('');
- $('gantt').innerHTML=G.map(g=>`<div class="g ${g[4]}"><span>${g[i]}</span><div class="tr"><i style="left:${(g[2]-Y0)/(Y1-Y0)*100}%;width:${(g[3]-g[2])/(Y1-Y0)*100}%"></i></div></div>`).join('');
- $('notes').innerHTML=NOTES.map(n=>`<article class="note"><div class="v">${n.v} · ${n.w[i]}</div><h3>${Array.isArray(n.h)?n.h[i]:n.h}</h3><p class="when">${n.r[i]}</p><p class="head">${n.hd[i]}</p><details><summary>${w.more}</summary><ul>${n.b.map(x=>`<li>${x[i]}</li>`).join('')}</ul></details></article>`).join('');
- $('rules').innerHTML=RULES.map(r=>`<div><h3>${r[0][i]}</h3><p>${r[1][i]}</p><p class="ex">${r[2][i]}</p></div>`).join('');
- $('asks').innerHTML=ASKS.map(a=>`<div><h3>${a[0][i]}</h3><p>${a[1][i]}</p></div>`).join('');
- $('edu').innerHTML=EDU.map(e=>`<li>${e[i]}</li>`).join('');
- drawProtos();drawWorks();
-};
-
-const reqs=txt=>{
- txt=txt.trim();
- const first=txt.split('\n')[0].trim();
- if(first&&!/^[-•*·]/.test(first)&&(cjk.test(first)?first.length<=18:first.split(/\s+/).length<=9)&&!/[.:。：]$/.test(first))txt=txt.slice(first.length);
- const parts=txt.split(/\n|•|·|;|；|。|(?<=\.)\s+(?=[A-Z])/).map(s=>s.replace(/^[\s\-–—*]+/,'').replace(/^\d+[.)、]\s*/,'').trim());
- const heads=/^(what you|about (us|the)|who you|responsibilities|requirements|qualifications|benefits|why join|our team|the role|preferred|nice to have|工作內容|職務內容|職缺條件|條件要求|加分條件|福利|關於我們)/i;
- return [...new Set(parts.filter(s=>(cjk.test(s)?s.length>=6:s.length>=18)&&s.length<=260&&!heads.test(s)))].slice(0,30);
-};
-const QUAL=[
- r=>{const m=r.match(/(\d+)\s*\+?\s*(?:or more\s*|plus\s*)?(?:years?|yrs)/i)||r.match(/(\d+)\s*年\s*(?:以上|\+)?/);if(!m)return null;const n=+m[1];
-  if(n>8)return {k:'gap',n:[`Asks for ${n}+ years. I have 8+ in product, 7+ in B2B SaaS.`,`要求 ${n} 年以上；我有 8 年以上產品經驗，7 年以上在 B2B SaaS。`]};
-  if(n>7&&/saas|software|軟體/i.test(r))return {k:'rel',n:[`Asks for ${n}+ years of software. I have 7+ in B2B SaaS, 8+ in product.`,`要求 ${n} 年以上軟體經驗；我有 7 年以上 B2B SaaS、8 年以上產品經驗。`]};return null},
- r=>{const m=r.match(/(\d+)\s*\+?\s*(?:or more\s*)?(?:people|persons?|engineers|reports|members|direct reports|headcount|team members)/i)||r.match(/(\d+)\s*(?:人|位|名)/);if(!m||+m[1]<=10)return null;
-  return {k:'rel',n:[`Asks for ${m[1]}+ people. The largest team I have led is 10.`,`要求 ${m[1]} 人以上；我帶過最大的團隊是 10 人。`]}},
- r=>/japanese|korean|cantonese|vietnamese|thai|bahasa|german|french|spanish|日文|日語|韓文|韓語|粵語|越南|泰文|泰語|德文|法文|西班牙/i.test(r)?{k:'gap',n:['I work in Mandarin and English. My Korean is beginner level.','我的工作語言是中文和英文，韓文只有初級。']}:null,
- r=>/fintech|financial|banking|\bbank|insurance|insurtech|payments?|trading|brokerage|securities|crypto|lending|金融|銀行|保險|支付|證券|券商|加密|借貸/i.test(r)?{k:'rel',n:['No PM role in this industry yet. I hold a BS in Finance.','還沒在這個產業當過產品經理；我是財金系畢業。']}:null,
- r=>/gpu|cuda|kubernetes|compiler|firmware|robotics|autonomous|機器人|自駕|編譯器|韌體/i.test(r)?{k:'gap',n:['Not in my experience.','不在我的經驗範圍內。']}:null,
- r=>/a\/b|ab test|split test|eval(uation)?s?\b|benchmark|offline test|monitoring|fine-?tun|retrieval|\brag\b|評估|微調|監控|檢索|ab 測試/i.test(r)?{k:'gap',n:['This method is not shown in my work here. Happy to talk about what I have done near it.','這個方法目前沒有在作品中呈現，可以當面聊我做過的相近工作。']}:null,
- r=>/experiment|實驗/i.test(r)?{k:'rel',n:['No formal experiments shown here; my evidence is usage tracking and phased rollouts.','這裡沒有正式實驗的證據；我的證據是使用追蹤和分階段推出。']}:null
-];
-const rank={fact:2,rel:1,gap:0};
-const judge=(r,best)=>{let k=best>=2?'fact':best===1?'rel':'gap',note=null;for(const q of QUAL){const x=q(r);if(x&&rank[x.k]<rank[k]){k=x.k;note=x.n}else if(x&&!note)note=x.n}return {k,note}};
-const score=r=>RX.map(e=>({e,n:e.rx.reduce((a,x)=>a+(x.test(r)?1:0),0)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n);
-const SAMPLE={en:"Senior Product Manager, AI Platform (sample)\n- 5+ years of B2B SaaS product management\n- Shipped LLM or AI features that non-technical users adopt\n- Define success metrics and drive adoption of new product versions\n- Lead cross-functional teams of engineers and designers\n- Hands-on SQL and data analysis\n- Fluent in English and Mandarin\n- Manage a product team of 15+ people\n- Experience in fintech or payments",zh:"資深產品經理，AI 平台（範例）\n- 5 年以上 B2B SaaS 產品管理經驗\n- 推出過讓非技術使用者願意用的 LLM 或 AI 功能\n- 定義成功指標，推動新版本的導入和採用\n- 帶領工程師和設計師組成的跨職能團隊\n- 能自己寫 SQL、做數據分析\n- 中文和英文都要流利，能和海外團隊溝通\n- 帶領 15 人以上的產品團隊\n- 有金融或支付產業的產品經驗"};let isSample=false;
-const showSample=()=>{$('jd').value=SAMPLE[lang];isSample=true;$('sampleNote').hidden=false};
-const run=()=>{
- const w=T[lang],i=li();
- const R=reqs($('jd').value);
- if(!R.length){$('sum').innerHTML=`<p class="small">${w.empty}</p>`;$('rows').innerHTML='';lastRows=[];return}
- const rows=R.map(r=>{const s=score(r);const best=s[0]?.n||0;const j=judge(r,best);return {r,k:j.k,ev:s[0]?s[0].e.t[i]:'',note:j.note?j.note[i]:''}});
- lastRows=rows;
- const c={fact:0,rel:0,gap:0};rows.forEach(x=>c[x.k]++);
- const pct=k=>c[k]/rows.length*100;
- $('sum').innerHTML=`<p>${w.sum(c.fact,c.rel,rows.length)}</p>
- <div class="split" role="img" aria-label="${c.fact} ${w.L.fact}, ${c.rel} ${w.L.rel}, ${c.gap} ${w.L.gap}"><i class="k-fact" style="width:${pct('fact')}%"></i><i class="k-rel" style="width:${pct('rel')}%"></i><i class="k-gap" style="width:${pct('gap')}%"></i></div>
- <div class="legend"><span style="--c:var(--solid)">${c.fact} ${w.L.fact}</span><span style="--c:var(--sky2)">${c.rel} ${w.L.rel}</span><span style="--c:var(--pink)">${c.gap} ${w.L.gap}</span></div>`;
- $('rows').innerHTML=rows.map(x=>`<tr><td>${esc(x.r)}</td><td>${x.ev&&x.k!=='gap'?esc(x.ev):(x.note?'':`<span class="small">${w.none}</span>`)}${x.note?`<small>${esc(x.note)}</small>`:''}</td><td><span class="tag ${x.k}">${w.L[x.k]}</span></td></tr>`).join('');
- $('aiNote').textContent='';
-};
-const setLang=l=>{
- lang=l;try{localStorage.setItem('lang',l)}catch(e){}
- drawStatic();if(isSample)showSample();run();
-};
-$('lang').addEventListener('click',()=>setLang(lang==='zh'?'en':'zh'));
-$('run').addEventListener('click',run);
-$('clear').addEventListener('click',()=>{$('jd').value='';isSample=false;$('sampleNote').hidden=true;run();$('jd').focus()});
-$('sampleBtn').addEventListener('click',()=>{showSample();run()});
-$('jd').addEventListener('input',()=>{if(isSample){isSample=false;$('sampleNote').hidden=true}});
-$('goFit').addEventListener('click',e=>{e.preventDefault();$('fit').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setTimeout(()=>$('jd').focus({preventScroll:true}),400)});
-
-drawStatic();if(!$('jd').value.trim())showSample();run();
-
-/* optional closer read with Claude, for viewers who have it */
-window.claude?.use?.('sample').then(sample=>{
- if(!sample)return;
- $('aiBox').hidden=false;
- $('aiRun').addEventListener('click',async()=>{
-  const w=T[lang],i=li();
-  const jd=$('jd').value.trim();if(!jd){$('aiNote').textContent=w.aiPaste;return}
-  $('aiRun').disabled=true;$('aiNote').textContent=w.aiBusy;
-  const prompt=`You compare a job description with a candidate's evidence. Use ONLY the evidence list; never invent experience.
-Evidence (id: text):
-${EV.map(e=>e.id+': '+e.t[0]).join('\n')}
-
-Job description:
-"""${jd.slice(0,6000)}"""
-
-Return JSON: {"rows":[{"requirement":string,"evidence":[evidence ids],"label":"fact"|"inference"|"gap","note":string}]}. "fact" = an evidence item directly shows it, including any years, team size, language, industry or method the requirement names; "inference" = evidence suggests it but doesn't prove it, or meets it only in part; "gap" = nothing shows it or the requirement asks for more than the evidence shows. Be strict. Keep requirement under 12 words and note to one short sentence. Write requirement and note in ${lang==='zh'?'Traditional Chinese (Taiwan)':'English'}. At most 12 rows, in the job description's order.`;
-  try{
-   const out=await sample.json(prompt,{modelTier:'default'});
-   const rows=Array.isArray(out?.rows)?out.rows:[];
-   if(!rows.length)throw {};
-   const M={fact:'fact',inference:'rel',gap:'gap'};
-   const byId=Object.fromEntries(EV.map(e=>[e.id,e.t[i]]));
-   $('rows').innerHTML=rows.map(x=>{const k=M[x.label]||'gap';const ev=(Array.isArray(x.evidence)?x.evidence:[]).map(id=>byId[id]).filter(Boolean)[0];
-    return `<tr><td>${esc(x.requirement||'')}</td><td>${ev?esc(ev):`<span class="small">${w.none}</span>`}<small>${esc(x.note||'')}</small></td><td><span class="tag ${k}">${k==='rel'?w.lr:w.L[k]}</span></td></tr>`}).join('');
-   const c={fact:0,inference:0,gap:0};rows.forEach(x=>c[x.label]=(c[x.label]||0)+1);
-   $('aiNote').textContent=w.aiDone(c.fact,c.inference,c.gap);
-  }catch(err){
-   $('aiNote').textContent=err?.code==='rate_limited'?w.aiRate:w.aiFail;
-   if(err?.code==='not_granted')$('aiBox').hidden=true;
-  }finally{$('aiRun').disabled=false}
- });
-}).catch(()=>{});
-
-
-/* ---------- 30-second intro ---------- */
-const CV_URL=()=>lang==='zh'?'https://drive.google.com/file/d/1FX8TLYNELh8wNWI9JXRen8o-CEr-hm8I/view':'https://drive.google.com/file/d/1hTim-fJz87k3RIYgaA3pG1MtvEm24wcC/view';
-const SCENES=[
- {d:4,en:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-g spL" d="M220 210 H500" style="--d:1.3s"/><path class="ln-g spR" d="M500 210 H780" style="--d:1.3s"/><path class="ln-a dr" pathLength="1" d="M0 470 H480 Q500 470 500 450 V218" style="--d:0s;--t:1.3s"/><path class="ln-a dr" pathLength="1" d="M500 218 V140 Q500 120 520 120 H1000" style="--d:1.45s;--t:1.2s"/></svg><p class="icap fi" style="--d:.4s">Every ceiling is temporary.</p><p class="isub fi" style="--d:1.4s">3 industries. 1 line. Hardware, healthcare SaaS, HR SaaS.</p>`,zh:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-g spL" d="M220 210 H500" style="--d:1.3s"/><path class="ln-g spR" d="M500 210 H780" style="--d:1.3s"/><path class="ln-a dr" pathLength="1" d="M0 470 H480 Q500 470 500 450 V218" style="--d:0s;--t:1.3s"/><path class="ln-a dr" pathLength="1" d="M500 218 V140 Q500 120 520 120 H1000" style="--d:1.45s;--t:1.2s"/></svg><p class="icap fi" style="--d:.4s">每個天花板，都只是暫時的。</p><p class="isub fi" style="--d:1.4s">3 個產業，1 條線：硬體、醫療照護 SaaS、人資 SaaS。</p>`},
- {d:4,en:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-a dr" pathLength="1" d="M0 120 H280 Q320 120 320 160 V280 Q320 300 340 300 H400" style="--d:0s;--t:0.9s"/><path class="ln-a dr" pathLength="1" d="M400 260 H600 V340 H400 Z" style="--d:0.7s;--t:1s"/><path class="ln-g dr" pathLength="1" d="M440 260 V340 M560 260 V340" style="--d:1.3s;--t:0.5s"/><path class="ln-a dr" pathLength="1" d="M455 260 Q500 196 545 260" style="--d:1.5s;--t:0.6s"/><g class="fi" style="--d:1.9s"><circle class="cell" cx="500" cy="236" r="16"/></g><path class="ln-a dr" pathLength="1" d="M500 188 V138 M462 200 L434 166 M538 200 L566 166 M444 228 L404 214 M556 228 L596 214" style="--d:2.0s;--t:0.7s"/><path class="ln-a dr" pathLength="1" d="M600 300 H1000" style="--d:2.2s;--t:0.8s"/></svg><p class="ichap fi" style="--d:.2s">Industry 1 · Hardware</p><p class="icap fi" style="--d:.4s">Global chipLED line. Annual revenue US$42M.</p><p class="isub fi" style="--d:1.2s">2018–2019 · LITE-ON · Overseas product manager</p>`,zh:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-a dr" pathLength="1" d="M0 120 H280 Q320 120 320 160 V280 Q320 300 340 300 H400" style="--d:0s;--t:0.9s"/><path class="ln-a dr" pathLength="1" d="M400 260 H600 V340 H400 Z" style="--d:0.7s;--t:1s"/><path class="ln-g dr" pathLength="1" d="M440 260 V340 M560 260 V340" style="--d:1.3s;--t:0.5s"/><path class="ln-a dr" pathLength="1" d="M455 260 Q500 196 545 260" style="--d:1.5s;--t:0.6s"/><g class="fi" style="--d:1.9s"><circle class="cell" cx="500" cy="236" r="16"/></g><path class="ln-a dr" pathLength="1" d="M500 188 V138 M462 200 L434 166 M538 200 L566 166 M444 228 L404 214 M556 228 L596 214" style="--d:2.0s;--t:0.7s"/><path class="ln-a dr" pathLength="1" d="M600 300 H1000" style="--d:2.2s;--t:0.8s"/></svg><p class="ichap fi" style="--d:.2s">第一個產業・硬體</p><p class="icap fi" style="--d:.4s">賣到全世界的 chipLED，年營收 4,200 萬美元。</p><p class="isub fi" style="--d:1.2s">2018–2019 · 光寶科技 · 海外產品經理</p>`},
- {d:5,en:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-g dr" pathLength="1" d="M200 440 H820 M200 440 V140" style="--d:0s;--t:0.6s"/><path class="ln-a dr" pathLength="1" d="M0 300 H160 Q200 300 200 340 V410 C 380 402, 520 335, 640 238 S 790 140, 820 132" style="--d:0.3s;--t:1.8s"/><g class="fi" style="--d:1.9s"><text class="svt" x="215" y="250">MRR</text><text class="svt big" x="350" y="250">×3.6</text></g><path class="ln-g spL" d="M700 82 H820" style="--d:2.5s"/><path class="ln-g spR" d="M820 82 H940" style="--d:2.5s"/><path class="ln-a dr" pathLength="1" d="M820 132 V60 Q820 40 840 40 H1000" style="--d:2.6s;--t:0.9s"/></svg><p class="ichap fi" style="--d:.2s">Industry 2 · Healthcare SaaS</p><p class="icap fi" style="--d:.4s">SaaS for care homes. Monthly recurring revenue ×3.6 in 12 months.</p><p class="isub fi" style="--d:1.2s">2019–2025 · Jubo Healthcare · data PM to senior PM, AI and data science</p>`,zh:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-g dr" pathLength="1" d="M200 440 H820 M200 440 V140" style="--d:0s;--t:0.6s"/><path class="ln-a dr" pathLength="1" d="M0 300 H160 Q200 300 200 340 V410 C 380 402, 520 335, 640 238 S 790 140, 820 132" style="--d:0.3s;--t:1.8s"/><g class="fi" style="--d:1.9s"><text class="svt" x="215" y="250">MRR</text><text class="svt big" x="350" y="250">×3.6</text></g><path class="ln-g spL" d="M700 82 H820" style="--d:2.5s"/><path class="ln-g spR" d="M820 82 H940" style="--d:2.5s"/><path class="ln-a dr" pathLength="1" d="M820 132 V60 Q820 40 840 40 H1000" style="--d:2.6s;--t:0.9s"/></svg><p class="ichap fi" style="--d:.2s">第二個產業・醫療照護 SaaS</p><p class="icap fi" style="--d:.4s">照護機構用的 SaaS，月經常性營收（MRR）12 個月成長到原本的 3.6 倍。</p><p class="isub fi" style="--d:1.2s">2019–2025 · 智齡科技 Jubo · 從數據產品經理到 AI 與數據科學資深產品經理</p>`},
- {d:4,en:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-a dr" pathLength="1" d="M0 40 H100 Q140 40 140 80 V280 Q140 300 160 300 H300 L330 300 L350 240 L375 370 L400 200 L425 330 L445 300 H560" style="--d:0s;--t:1.5s"/><path class="ln-a dr" pathLength="1" d="M560 300 Q560 200 680 200 H820 Q900 200 900 280 Q900 360 820 360 H670 L620 405 L635 360 Q560 360 560 300 Z" style="--d:1.1s;--t:1.0s"/><path class="ln-g dr" pathLength="1" d="M620 262 H840 M620 300 H790" style="--d:2.0s;--t:0.6s"/><path class="ln-g dr" pathLength="1" d="M600 430 H710 Q726 430 726 448 Q726 466 710 466 H600 Q584 466 584 448 Q584 430 600 430 Z" style="--d:2.5s;--t:0.5s"/><g class="fi" style="--d:2.9s"><rect class="pillOn" x="760" y="430" width="142" height="36" rx="18"/></g><path class="ln-a dr" pathLength="1" d="M900 290 H1000" style="--d:3.1s;--t:0.4s"/></svg><p class="ichap fi" style="--d:.2s">Healthcare · AI</p><p class="icap fi" style="--d:.4s">AI notes that sound like the care staff.</p><p class="isub fi" style="--d:1.2s">43% of care-log customers tried it in 4 months</p>`,zh:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-a dr" pathLength="1" d="M0 40 H100 Q140 40 140 80 V280 Q140 300 160 300 H300 L330 300 L350 240 L375 370 L400 200 L425 330 L445 300 H560" style="--d:0s;--t:1.5s"/><path class="ln-a dr" pathLength="1" d="M560 300 Q560 200 680 200 H820 Q900 200 900 280 Q900 360 820 360 H670 L620 405 L635 360 Q560 360 560 300 Z" style="--d:1.1s;--t:1.0s"/><path class="ln-g dr" pathLength="1" d="M620 262 H840 M620 300 H790" style="--d:2.0s;--t:0.6s"/><path class="ln-g dr" pathLength="1" d="M600 430 H710 Q726 430 726 448 Q726 466 710 466 H600 Q584 466 584 448 Q584 430 600 430 Z" style="--d:2.5s;--t:0.5s"/><g class="fi" style="--d:2.9s"><rect class="pillOn" x="760" y="430" width="142" height="36" rx="18"/></g><path class="ln-a dr" pathLength="1" d="M900 290 H1000" style="--d:3.1s;--t:0.4s"/></svg><p class="ichap fi" style="--d:.2s">醫療照護・AI</p><p class="icap fi" style="--d:.4s">AI 寫的紀錄，讀起來像照護人員自己寫的。</p><p class="isub fi" style="--d:1.2s">4 個月內，43% 寫照護日誌的客戶用過</p>`},
- {d:4,en:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-g dr" pathLength="1" d="M200 440 H800 M200 440 V60" style="--d:0s;--t:0.5s"/><path class="ln-g dr" pathLength="1" d="M200 80 H800" style="--d:0.3s;--t:0.4s"/><g class="fi" style="--d:0.5s"><text class="svt" x="610" y="60">Goal 50%</text></g><path class="ln-a dr" pathLength="1" d="M0 290 H170 Q200 290 205 286 L220 279.8 L310 225.8 L400 176.0 L490 153.8 L580 151.4 L670 146.6 L760 136.4 H1000" style="--d:0.4s;--t:2.2s"/><g class="fi" style="--d:0.9s"><text class="svt" x="226" y="338">16.7%</text></g><g class="fi" style="--d:2.2s"><text class="svt big" x="540" y="240">40.6%</text></g></svg><p class="ichap fi" style="--d:.2s">Industry 3 · HR SaaS</p><p class="icap fi" style="--d:.4s">Customers using only the new version: 16.7% → 40.6% in 7 months.</p><p class="isub fi" style="--d:1.2s">2025–2026 · MAYO Human Capital · moved customers by usage, not a deadline</p>`,zh:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-g dr" pathLength="1" d="M200 440 H800 M200 440 V60" style="--d:0s;--t:0.5s"/><path class="ln-g dr" pathLength="1" d="M200 80 H800" style="--d:0.3s;--t:0.4s"/><g class="fi" style="--d:0.5s"><text class="svt" x="610" y="60">目標 50%</text></g><path class="ln-a dr" pathLength="1" d="M0 290 H170 Q200 290 205 286 L220 279.8 L310 225.8 L400 176.0 L490 153.8 L580 151.4 L670 146.6 L760 136.4 H1000" style="--d:0.4s;--t:2.2s"/><g class="fi" style="--d:0.9s"><text class="svt" x="226" y="338">16.7%</text></g><g class="fi" style="--d:2.2s"><text class="svt big" x="540" y="240">40.6%</text></g></svg><p class="ichap fi" style="--d:.2s">第三個產業・人資 SaaS</p><p class="icap fi" style="--d:.4s">只用新版的客戶比例，7 個月從 16.7% 升到 40.6%。</p><p class="isub fi" style="--d:1.2s">2025–2026 · MAYO 人資科技 · 用使用率帶客戶轉版，不靠下架日期</p>`},
- {d:4,en:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-a dr" pathLength="1" d="M0 136 H250 V440 H750 V120 H250 V136" style="--d:0s;--t:1.1s"/><path class="ln-g dr" pathLength="1" d="M321.4 120 V440 M392.9 120 V440 M464.3 120 V440 M535.7 120 V440 M607.1 120 V440 M678.6 120 V440 M250 200.0 H750 M250 280.0 H750 M250 360.0 H750" style="--d:0.5s;--t:0.8s"/><rect class="cell fi" x="257.0" y="128.0" width="57.4" height="64.0" rx="6" style="--d:1.20s"/><rect class="cell fi" x="399.9" y="128.0" width="57.4" height="64.0" rx="6" style="--d:1.25s"/><rect class="cell fi" x="471.3" y="128.0" width="57.4" height="64.0" rx="6" style="--d:1.30s"/><rect class="cell fi" x="614.1" y="128.0" width="57.4" height="64.0" rx="6" style="--d:1.35s"/><rect class="cell fi" x="685.6" y="128.0" width="57.4" height="64.0" rx="6" style="--d:1.40s"/><rect class="cell fi" x="328.4" y="208.0" width="57.4" height="64.0" rx="6" style="--d:1.45s"/><rect class="cell fi" x="399.9" y="208.0" width="57.4" height="64.0" rx="6" style="--d:1.50s"/><rect class="cell fi" x="471.3" y="208.0" width="57.4" height="64.0" rx="6" style="--d:1.55s"/><rect class="cell fi" x="614.1" y="208.0" width="57.4" height="64.0" rx="6" style="--d:1.60s"/><rect class="cell fi" x="685.6" y="208.0" width="57.4" height="64.0" rx="6" style="--d:1.65s"/><rect class="cell fi" x="328.4" y="288.0" width="57.4" height="64.0" rx="6" style="--d:1.70s"/><rect class="cell fi" x="399.9" y="288.0" width="57.4" height="64.0" rx="6" style="--d:1.75s"/><rect class="cell fi" x="542.7" y="288.0" width="57.4" height="64.0" rx="6" style="--d:1.80s"/><rect class="cell fi" x="614.1" y="288.0" width="57.4" height="64.0" rx="6" style="--d:1.85s"/><rect class="cell fi" x="685.6" y="288.0" width="57.4" height="64.0" rx="6" style="--d:1.90s"/><rect class="cell fi" x="328.4" y="368.0" width="57.4" height="64.0" rx="6" style="--d:1.95s"/><rect class="cell fi" x="399.9" y="368.0" width="57.4" height="64.0" rx="6" style="--d:2.00s"/><rect class="cell fi" x="542.7" y="368.0" width="57.4" height="64.0" rx="6" style="--d:2.05s"/><rect class="cell fi" x="614.1" y="368.0" width="57.4" height="64.0" rx="6" style="--d:2.10s"/><path class="ln-a dr" pathLength="1" d="M698.6 401.6 L710.7 416.0 L732.1 384.0" style="--d:2.6s;--t:0.5s"/><path class="ln-a dr" pathLength="1" d="M750 290 H1000" style="--d:3.1s;--t:0.5s"/></svg><p class="ichap fi" style="--d:.2s">HR SaaS · AI</p><p class="icap fi" style="--d:.4s">AI drafts a month of shifts. The manager decides.</p><p class="isub fi" style="--d:1.2s">Judged by one number: how much the manager still edits</p>`,zh:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-a dr" pathLength="1" d="M0 136 H250 V440 H750 V120 H250 V136" style="--d:0s;--t:1.1s"/><path class="ln-g dr" pathLength="1" d="M321.4 120 V440 M392.9 120 V440 M464.3 120 V440 M535.7 120 V440 M607.1 120 V440 M678.6 120 V440 M250 200.0 H750 M250 280.0 H750 M250 360.0 H750" style="--d:0.5s;--t:0.8s"/><rect class="cell fi" x="257.0" y="128.0" width="57.4" height="64.0" rx="6" style="--d:1.20s"/><rect class="cell fi" x="399.9" y="128.0" width="57.4" height="64.0" rx="6" style="--d:1.25s"/><rect class="cell fi" x="471.3" y="128.0" width="57.4" height="64.0" rx="6" style="--d:1.30s"/><rect class="cell fi" x="614.1" y="128.0" width="57.4" height="64.0" rx="6" style="--d:1.35s"/><rect class="cell fi" x="685.6" y="128.0" width="57.4" height="64.0" rx="6" style="--d:1.40s"/><rect class="cell fi" x="328.4" y="208.0" width="57.4" height="64.0" rx="6" style="--d:1.45s"/><rect class="cell fi" x="399.9" y="208.0" width="57.4" height="64.0" rx="6" style="--d:1.50s"/><rect class="cell fi" x="471.3" y="208.0" width="57.4" height="64.0" rx="6" style="--d:1.55s"/><rect class="cell fi" x="614.1" y="208.0" width="57.4" height="64.0" rx="6" style="--d:1.60s"/><rect class="cell fi" x="685.6" y="208.0" width="57.4" height="64.0" rx="6" style="--d:1.65s"/><rect class="cell fi" x="328.4" y="288.0" width="57.4" height="64.0" rx="6" style="--d:1.70s"/><rect class="cell fi" x="399.9" y="288.0" width="57.4" height="64.0" rx="6" style="--d:1.75s"/><rect class="cell fi" x="542.7" y="288.0" width="57.4" height="64.0" rx="6" style="--d:1.80s"/><rect class="cell fi" x="614.1" y="288.0" width="57.4" height="64.0" rx="6" style="--d:1.85s"/><rect class="cell fi" x="685.6" y="288.0" width="57.4" height="64.0" rx="6" style="--d:1.90s"/><rect class="cell fi" x="328.4" y="368.0" width="57.4" height="64.0" rx="6" style="--d:1.95s"/><rect class="cell fi" x="399.9" y="368.0" width="57.4" height="64.0" rx="6" style="--d:2.00s"/><rect class="cell fi" x="542.7" y="368.0" width="57.4" height="64.0" rx="6" style="--d:2.05s"/><rect class="cell fi" x="614.1" y="368.0" width="57.4" height="64.0" rx="6" style="--d:2.10s"/><path class="ln-a dr" pathLength="1" d="M698.6 401.6 L710.7 416.0 L732.1 384.0" style="--d:2.6s;--t:0.5s"/><path class="ln-a dr" pathLength="1" d="M750 290 H1000" style="--d:3.1s;--t:0.5s"/></svg><p class="ichap fi" style="--d:.2s">人資 SaaS・AI</p><p class="icap fi" style="--d:.4s">AI 排好整個月的班，店長做最後決定。</p><p class="isub fi" style="--d:1.2s">只看一個數字：店長還要改多少</p>`},
- {d:5,en:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-g spL" d="M220 262 H280" style="--d:0.7s"/><path class="ln-g spR" d="M280 262 H340" style="--d:0.7s"/><path class="ln-g spL" d="M420 202 H480" style="--d:1.3s"/><path class="ln-g spR" d="M480 202 H540" style="--d:1.3s"/><path class="ln-g spL" d="M620 142 H680" style="--d:1.9s"/><path class="ln-g spR" d="M680 142 H740" style="--d:1.9s"/><path class="ln-a dr" pathLength="1" d="M0 290 H280 V230 H480 V170 H680 V110 H1000" style="--d:0s;--t:2.6s"/></svg><p class="icap fi" style="--d:2.4s">Every ceiling is temporary.<br>Let's break the next one together.</p><p class="isub fi" style="--d:3.0s">Hardware → Healthcare SaaS → HR SaaS → your team</p>`,zh:`<svg viewBox="0 0 1000 520" aria-hidden="true"><path class="ln-g spL" d="M220 262 H280" style="--d:0.7s"/><path class="ln-g spR" d="M280 262 H340" style="--d:0.7s"/><path class="ln-g spL" d="M420 202 H480" style="--d:1.3s"/><path class="ln-g spR" d="M480 202 H540" style="--d:1.3s"/><path class="ln-g spL" d="M620 142 H680" style="--d:1.9s"/><path class="ln-g spR" d="M680 142 H740" style="--d:1.9s"/><path class="ln-a dr" pathLength="1" d="M0 290 H280 V230 H480 V170 H680 V110 H1000" style="--d:0s;--t:2.6s"/></svg><p class="icap fi" style="--d:2.4s">每個天花板，都只是暫時的。<br>下一個，我們一起突破。</p><p class="isub fi" style="--d:3.0s">硬體 → 醫療照護 SaaS → 人資 SaaS → 你的團隊</p>`},
- {d:5,en:`<svg class="iend" viewBox="0 0 1000 160" aria-hidden="true"><path class="ln-a dr" pathLength="1" d="M0 110 H486" style="--d:0s;--t:0.8s"/><g class="fi" style="--d:0.8s"><circle class="dotA pulse" cx="500" cy="110" r="11"/></g></svg><p class="icap fi" style="--d:.6s">Bring me your hardest product problem.</p><p class="isub fi" style="--d:1.1s"><b>Yifen (Liz) Li</b> · Senior PM, applied AI and enterprise SaaS</p><div class="iacts fi" style="--d:1.5s"><button type="button" class="main" data-ix="go">See how I work</button><a class="btn" href="mailto:yifenliz.li@gmail.com">Email me</a><a class="btn" data-ix="cv" target="_blank" rel="noopener">Download CV (PDF)</a></div>`,zh:`<svg class="iend" viewBox="0 0 1000 160" aria-hidden="true"><path class="ln-a dr" pathLength="1" d="M0 110 H486" style="--d:0s;--t:0.8s"/><g class="fi" style="--d:0.8s"><circle class="dotA pulse" cx="500" cy="110" r="11"/></g></svg><p class="icap fi" style="--d:.6s">把你最難的產品題目交給我。</p><p class="isub fi" style="--d:1.1s"><b>李奕芬 Liz Li</b> · 資深產品經理，應用 AI 與企業 SaaS</p><div class="iacts fi" style="--d:1.5s"><button type="button" class="main" data-ix="go">看我怎麼做事</button><a class="btn" href="mailto:yifenliz.li@gmail.com">寄信給我</a><a class="btn" data-ix="cv" target="_blank" rel="noopener">下載履歷 PDF</a></div>`}
-];
-const TOTAL=SCENES.reduce((a,x)=>a+x.d,0);
-const reduceMo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-let iIdx=0,iElapsed=0,iPaused=false,iTimer=null,iLast=0,iOpen=false,iEnded=false,iSrc='auto';
-/* Analytics. Events collect in window.lizEvents. When PH.key holds a PostHog project key AND the site runs on its own host,
-   posthog/array.js (posthog-js 1.457.10, self-hosted) loads and sends them. On claude.ai the key stays empty: the page cannot send data out there.
-   Privacy: no cookies or storage (memory only), no person profiles, no autocapture, no session recording. */
-const PH={key:'phc_nJRM6oYFSdYS3QKZ8E8L4FUES8h32C8EyduBynF5b5eK',host:'https://us.i.posthog.com'};
-let phReady=false;
-const track=(name,data={})=>{const ev=Object.assign({name,t:Date.now(),lang},data);try{(window.lizEvents=window.lizEvents||[]).push(ev)}catch(e){}
- if(phReady){try{const{name:n,t,...props}=ev;window.posthog.capture(n,props)}catch(e){}}};
-if(PH.key&&/(^|\.)github\.io$/.test(location.hostname||'')){try{const sc=document.createElement('script');sc.src='posthog/array.js';sc.async=true;sc.onload=()=>{try{
-  window.posthog.init(PH.key,{api_host:PH.host,persistence:'memory',person_profiles:'never',autocapture:false,capture_pageview:true,capture_pageleave:true,
-   disable_session_recording:true,disable_surveys:true,disable_external_dependency_loading:true,mask_personal_data_properties:true});
-  phReady=true;(window.lizEvents||[]).forEach(ev=>{const{name:n,t,...props}=ev;window.posthog.capture(n,props)})}catch(e){}};
-  document.head.appendChild(sc);const pn=document.getElementById('phNote');if(pn)pn.hidden=false}catch(e){}}
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.cvdl,.opencase,#contact a,#replay');if(!a||a.closest('#intro'))return;
- const act=a.id==='replay'?'replay_intro':a.classList.contains('cvdl')?'download_cv':a.classList.contains('opencase')?'open_case':(a.getAttribute('href')||'').startsWith('mailto:')?'email':/linkedin/i.test(a.getAttribute('href')||'')?'linkedin':'contact_link';
- track('site_click',{action:act,item:a.dataset.src||undefined})},true);
-const sceneStart=k=>SCENES.slice(0,k).reduce((a,x)=>a+x.d,0);
-const countUp=el=>{el.querySelectorAll('.cnt').forEach(c=>{const to=+c.dataset.to,from=+(c.dataset.from||0),dec=+(c.dataset.dec||0);
- if(reduceMo()){c.textContent=to.toFixed(dec);return}
- const t0=performance.now(),dur=1400;const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);c.textContent=(from+(to-from)*e).toFixed(dec);if(k<1&&iOpen)requestAnimationFrame(step)};c.textContent=from.toFixed(dec);requestAnimationFrame(step)})};
-const drawIntro=()=>{
- const w=T[lang];
- $('istage').innerHTML=SCENES.map((x,k)=>`<section class="iscene${k===iIdx?' on':''}" aria-hidden="${k!==iIdx}">${x[lang]}</section>`).join('');
- $('idots').innerHTML=SCENES.map((x,k)=>`<button type="button" data-k="${k}" aria-label="${k+1} / ${SCENES.length}" aria-current="${k===iIdx}"></button>`).join('');
- $('istage').querySelectorAll('[data-ix="cv"]').forEach(a=>a.setAttribute('href',CV_URL()));
- $('iPause').textContent=iPaused?w.iPl:w.iPa;$('iSkip').textContent=iEnded?w.iEn:w.iSk;$('iTitle').textContent=w.iT;$('iLang').textContent=w.lang;
- const on=$('istage').querySelector('.iscene.on');if(on)countUp(on);
-};
-const goScene=k=>{iIdx=k;iElapsed=sceneStart(k);if(iEnded){iEnded=false;$('iPause').hidden=false;iLast=performance.now();clearInterval(iTimer);iTimer=setInterval(tick,100)}drawIntro();track('intro_scene_jump',{scene:k+1})};
-const endIntro=()=>{clearInterval(iTimer);iElapsed=TOTAL;iEnded=true;$('iprog').style.width='100%';$('iPause').hidden=true;try{localStorage.setItem('introSeen','1')}catch(e){}
- if(iIdx!==SCENES.length-1){iIdx=SCENES.length-1;drawIntro()}else{$('iSkip').textContent=T[lang].iEn}track('intro_complete',{source:iSrc})};
-const closeIntro=()=>{if(!iOpen)return;iOpen=false;clearInterval(iTimer);try{localStorage.setItem('introSeen','1')}catch(e){}
- const el=$('intro');el.classList.add('out');document.body.classList.remove('introOn');
- setTimeout(()=>{el.hidden=true;el.classList.remove('out')},reduceMo()?0:600);
- const h=document.querySelector('h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}};
-const tick=()=>{const now=performance.now();if(!iPaused){iElapsed+=(now-iLast)/1000}iLast=now;
- $('iprog').style.width=Math.min(100,iElapsed/TOTAL*100)+'%';
- if(iElapsed>=TOTAL){endIntro();return}
- let k=0;while(k<SCENES.length-1&&iElapsed>=sceneStart(k+1))k++;
- if(k!==iIdx){iIdx=k;drawIntro()}};
-const openIntro=(src)=>{iSrc=src==='replay'||src==='cv'?src:'auto';iOpen=true;iEnded=false;$('iPause').hidden=false;iIdx=0;iElapsed=0;iPaused=false;track('intro_open',{source:iSrc});const el=$('intro');el.classList.remove('paused');el.hidden=false;document.body.classList.add('introOn');drawIntro();
- iLast=performance.now();clearInterval(iTimer);iTimer=setInterval(tick,100);$('iSkip').focus()};
-$('iSkip').addEventListener('click',()=>{track(iEnded?'intro_enter_site':'intro_skip',{second:Math.round(iElapsed),scene:iIdx+1});closeIntro()});
-$('iPause').addEventListener('click',()=>{iPaused=!iPaused;$('intro').classList.toggle('paused',iPaused);iLast=performance.now();$('iPause').textContent=iPaused?T[lang].iPl:T[lang].iPa});
-$('iLang').addEventListener('click',()=>{setLang(lang==='zh'?'en':'zh');drawIntro()});
-$('idots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;goScene(+b.dataset.k)});
-$('istage').addEventListener('click',e=>{const a=e.target.closest('[data-ix="go"],[data-ix="cv"],a[href^="mailto:"]');if(!a)return;
- const act=a.dataset.ix==='go'?'see_how_i_work':a.dataset.ix==='cv'?'download_cv':'email';track('intro_cta',{action:act,completed:iEnded});if(act==='see_how_i_work')closeIntro()});
-document.addEventListener('keydown',e=>{if(!iOpen)return;if(e.key==='Escape'){e.preventDefault();track('intro_escape',{second:Math.round(iElapsed),scene:iIdx+1});closeIntro()}
- else if(e.key==='Tab'){const f=[...$('intro').querySelectorAll('button,a[href]')].filter(x=>x.offsetParent!==null||x.getClientRects().length);if(!f.length)return;const a=f[0],z=f[f.length-1];
-  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
-$('replay').addEventListener('click',()=>openIntro('replay'));
-{let seen=false;try{seen=localStorage.getItem('introSeen')==='1'}catch(e){}
- const q=(location.search||'')+(location.hash||''),skip=/(^|[?&#])intro=0(&|$)/.test(q),fromCV=/(^|[?&#])from=cv(&|$)/.test(q);
- if(!skip)openIntro(fromCV?'cv':'auto')}
-
-addEventListener('claude:export',e=>e.detail.setRows('#rows',lastRows.map(x=>({Requirement:x.r,Evidence:x.ev,Status:x.k}))));
+ "@context": "https://schema.org",
+ "@type": "Person",
+ "name": "Liz Li",
+ "alternateName": [
+  "李奕芬",
+  "Yifen Li"
+ ],
+ "jobTitle": "Senior Product Manager",
+ "worksFor": {
+  "@type": "Organization",
+  "name": "MAYO Human Capital"
+ },
+ "alumniOf": [
+  {
+   "@type": "CollegeOrUniversity",
+   "name": "National Taiwan University"
+  },
+  {
+   "@type": "CollegeOrUniversity",
+   "name": "National Chung Cheng University"
+  }
+ ],
+ "address": {
+  "@type": "PostalAddress",
+  "addressLocality": "Taipei",
+  "addressCountry": "TW"
+ },
+ "knowsLanguage": [
+  "zh-Hant",
+  "en"
+ ],
+ "knowsAbout": [
+  "AI products",
+  "B2B SaaS",
+  "Shift scheduling",
+  "HR software"
+ ],
+ "url": "https://yifenli.github.io/",
+ "sameAs": [
+  "https://www.linkedin.com/in/yifenli",
+  "https://github.com/yifenli"
+ ]
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<link rel="stylesheet" href="style.css?v=841af0a9">
+<script>
+// before first paint: pick the language (?lang= wins, then the last choice, then the browser), and use still pictures only where 3D is missing
+(function(d){var q=new URLSearchParams(location.search).get('lang'),s;try{s=localStorage.getItem('lang')}catch(e){}
+var l=q||s||((navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en');d.lang=l==='zh'?'zh-Hant':'en';
+if(l==='zh')['tc-400','tc-700'].forEach(function(f){var k=document.createElement('link');k.rel='preload';k.as='font';k.type='font/woff2';k.crossOrigin='';k.href='fonts/'+f+'.woff2';document.head.appendChild(k)});
+if(window.WebGL2RenderingContext)d.classList.remove('flat')})(document.documentElement);
+</script>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="shade" aria-hidden="true"><i></i><i></i></div>
+
+<nav class="bar" aria-label="Site / 網站">
+  <a class="me" href="#top"><span lang="zh-Hant">李奕芬 Liz Li</span><span lang="en">Liz Li</span></a>
+  <span class="gap"></span>
+  <a class="more" href="#impact"><span lang="zh-Hant">成果</span><span lang="en">Results</span></a>
+  <a class="more" href="#roster"><span lang="zh-Hant">案例</span><span lang="en">Cases</span></a>
+  <a class="more" href="#made"><span lang="zh-Hant">作品</span><span lang="en">Built with AI</span></a>
+  <a class="more" href="#career"><span lang="zh-Hant">經歷</span><span lang="en">Career</span></a>
+  <a data-cv href="https://drive.google.com/file/d/11ZFosRDhhXsu-wxik1DzfHsp-Le6uRlF/view" target="_blank" rel="noopener"><span lang="zh-Hant">履歷</span><span lang="en">CV</span></a>
+  <button id="lang" type="button"><span lang="zh-Hant">EN</span><span lang="en">中文</span></button>
+  <a class="go" href="#talk"><span lang="zh-Hant">聊聊</span><span lang="en">Let’s talk</span></a>
+</nav>
+
+<main>
+<section id="top" data-scene="order" class="hero">
+  <div class="col">
+    <p class="to" id="forco" hidden></p>
+    <h1><span lang="zh-Hant">李奕芬 <br>Liz Li</span><span lang="en">Liz Li</span></h1>
+    <p class="role"><span lang="zh-Hant">資深產品經理<br>專長 AI 產品與 B2B SaaS</span><span lang="en">Senior Product Manager<br>AI products and B2B SaaS</span></p>
+    <p class="say"><span lang="zh-Hant">把複雜的企業流程，變成大家願意用的 AI 產品。</span><span lang="en">I turn complex enterprise workflows into AI products people adopt.</span></p>
+    <p class="act"><a class="btn main" href="#roster" data-see><span lang="zh-Hant">看產品案例</span><span lang="en">See the work</span></a><a class="btn" data-cv href="https://drive.google.com/file/d/11ZFosRDhhXsu-wxik1DzfHsp-Le6uRlF/view" target="_blank" rel="noopener"><span lang="zh-Hant">履歷 PDF</span><span lang="en">CV (PDF)</span></a></p>
+    <p class="try" data-for-scene="order"><span class="mouse"><span lang="zh-Hant">動手試試：掃過散落的方塊，把流程歸位</span><span lang="en">Try it: sweep the loose pieces into place</span></span><span class="touch"><span lang="zh-Hant">動手試試：點散落的方塊，把流程歸位</span><span lang="en">Try it: tap the loose pieces into place</span></span></p>
+    <p class="done" id="o-order" hidden><span lang="zh-Hant">流程理順了，大家就願意走上來用。<br>我每天做的就是這件事。</span><span lang="en">Once the work is in order, people step on.<br>That is what I do all day.</span></p>
+  </div>
+  <dl class="facts">
+    <div class="win"><dt><span lang="zh-Hant">成績</span><span lang="en">Results</span></dt><dd><span lang="zh-Hant">12 個月營收做到 3.6 倍<br>日照產品 24 個月市占約 20%</span><span lang="en">Revenue 3.6× in 12 months<br>Elder day care: 0 to ~20% share</span></dd></div>
+    <div><dt><span lang="zh-Hant">帶過</span><span lang="en">Led</span></dt><dd><span lang="zh-Hant">10 人 PM 與設計團隊<br>10 人客戶成功團隊</span><span lang="en">10-person PM and design team<br>10-person customer success</span></dd></div>
+    <div><dt><span lang="zh-Hant">年資</span><span lang="en">Experience</span></dt><dd><span lang="zh-Hant">產品 8 年以上<br>B2B SaaS 7 年以上</span><span lang="en">8+ years in product<br>7+ in B2B SaaS</span></dd></div>
+    <div><dt><span lang="zh-Hant">地點與語言</span><span lang="en">Location, languages</span></dt><dd><span lang="zh-Hant">台北或台灣遠端<br>中文母語，英文流利</span><span lang="en">Taipei or remote in Taiwan<br>Mandarin native, English fluent</span></dd></div>
+    <div><dt><span lang="zh-Hant">學歷與證照</span><span lang="en">Education</span></dt><dd><span lang="zh-Hant">台大工學碩士<br>中正財金，PMP</span><span lang="en">MS, National Taiwan Univ.<br>BS in Finance, PMP</span></dd></div>
+  </dl>
+</section>
+<section id="impact" data-scene="revenue">
+  <div class="col">
+    <div class="tabs" role="tablist" aria-label="Results / 成果"><button type="button" role="tab" id="t-revenue" data-tab="revenue" aria-controls="p-revenue" aria-selected="true"><span lang="zh-Hant">營收 3.6 倍</span><span lang="en">Revenue 3.6×</span></button><button type="button" role="tab" id="t-share" data-tab="share" aria-controls="p-share" aria-selected="false" tabindex=-1><span lang="zh-Hant">市占約 20%</span><span lang="en">~20% share</span></button></div>
+    <div class="panel" role="tabpanel" id="p-revenue" aria-labelledby="t-revenue">
+    <h2><span lang="zh-Hant">月營收 94 萬，<br>12 個月做到 340 萬</span><span lang="en">From NT$0.94M to NT$3.4M a month, in 12 months</span></h2>
+    <p class="num"><span lang="zh-Hant">3.6<small>倍</small></span><span lang="en">3.6<small class="x">×</small></span></p>
+    <p class="why"><span lang="zh-Hant">我定了 B2B 上市計畫，邊做邊用數據調整。</span><span lang="en">I set the B2B go-to-market plan and kept adjusting it with data.</span></p>
+    <p class="try"><span lang="zh-Hant">點一下高塔，再疊一次 3.6 倍</span><span lang="en">Tap the tower to stack it up again</span></p>
+    </div>
+    <div class="panel" role="tabpanel" id="p-share" aria-labelledby="t-share" hidden>
+    <h2><span lang="zh-Hant">全台 720 家日照機構，<br>從 0 做到 150 家</span><span lang="en">From 0 to 150 of Taiwan’s 720 adult day care centers</span></h2>
+    <p class="num"><span id="n-share">150</span><small><span lang="zh-Hant">家</span><span lang="en"></span></small></p>
+    <p class="why"><span lang="zh-Hant">24 個月。先把定位講清楚，再一輪一輪驗證市場要什麼。</span><span lang="en">In 24 months: clear positioning, then round after round of testing what the market needed.</span></p>
+    <p class="try"><span lang="zh-Hant">點台灣任何一個地方，看它長出來</span><span lang="en">Tap anywhere on Taiwan to watch it spread</span></p>
+    </div>
+    <dl class="scale"><div><dt><span lang="zh-Hant">10 人</span><span lang="en">10 people</span></dt><dd><span lang="zh-Hant">PM 與設計團隊，<br>我建立並帶領</span><span lang="en">PM and design team I built and led</span></dd></div><div><dt><span lang="zh-Hant">10 人</span><span lang="en">10 people</span></dt><dd><span lang="zh-Hant">客戶成功團隊，<br>我創立</span><span lang="en">customer success team I founded</span></dd></div><div><dt><span lang="zh-Hant">1 萬+</span><span lang="en">10,000+</span></dt><dd><span lang="zh-Hant">平台使用者</span><span lang="en">platform users</span></dd></div></dl>
+    <p class="at"><span lang="zh-Hant">智齡科技 Jubo，照護軟體，2019 到 2025。<span data-only="revenue">一顆燈是 1 萬元</span><span data-only="share" hidden>地圖位置是示意</span></span><span lang="en">Jubo Healthcare, software for elder care, 2019 to 2025. <span data-only="revenue">NT$3.4M is about US$110K. One light is NT$10,000</span><span data-only="share" hidden>Map positions are illustrative</span></span></p>
+  </div>
+</section>
+<section id="roster" data-scene="roster">
+  <div class="col">
+    <div class="tabs" role="tablist" aria-label="AI products / AI 產品"><button type="button" role="tab" id="t-roster" data-tab="roster" aria-controls="p-roster" aria-selected="true"><span lang="zh-Hant">AI 排班</span><span lang="en">AI scheduling</span></button><button type="button" role="tab" id="t-summary" data-tab="summary" aria-controls="p-summary" aria-selected="false" tabindex=-1><span lang="zh-Hant">AI 照護摘要</span><span lang="en">AI care summary</span></button></div>
+    <div class="panel" role="tabpanel" id="p-roster" aria-labelledby="t-roster">
+    <h2><span lang="zh-Hant">AI 排的班表，<br>怎樣才算夠好？</span><span lang="en">When is an <span class="nb">AI-made</span> schedule good enough?</span></h2>
+    <p class="try"><span lang="zh-Hant">換你當店長：AI 不知道這三件事</span><span lang="en">You are the manager. The AI missed three things</span></p>
+    <div class="hints">
+      <button type="button" data-fix="rule" aria-pressed="false"><span lang="zh-Hant">週六有活動，早班要 3 個人</span><span lang="en">Event on Saturday, 3 people in the morning</span></button><p><span lang="zh-Hant">AI 不知道的規則：加進參數</span><span lang="en">A rule the AI lacked: add a parameter</span></p>
+      <button type="button" data-fix="taste" aria-pressed="false"><span lang="zh-Hant">雅婷比較想上早班</span><span lang="en">Tina prefers mornings</span></button><p><span lang="zh-Hant">AI 看輕的偏好：調整權重</span><span lang="en">A preference it underrated: adjust the weight</span></p>
+      <button type="button" data-fix="human" aria-pressed="false"><span lang="zh-Hant">阿哲週四要陪媽媽看診</span><span lang="en">Jay takes his mom to the doctor on Thursday</span></button><p><span lang="zh-Hant">只有店長知道：留給人改</span><span lang="en">Only the manager knew: leave it to people</span></p>
+    </div>
+    <div class="score wait"><b class="num" id="rate3">0<small>%</small></b><p><span lang="zh-Hant">示意修改率</span><span lang="en">Illustrative edit rate</span><br><span id="rate-n" aria-live="polite"></span></p></div>
+    <p class="why"><span lang="zh-Hant">合規是底線。店長還要花多少時間改，才是產品的價值。</span><span lang="en">Compliance is the baseline. The real test is how much work the manager still has to do.</span></p>
+    <p class="act"><a class="btn" href="case-ai-scheduling.html"><span lang="zh-Hant">看案例</span><span lang="en">Read the case</span></a></p>
+    <p class="at"><span lang="zh-Hant">MAYO 人資科技，真實客戶試用中，修改率還沒系統統計。班表是示意</span><span lang="en">MAYO Human Capital, HR software. In pilot with real customers, edit rate not yet measured across them. Shifts are illustrative</span></p>
+    </div>
+    <div class="panel" role="tabpanel" id="p-summary" aria-labelledby="t-summary" hidden>
+    <h2><span lang="zh-Hant">AI 寫的照護摘要，<br>你會用哪一版？</span><span lang="en">Which AI care summary would you use?</span></h2>
+    <div class="pick"><button class="btn" type="button" data-pick="0" aria-pressed="false"><b><span lang="zh-Hant">條列版</span><span lang="en">Bullet points</span></b><i><span lang="zh-Hant">上午體溫、血壓正常</span><span lang="en">Morning vitals normal</span></i><i><span lang="zh-Hant">午餐吃了八分滿</span><span lang="en">Ate most of lunch</span></i><i><span lang="zh-Hant">下午團康精神不錯</span><span lang="en">Lively in group time</span></i><i><span lang="zh-Hant">右膝痠，明早再看</span><span lang="en">Right knee sore, recheck</span></i></button><button class="btn" type="button" data-pick="1" aria-pressed="false"><b><span lang="zh-Hant">敘述版</span><span lang="en">Paragraph</span></b><span><span lang="zh-Hant">今天精神不錯，早上量測都正常，午餐吃了八分滿。下午一起做團康，活動後說右膝有點痠，已提醒明早再觀察。</span><span lang="en">A good day. Vitals were normal and she ate most of her lunch. After group time she said her right knee was sore. We will check it tomorrow.</span></span></button></div>
+    <p class="done"><span lang="zh-Hant">AI 的寫法和照護人員習慣的不一樣，所以我們兩版都做，讓他們自己選。</span><span lang="en">The AI didn’t write the way care staff do. So we built both and let them choose.</span></p>
+    <p class="num" id="n-summary">43<small>%</small></p>
+    <p class="say"><span lang="zh-Hant">有寫照護日誌的客戶，4 個月內至少用過一次。</span><span lang="en">of customers who write care logs tried it at least once within 4 months.</span></p>
+    <p class="at"><span lang="zh-Hant">智齡科技 Jubo，beta 版。一間房子是 1% 的客戶，摘要內容是示意</span><span lang="en">Jubo Healthcare, beta. One house is 1% of customers. The care notes are made up</span></p>
+    </div>
+
+  </div>
+</section>
+<section id="adoption" data-scene="adoption">
+  <div class="col">
+    <h2><span lang="zh-Hant">客戶還在用舊版，<br>你會怎麼讓它下架？</span><span lang="en">Customers still use the old version. How would you retire it?</span></h2>
+    <p class="try ask"><span lang="zh-Hant">換你決定，三條路選一條</span><span lang="en">Your call. Pick one of three</span></p>
+    <div class="choices"><button class="btn" type="button" data-choose="0" aria-pressed="false"><span lang="zh-Hant">守住日期，全部切換</span><span lang="en">Keep the date, switch everyone</span></button><button class="btn" type="button" data-choose="1" aria-pressed="false"><span lang="zh-Hant">讓客戶自己選</span><span lang="en">Let customers choose</span></button><button class="btn" type="button" data-choose="2" aria-pressed="false"><span lang="zh-Hant">先看使用率，再談日期</span><span lang="en">Watch usage first, then set a date</span></button></div>
+    <div class="out" aria-live="polite"><p data-out="off"><span lang="zh-Hant">40.6% 的客戶只用新版，37.4% 用過新版、還沒離開舊版，22% 從沒用過新版。</span><span lang="en">40.6% of customers use only the new version. 37.4% have tried it but haven’t left the old one. 22% never have.</span></p><p data-out="0" hidden><span lang="zh-Hant"><b>22% 從沒用過新版，工作會直接中斷。</b>37.4% 還離不開舊版，得先查清楚為什麼。這是我們上線前的計畫，日期沒守住。</span><span lang="en"><b>22% have never used the new version, so their work stops.</b> 37.4% still lean on the old one, and someone must find out why. This was our plan before launch. The date didn’t hold.</span></p><p data-out="1" hidden><span lang="zh-Hant">沒有人抱怨，但很多客戶永遠不會換。<b>兩版都要養，成本沒有盡頭。</b></span><span lang="en">Nobody complains, but many never switch. <b>The cost of keeping two versions never ends.</b></span></p><p data-out="2" hidden><span lang="zh-Hant"><b>我選這條。</b>只用新版的過 50%，再給舊版兩到三個月。比例從 16.7% 升到 40.6%，還沒過門檻。代價是舊版要多留一段時間。</span><span lang="en"><b>This is what I chose.</b> Once half use only the new one, the old one gets two to three more months. It rose from 16.7% to 40.6% and isn’t there yet. The price: the old version stays longer.</span></p></div>
+    <p class="act"><a class="btn" href="case-migration.html"><span lang="zh-Hant">看案例</span><span lang="en">Read the case</span></a></p>
+    <p class="at"><span lang="zh-Hant">MAYO 人資科技，班表審核。一個人是 1% 的客戶</span><span lang="en">MAYO Human Capital, schedule review. One figure is 1% of customers</span></p>
+  </div>
+</section>
+<section id="services" data-scene="services">
+  <div class="col">
+    <h2><span lang="zh-Hant">AI 的測試全過，<br>你會放行嗎？</span><span lang="en">The AI’s tests all pass. Would you release it?</span></h2>
+    <p class="at sheet"><span lang="zh-Hant">虛構的例子：一支算工時的服務</span><span lang="en">A made-up example: a service that adds up work hours</span></p>
+    <ul class="tests">
+      <li><span><span lang="zh-Hant">早班 09:00 到 17:00</span><span lang="en">Day, 09:00 to 17:00</span></span><b><span lang="zh-Hant">8 小時</span><span lang="en">8 hours</span></b><i><span lang="zh-Hant">通過</span><span lang="en">Pass</span></i></li>
+      <li><span><span lang="zh-Hant">晚班 14:00 到 22:00</span><span lang="en">Evening, 14:00 to 22:00</span></span><b><span lang="zh-Hant">8 小時</span><span lang="en">8 hours</span></b><i><span lang="zh-Hant">通過</span><span lang="en">Pass</span></i></li>
+      <li class="late"><span data-late="off"><span lang="zh-Hant">還有哪種班沒想到？</span><span lang="en">Which shift is missing?</span></span><span data-late="on" hidden><span lang="zh-Hant">大夜班 22:00 到 06:00</span><span lang="en">Night, 22:00 to 06:00</span></span><b data-late="on" hidden><span lang="zh-Hant">−16 小時</span><span lang="en">−16 hours</span></b><i data-late="on" hidden><span lang="zh-Hant">算錯</span><span lang="en">Wrong</span></i></li>
+    </ul>
+    <div class="choices"><button class="btn" type="button" data-choose="0" aria-pressed="false"><span lang="zh-Hant">放行</span><span lang="en">Release it</span></button><button class="btn" type="button" data-choose="1" aria-pressed="false"><span lang="zh-Hant">先用接近真實的資料跑</span><span lang="en">Run it on realistic data first</span></button></div>
+    <div class="out" aria-live="polite"><p data-out="off"><span lang="zh-Hant">AI 說：測試全過，可以上線。</span><span lang="en">The AI says every test passed and it’s ready.</span></p><p data-out="0" hidden><span lang="zh-Hant"><b>上線後才算出 −16 小時，是客戶先發現的。</b></span><span lang="en"><b>It goes live, shows −16 hours, and the customer finds it first.</b></span></p><p data-out="1" hidden><span lang="zh-Hant"><b>一跨過午夜就算錯。</b>退回給 AI 修好，再驗一次才放行。</span><span lang="en"><b>It breaks as soon as a shift passes midnight.</b> Back to the AI for a fix, then checked again before release.</span></p></div>
+    <p class="why"><span lang="zh-Hant">我實測過 10 支 AI 做的服務，真的有一支測試全過、換了資料才算錯。從那之後，每一支都要 PM 實測過才放行。</span><span lang="en">I tested 10 AI-built services. One really did pass every test and fail on realistic data. Since then, each needs a hands-on PM check before release.</span></p>
+    <p class="act"><a class="btn" href="case-custom-services.html"><span lang="zh-Hant">看案例</span><span lang="en">Read the case</span></a></p>
+    <p class="at"><span lang="zh-Hant">MAYO 人資科技。那支服務真正的規則不公開</span><span lang="en">MAYO Human Capital. The real service’s rule isn’t public</span></p>
+  </div>
+</section>
+<section id="made" data-scene="works" class="made">
+  <h2><span lang="zh-Hant">我用 AI 做出來的東西</span><span lang="en">Things I’ve built with AI</span></h2>
+  <p class="try"><span lang="zh-Hant">點一件，看裡面怎麼做的</span><span lang="en">Tap one to see how it was made</span></p>
+  <ul class="works">
+    <li><button type="button" class="open" data-work="0" aria-expanded="false" aria-controls="w0"><b><span lang="zh-Hant">Cats Cloud，已上線</span><span lang="en">Cats Cloud, live</span></b></button><p><span lang="zh-Hant">雲端記帳服務。設計、開發、除錯都是我自己用 AI 做的。</span><span lang="en">Cloud bookkeeping. Designed, built and maintained by me, with AI.</span></p><p class="deep" id="w0"><span lang="zh-Hant">我決定匯入流程要配合客戶手上現有的 Excel。正式環境出問題，也是我自己除錯。</span><span lang="en">My call: build the import around the Excel files customers already have. I debug production issues myself.</span></p></li>
+    <li><button type="button" class="open" data-work="1" aria-expanded="false" aria-controls="w1"><b><span lang="zh-Hant">22 張需求單，變成 13 張任務</span><span lang="en">22 requests into 13 tasks</span></b></button><p><span lang="zh-Hant">AI 流程花了 3 週，每張任務都附上根因。</span><span lang="en">An AI workflow did it in 3 weeks, each task with its root cause.</span></p><p class="deep" id="w1"><span lang="zh-Hant">AI 讀需求單、查程式碼找根因、開好任務卡，留下 23 條追溯連結。估計每週省約 3 小時。</span><span lang="en">AI reads the tickets, finds the root cause in the code and opens the tasks, with 23 trace links. It saves an estimated 3 hours a week.</span></p></li>
+    <li><button type="button" class="open" data-work="2" aria-expanded="false" aria-controls="w2"><b><span lang="zh-Hant">27 版可以點的原型</span><span lang="en">27 clickable prototypes</span></b></button><p><span lang="zh-Hant">一個新平台的前後台，每一版都對照規格檢查。</span><span lang="en">Front and back office of a new platform, each checked against the spec.</span></p><p class="deep" id="w2"><span lang="zh-Hant">前台 16 版、後台 11 版。每改一版，就讓 AI 比對規格和原型，抓出漏改的地方。</span><span lang="en">16 front-office and 11 back-office versions. Each time, AI compared the spec with the prototype to catch missed changes.</span></p></li>
+    <li><button type="button" class="open" data-work="3" aria-expanded="false" aria-controls="w3"><b><span lang="zh-Hant">出勤設定地圖</span><span lang="en">A map of attendance settings</span></b></button><p><span lang="zh-Hant">上千個互相牽動的設定，畫成一張圖，再對照程式碼。</span><span lang="en">Thousands of linked settings, drawn as one map and checked against the code.</span></p><p class="deep" id="w3"><span lang="zh-Hant">標出還有爭議、已知限制和沒有連到任何東西的設定，讓新人和工程師說同一種語言。</span><span lang="en">It flags open disputes, known limits and settings linked to nothing, so new hires and engineers share one language.</span></p></li>
+  </ul>
+</section>
+<section id="career" data-scene="career">
+  <div class="col">
+    <h2><span lang="zh-Hant">帶過團隊，<br>現在回到第一線做 AI</span><span lang="en">I’ve led teams. Now I’m hands-on with AI products</span></h2>
+    <div class="ctl"><label class="try" for="walk"><span lang="zh-Hant">拖一下，陪我走 <span data-months>106</span> 個月</span><span lang="en">Drag through <span data-months>106</span> months</span><output id="walk-v" for="walk"></output></label><input type="range" id="walk" min="0" max="105" step="1" value="105"></div>
+    <ol class="jobs">
+      <li class="warm" data-g="2"><b><span lang="zh-Hant">MAYO 人資科技</span><span lang="en">MAYO Human Capital</span></b><time><span lang="zh-Hant">2025 至今</span><span lang="en">2025 to now</span></time><p><span lang="zh-Hant">資深產品經理。負責 AI 排班與出勤產品和客戶需求專案，定方向，帶著研發、顧問和客戶團隊交付</span><span lang="en">Senior PM. AI scheduling, time and attendance, and client-request projects: I set direction and lead delivery across engineering, consultants and customer teams</span></p></li>
+      <li class="mid" data-g="1"><b><span lang="zh-Hant">智齡科技 Jubo</span><span lang="en">Jubo Healthcare</span></b><time><span lang="zh-Hant">2019 到 2025</span><span lang="en">2019 to 2025</span></time><p><span lang="zh-Hant">從數據 PM、客戶成功總監到資深 PM。建立 10 人 PM 與設計團隊，創立 10 人客戶成功團隊，推出公司第一個 AI 產品</span><span lang="en">Data PM, then customer success director, then Senior PM. Built a 10-person PM and design team, founded a 10-person customer success team, shipped its first AI product</span></p></li>
+      <li class="cool" data-g="0"><b><span lang="zh-Hant">光寶科技</span><span lang="en">LITE-ON Technology</span></b><time><span lang="zh-Hant">2018 到 2019</span><span lang="en">2018 to 2019</span></time><p><span lang="zh-Hant">海外產品經理。年營收 4,200 萬美元的 LED 產品線，客戶在美、歐、日、韓和東南亞</span><span lang="en">Overseas PM. A US$42M-a-year LED line for customers in the US, Europe, Japan, Korea and Southeast Asia</span></p></li>
+    </ol>
+    <p class="at"><span lang="zh-Hant">一階是一個月。我的第一個產品就是 LED。</span><span lang="en">One step is one month. My first product was an LED.</span></p>
+  </div>
+</section>
+<section id="next" data-scene="bridge">
+  <div class="col">
+    <h2><span lang="zh-Hant">下一個，我想一起<br>解決的問題</span><span lang="en">What I want to build next</span></h2>
+    <p class="say"><span lang="zh-Hant">AI 已經做得到，大家卻還不放心交給它的那些工作。</span><span lang="en">The work AI can already do, but people don’t yet trust it with.</span></p>
+    <p class="try"><span lang="zh-Hant">點一下缺口，把階梯搭起來</span><span lang="en">Tap the gap to build the steps</span></p>
+    <p class="why"><span lang="zh-Hant">我做過硬體、醫療照護和企業軟體，帶過團隊，也從零開始做過產品。</span><span lang="en">I’ve worked in hardware, healthcare and enterprise software, led teams, and built products from zero.</span></p>
+    <p class="why"><span lang="zh-Hant">我想加入的團隊，工程、設計和產品會互相挑戰假設、一起動手驗證，上線後的成果也一起負責。帶人或自己下場都可以。</span><span lang="en">I want a team where engineers, designers and product people challenge each other’s assumptions, test things together, and own what happens after launch. Leading people or hands-on, I’m happy with both.</span></p>
+    <p class="act"><a class="btn" href="#talk"><span lang="zh-Hant">聊聊你們的問題</span><span lang="en">Tell me about yours</span></a></p>
+  </div>
+</section>
+<section id="talk" data-scene="team">
+  <div class="col">
+    <h2 id="ask"><span id="askco" hidden></span><span id="askall"><span lang="zh-Hant">你的團隊，<br>還差一個人？</span><span lang="en">Is your team one person short?</span></span></h2>
+    <p class="try" id="put"><span data-off><span lang="zh-Hant">點一下 Liz，把她放進空位</span><span lang="en">Tap Liz to put her in the empty place</span></span><span data-on hidden><span lang="zh-Hant">人到齊了</span><span lang="en">Your team is complete</span></span></p>
+    <p class="act">
+      <button class="btn main" type="button" id="yes" aria-pressed="false"><span lang="zh-Hant">邀請面試</span><span lang="en">Invite to interview</span></button>
+      <button class="btn" type="button" id="chat" aria-pressed="false"><span lang="zh-Hant">先聊聊</span><span lang="en">Just talk first</span></button>
+      <button class="btn" type="button" id="fwd" aria-pressed="false"><span lang="zh-Hant">轉給用人主管</span><span lang="en">Forward it</span></button>
+    </p>
+    <div class="then" aria-live="polite">
+      <div data-for="mail" hidden><div class="form">
+      <label><span lang="zh-Hant">公司</span><span lang="en">Company</span><input id="co" type="text" maxlength="40" autocomplete="organization"></label>
+      <label><span id="ro-yes"><span lang="zh-Hant">職缺</span><span lang="en">Role</span></span><span id="ro-chat" hidden><span lang="zh-Hant">想聊的事</span><span lang="en">Topic</span></span><input id="ro" type="text" maxlength="60" autocomplete="off"></label>
+    </div><p style="margin-top:14px"><span lang="zh-Hant">信的草稿寫好了，補上時間就能寄。</span><span lang="en">The email is drafted. Add your times and send it.</span></p><p class="act"><a class="btn main" id="mail" href="mailto:yifenliz.li@gmail.com"><span lang="zh-Hant">打開這封信</span><span lang="en">Open the email</span></a><button class="btn" id="copymail" type="button"><span lang="zh-Hant">複製內容</span><span lang="en">Copy it</span></button></p></div>
+      <div data-for="fwd" hidden><p><span lang="zh-Hant">可以直接轉的介紹：</span><span lang="en">An introduction you can pass on:</span></p><p class="intro" id="intro"></p><p class="act"><button class="btn main" id="sendfwd" type="button" hidden><span lang="zh-Hant">傳給主管</span><span lang="en">Send it on</span></button><button class="btn" id="copyfwd" type="button"><span lang="zh-Hant">複製介紹和連結</span><span lang="en">Copy intro and link</span></button></p></div>
+      <p id="copied" hidden><span lang="zh-Hant">複製好了，貼上就能用。</span><span lang="en">Copied. Paste it anywhere.</span></p>
+    </div>
+    <div class="recap"><p><span id="rc0"><span lang="zh-Hant">想先試做我的工作嗎？</span><span lang="en">Want to try my job first?</span></span><span id="rc1" hidden><span lang="zh-Hant">你剛剛試做了我的工作：</span><span lang="en">You just tried my job:</span></span></p>
+    <ul><li data-did="order"><a href="#top"><span lang="zh-Hant">把亂的流程理順</span><span lang="en">Put messy work in order</span></a></li><li data-did="roster"><a href="#roster"><span lang="zh-Hant">看人還要改多少</span><span lang="en">See how much people still edit</span></a></li><li data-did="summary"><a href="#summary"><span lang="zh-Hant">讓使用者自己選</span><span lang="en">Let users choose</span></a></li><li data-did="adoption"><a href="#adoption"><span lang="zh-Hant">決定舊版怎麼下架</span><span lang="en">Decide how to retire a version</span></a></li><li data-did="services"><a href="#services"><span lang="zh-Hant">親自驗過才放行</span><span lang="en">Check it myself</span></a></li></ul></div>
+    <p class="reach"><a href="mailto:yifenliz.li@gmail.com">yifenliz.li@gmail.com</a><a href="https://www.linkedin.com/in/yifenli" target="_blank" rel="noopener">LinkedIn</a><a data-cv href="https://drive.google.com/file/d/11ZFosRDhhXsu-wxik1DzfHsp-Le6uRlF/view" target="_blank" rel="noopener"><span lang="zh-Hant">履歷 PDF</span><span lang="en">CV (PDF)</span></a><button type="button" id="no" aria-expanded="false"><span lang="zh-Hant">給 Liz 回饋</span><span lang="en">Leave feedback</span></button></p>
+    <div class="then after" aria-live="polite">
+      <div data-for="no" hidden><p><span lang="zh-Hant">哪裡不合適，或可以更好？</span><span lang="en">What didn’t fit, or could be better?</span></p><p class="act"><button class="btn" type="button" data-why="seniority"><span lang="zh-Hant">年資</span><span lang="en">Seniority</span></button><button class="btn" type="button" data-why="industry"><span lang="zh-Hant">產業</span><span lang="en">Industry</span></button><button class="btn" type="button" data-why="closed"><span lang="zh-Hant">職缺關了</span><span lang="en">Role closed</span></button><button class="btn" type="button" data-why="other" aria-expanded="false" aria-controls="more"><span lang="zh-Hant">其他</span><span lang="en">Other</span></button></p>
+      <form id="more" hidden><label for="note"><span lang="zh-Hant">寫下原因，一句也可以</span><span lang="en">Tell me why. One line is fine</span></label><textarea id="note" rows="3" maxlength="300"></textarea>
+      <p class="act"><button class="btn main" type="submit"><span lang="zh-Hant">送出</span><span lang="en">Send</span></button><span><span lang="zh-Hant">送出後我會看到</span><span lang="en">I will read it</span></span></p></form></div>
+      <p id="noted" hidden><span lang="zh-Hant">謝謝你告訴我。</span><span lang="en">Thank you for telling me.</span></p>
+      <p id="unsent" hidden><span lang="zh-Hant">你的瀏覽器擋住了傳送。</span><span lang="en">Your browser blocked it.</span> <a id="unsentmail" href="mailto:yifenliz.li@gmail.com"><span lang="zh-Hant">改用 email 告訴我</span><span lang="en">Email it to me instead</span></a></p>
+    </div>
+    <p class="fine"><span lang="zh-Hant">事實和判斷是我的，AI 負責動手做。本站用 PostHog 統計瀏覽和點擊，也收你送出的原因，不使用 cookie，也不建立個人檔案。</span><span lang="en">The facts and the calls are mine, and AI did the building. Visits, clicks and the reasons you send go to PostHog: no cookies, no personal profiles.</span></p>
+  </div>
+</section>
+</main>
+
+<div id="labels" aria-hidden="true"><span data-s="revenue" data-a="a" class=""><span lang="zh-Hant">94 萬</span><span lang="en">NT$0.94M</span></span><span data-s="revenue" data-a="g" class="warm"></span><span data-s="revenue" data-a="b" class="warm"><span lang="zh-Hant">340 萬</span><span lang="en">NT$3.4M</span></span><span data-s="roster" data-a="r0" class="nm"><span lang="zh-Hant">小美</span><span lang="en">Mia</span></span><span data-s="roster" data-a="r1" class="nm"><span lang="zh-Hant">阿哲</span><span lang="en">Jay</span></span><span data-s="roster" data-a="r2" class="nm"><span lang="zh-Hant">雅婷</span><span lang="en">Tina</span></span><span data-s="roster" data-a="r3" class="nm"><span lang="zh-Hant">志明</span><span lang="en">Ming</span></span><span data-s="roster" data-a="r4" class="nm"><span lang="zh-Hant">佩君</span><span lang="en">Amy</span></span><span data-s="roster" data-a="d0" class="wk"><span lang="zh-Hant">一</span><span lang="en">Mon</span></span><span data-s="roster" data-a="d1" class="wk"><span lang="zh-Hant">二</span><span lang="en">Tue</span></span><span data-s="roster" data-a="d2" class="wk"><span lang="zh-Hant">三</span><span lang="en">Wed</span></span><span data-s="roster" data-a="d3" class="wk"><span lang="zh-Hant">四</span><span lang="en">Thu</span></span><span data-s="roster" data-a="d4" class="wk"><span lang="zh-Hant">五</span><span lang="en">Fri</span></span><span data-s="roster" data-a="d5" class="wk"><span lang="zh-Hant">六</span><span lang="en">Sat</span></span><span data-s="roster" data-a="d6" class="wk"><span lang="zh-Hant">日</span><span lang="en">Sun</span></span><span data-s="adoption" data-a="never" class="two"><span lang="zh-Hant">沒用過新版<br>22%</span><span lang="en">Never tried<br>22%</span></span><span data-s="adoption" data-a="tried" class="two"><span lang="zh-Hant">用過新版<br>37.4%</span><span lang="en">Tried it<br>37.4%</span></span><span data-s="adoption" data-a="new" class="two warm"><span lang="zh-Hant">只用新版<br>40.6%</span><span lang="en">Only new<br>40.6%</span></span><span data-s="adoption" data-a="rest" class="two"></span><span data-s="adoption" data-a="cost" class="red"><span lang="zh-Hant">維護成本</span><span lang="en">Upkeep</span></span><span data-s="adoption" data-a="gate" class="warm"><span lang="zh-Hant">離 50% 還差 9.4%</span><span lang="en">9.4% short of 50%</span></span><span data-s="career" data-a="me" class="warm"></span><span data-s="bridge" data-a="ai" class="cool"><span lang="zh-Hant">AI 做得到</span><span lang="en">AI can do it</span></span><span data-s="bridge" data-a="us" class="warm"></span><span data-s="team" data-a="me" class="warm"><span lang="zh-Hant">Liz</span><span lang="en">Liz</span></span></div>
+<nav class="rail" aria-label="Sections / 段落"><a href="#top"><span><span lang="zh-Hant">開頭</span><span lang="en">Start</span></span></a><a href="#impact"><span><span lang="zh-Hant">成果</span><span lang="en">Results</span></span></a><a href="#roster"><span><span lang="zh-Hant">AI 產品</span><span lang="en">AI products</span></span></a><a href="#adoption"><span><span lang="zh-Hant">舊版下架</span><span lang="en">Retiring a version</span></span></a><a href="#services"><span><span lang="zh-Hant">放行決定</span><span lang="en">Release decision</span></span></a><a href="#made"><span><span lang="zh-Hant">作品</span><span lang="en">Built with AI</span></span></a><a href="#career"><span><span lang="zh-Hant">經歷</span><span lang="en">Career</span></span></a><a href="#next"><span><span lang="zh-Hant">下一個問題</span><span lang="en">What’s next</span></span></a><a href="#talk"><span><span lang="zh-Hant">聯絡</span><span lang="en">Contact</span></span></a></nav>
+
+<script src="lights.js?v=e79d73a6"></script>
+<script src="common.js?v=c771bfd5"></script>
+<script src="scenes.js?v=fb228725"></script>
+<script src="play.js?v=5d96a603"></script>
+<script src="contact.js?v=a7673a41"></script>
 </body>
 </html>

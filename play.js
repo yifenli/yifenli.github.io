@@ -17,7 +17,9 @@
   $$('[data-tab]').forEach(b => { b.addEventListener('click', () => { tab(b.dataset.tab); track('tab', { item: b.dataset.tab }) });
     b.addEventListener('keydown', e => { const all = [...b.parentNode.children], i = all.indexOf(b), to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key]; if (to == null) return; e.preventDefault(); const n = all[(to + all.length) % all.length]; n.focus(); n.click() }) });
   // links such as #summary or #share open the right tab first
-  const visit = hash => { const box = hash.length > 1 && tab(hash.slice(1)); if (box) box.scrollIntoView(); return !!box };
+  // names of sections on the site before December 26, 2026, so older links still land in the right place
+  const OLD = { explore: 'top', cases: 'roster', results: 'impact', how: 'services', prototypes: 'made', releases: 'career', fitband: 'talk', fit: 'talk', contact: 'talk' };
+  const visit = hash => { const h = hash.slice(1), k = OLD[h] || h, box = k && (tab(k) || (k !== h && $('#' + k))); if (box) box.scrollIntoView(); return !!box };
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && visit(a.getAttribute('href'))) e.preventDefault() });
   addEventListener('hashchange', () => visit(location.hash)); visit(location.hash);
 

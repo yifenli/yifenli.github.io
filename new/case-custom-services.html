@@ -1,92 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" class="flat">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>When is an AI-built service done? Liz Li, case study</title>
-<meta name="description" content="A PM turned one-off client requests into a repeatable flow: AI builds, people decide, and realistic data has the last word.">
+<title>Liz Li 李奕芬</title>
 <meta name="robots" content="noindex">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Liz Li 李奕芬">
-<meta property="og:title" content="When is an AI-built service done? Liz Li, case study">
-<meta property="og:description" content="A PM turned one-off client requests into a repeatable flow: AI builds, people decide, and realistic data has the last word.">
-<meta property="og:url" content="https://yifenli.github.io/new/case-custom-services.html">
-<meta property="og:image" content="https://yifenli.github.io/new/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Liz Li, Senior Product Manager, beside loose pieces of paperwork that fall into place on a floor of glowing blocks">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#07090d">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script>
-// before first paint: pick the language (?lang= wins, then the last choice, then the browser), and use still pictures only where 3D is missing
-(function(d){var q=new URLSearchParams(location.search).get('lang'),s;try{s=localStorage.getItem('lang')}catch(e){}
-var l=q||s||((navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en');d.lang=l==='zh'?'zh-Hant':'en';
-if(l==='zh')['tc-400','tc-700'].forEach(function(f){var k=document.createElement('link');k.rel='preload';k.as='font';k.type='font/woff2';k.crossOrigin='';k.href='fonts/'+f+'.woff2';document.head.appendChild(k)});
-if(window.WebGL2RenderingContext)d.classList.remove('flat')})(document.documentElement);
-</script>
+<link rel="canonical" href="https://yifenli.github.io/case-custom-services.html">
+<script>location.replace('../case-custom-services.html' + location.search + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0;url=../case-custom-services.html"></noscript>
 </head>
-<body class="case">
-<canvas id="stage" aria-hidden="true"></canvas>
-
-<nav class="bar" aria-label="Site / 網站">
-  <a class="me" href="./"><span lang="zh-Hant">李奕芬 Liz Li</span><span lang="en">Liz Li</span></a>
-  <span class="gap"></span>
-  <a class="more" href="./"><span lang="zh-Hant">回首頁</span><span lang="en">Home</span></a>
-  <a data-cv href="https://drive.google.com/file/d/11ZFosRDhhXsu-wxik1DzfHsp-Le6uRlF/view" target="_blank" rel="noopener"><span lang="zh-Hant">履歷</span><span lang="en">CV</span></a>
-  <button id="lang" type="button"><span lang="zh-Hant">EN</span><span lang="en">中文</span></button>
-  <a class="go" href="./#talk"><span lang="zh-Hant">聊聊</span><span lang="en">Let’s talk</span></a>
-</nav>
-
-<main>
-<header data-scene="services">
-  <div class="col">
-    <h1><span lang="zh-Hant">AI 做的客製服務，<br>怎樣才算完成？</span><span lang="en">When is an <span class="nb">AI-built</span> service done?</span></h1>
-    <p class="say"><span lang="zh-Hant">不是 AI 的測試全過，是我用接近真實的資料驗過。</span><span lang="en">Not when the AI’s tests pass. When I’ve checked it on realistic data.</span></p>
-    <p class="try"><span lang="zh-Hant">點一支，用接近真實的資料驗驗看</span><span lang="en">Tap one to check it on realistic data</span></p>
-    <p class="done" id="o-tap" aria-live="polite"><span data-off><span lang="zh-Hant">10 支都通過 AI 測試，其中一支會算錯。</span><span lang="en">All 10 passed the AI’s tests. One of them is wrong.</span></span><span data-ok hidden></span><span data-on hidden><span lang="zh-Hant">就是這支。測試全過，換了資料就算錯。</span><span lang="en">That’s the one. It passed every test and still got it wrong.</span></span></p>
-  </div>
-  <dl class="facts"><div><dt><span lang="zh-Hant">角色</span><span lang="en">Role</span></dt><dd><span lang="zh-Hant">產品經理，原型也自己做</span><span lang="en">PM who also built the prototypes</span></dd></div><div><dt><span lang="zh-Hant">產業</span><span lang="en">Industry</span></dt><dd><span lang="zh-Hant">人資 SaaS</span><span lang="en">HR SaaS</span></dd></div><div><dt><span lang="zh-Hant">階段</span><span lang="en">Stage</span></dt><dd><span lang="zh-Hant">驗證環境</span><span lang="en">Validation environment</span></dd></div></dl>
-</header>
-<div class="read">
-  <p class="lead"><span lang="zh-Hant">每家客戶都有自己的規則，標準功能接不住，過去只能客製，又貴又慢。我想驗證一件事：AI 把寫程式的成本壓低之後，客製能不能變成可以重複的流程。</span><span lang="en">Every client has rules the standard product can’t hold. Custom work used to be the only way, and it was slow and expensive. I wanted to test one thing: with AI making code cheap, can custom work become a repeatable flow?</span></p>
-  <section class="turn" aria-labelledby="dh">
-    <h2 id="dh"><span lang="zh-Hant">改變產品的一個決定</span><span lang="en">A decision that changed the product</span></h2>
-    <dl>
-      <div><dt><span lang="zh-Hant">原本以為</span><span lang="en">What I assumed</span></dt><dd><span lang="zh-Hant">AI 先寫測試、再寫程式，成本低又快，客製就能一支接一支做出來。</span><span lang="en">AI writes the tests, then the code. Cheap and fast, so custom services could come one after another.</span></dd></div>
-      <div><dt><span lang="zh-Hant">出了什麼問題</span><span lang="en">What went wrong</span></dt><dd><span lang="zh-Hant">有一支通過了 AI 的全部測試。我換成接近真實的資料一跑，邊界情況就算錯了。</span><span lang="en">One service passed all of the AI’s tests. I ran it on realistic data and it got an edge case wrong.</span><figure><figcaption><span lang="zh-Hant">用虛構的例子重演，不是那支服務的真實規則：</span><span lang="en">Replayed with a made-up example, not the real service’s rule:</span></figcaption><ul class="tests">
-      <li><span><span lang="zh-Hant">早班 09:00 到 17:00</span><span lang="en">Day, 09:00 to 17:00</span></span><b><span lang="zh-Hant">8 小時</span><span lang="en">8 hours</span></b><i><span lang="zh-Hant">通過</span><span lang="en">Pass</span></i></li>
-      <li><span><span lang="zh-Hant">晚班 14:00 到 22:00</span><span lang="en">Evening, 14:00 to 22:00</span></span><b><span lang="zh-Hant">8 小時</span><span lang="en">8 hours</span></b><i><span lang="zh-Hant">通過</span><span lang="en">Pass</span></i></li>
-      <li class="late on"><span data-late="on"><span lang="zh-Hant">大夜班 22:00 到 06:00</span><span lang="en">Night, 22:00 to 06:00</span></span><b data-late="on"><span lang="zh-Hant">−16 小時</span><span lang="en">−16 hours</span></b><i data-late="on"><span lang="zh-Hant">算錯</span><span lang="en">Wrong</span></i></li>
-    </ul></figure></dd></div>
-      <div class=y><dt><span lang="zh-Hant">我的決定</span><span lang="en">My decision</span></dt><dd><span lang="zh-Hant">「PM 實測」固定寫進流程。沒過就退回給 AI，再驗一次。</span><span lang="en">A hands-on PM check became a fixed step. Anything that fails goes back to the AI and is checked again.</span></dd></div>
-      <div><dt><span lang="zh-Hant">代價</span><span lang="en">The trade-off</span></dt><dd><span lang="zh-Hant">每一支都要花人的時間驗，放行不能全自動。</span><span lang="en">Every service takes a person’s time, so release can’t be fully automatic.</span></dd></div>
-      <div><dt><span lang="zh-Hant">改變了什麼</span><span lang="en">What changed</span></dt><dd><span lang="zh-Hant">做一支服務有了固定的四步，其中三步由人負責。</span><span lang="en">Every service now takes the same four steps, and people own three of them.</span></dd></div>
-      <div><dt><span lang="zh-Hant">證據</span><span lang="en">Evidence</span></dt><dd><span lang="zh-Hant">10 支服務逐一實測，每支都留紀錄。簡單的需求約 1 小時就能讓客戶試用。</span><span lang="en">10 services tested one by one, each with a record. A simple request is ready to try in about an hour.</span></dd></div>
-    </dl>
-  </section>
-  <section aria-labelledby="fh">
-    <h2 id="fh"><span lang="zh-Hant">一個需求走過的四步</span><span lang="en">Four steps for every request</span></h2>
-    <ol class="flow"><li><b><span lang="zh-Hant">聽需求</span><span lang="en">Listen</span></b><p><span lang="zh-Hant">人把規則講清楚，標出矛盾。</span><span lang="en">A person spells out the rules and flags what conflicts.</span></p><i class="warm">Liz</i></li><li><b><span lang="zh-Hant">做出來</span><span lang="en">Build</span></b><p><span lang="zh-Hant">AI 先寫測試，再寫程式。</span><span lang="en">AI writes the tests first, then the code.</span></p><i class="cool">AI</i></li><li><b><span lang="zh-Hant">內部先試</span><span lang="en">Try it inside</span></b><p><span lang="zh-Hant">用接近真實的資料跑一遍。</span><span lang="en">Run it on realistic data.</span></p><i class="warm">Liz</i></li><li><b><span lang="zh-Hant">開給客戶</span><span lang="en">Open to the client</span></b><p><span lang="zh-Hant">人確認過，才放行。</span><span lang="en">Released only after a person confirms.</span></p><i class="warm">Liz</i></li></ol>
-    <dl class="nums"><div><dt><span lang="zh-Hant">約 1 小時</span><span lang="en">~1 hour</span></dt><dd><span lang="zh-Hant">簡單的需求，做到可以試用</span><span lang="en">for a simple request to be ready to try</span></dd></div><div><dt><span lang="zh-Hant">數小時</span><span lang="en">A few hours</span></dt><dd><span lang="zh-Hant">規則複雜的需求（估算）</span><span lang="en">for complex rules (estimate)</span></dd></div><div><dt><span lang="zh-Hant">10 支</span><span lang="en">10</span></dt><dd><span lang="zh-Hant">服務逐一實測，每支都留紀錄</span><span lang="en">services tried one by one, each with a record</span></dd></div></dl>
-    <p class="at"><span lang="zh-Hant">時間只算到「可以讓客戶試用」，之後的驗收不在內。</span><span lang="en">Times run to “ready for a client to try”. Acceptance afterwards is not included.</span></p>
-  </section>
-  <div class="notes">
-    <section><h2><span lang="zh-Hant">先定紅線</span><span lang="en">Red lines first</span></h2><p><span lang="zh-Hant">會寫入資料的服務，一律先試跑、人確認、寫入，再讀回來核對。刪除一律不碰。</span><span lang="en">Anything that writes data goes through a dry run, a person’s confirmation, the write, then a read-back check. Deleting is off the table.</span></p></section>
-    <section><h2><span lang="zh-Hant">用實驗代替爭論</span><span lang="en">Experiments, not arguments</span></h2><p><span lang="zh-Hant">要不要換成現成的工作流工具？我請 AI 用兩種型態的服務各做一版來比。會寫入、要人確認的，值得換；只算不寫的，不值得。</span><span lang="en">Should we move to an off-the-shelf workflow tool? I had AI build two kinds of service both ways and compared them. Worth it when a person must confirm a write. Not worth it when the service only calculates.</span></p></section>
-    <section><h2><span lang="zh-Hant">只有人能判斷的事</span><span lang="en">Calls only people can make</span></h2><p><span lang="zh-Hant">需求互相矛盾時怎麼取捨、業務上的定義怎麼訂、授權和成本值不值得、要不要分階段做。</span><span lang="en">What to do when requirements conflict, how the business defines a term, whether a license is worth its cost, and whether to ship in phases.</span></p></section>
-  </div>
-  <p class="act next"><a class="btn main" href="./#talk"><span lang="zh-Hant">聊聊類似的問題</span><span lang="en">Talk about a problem like this</span></a><a class="btn" href="case-ai-scheduling.html"><span lang="zh-Hant">下一個案例：AI 排的班表怎樣才算夠好</span><span lang="en">Next case: when an AI-made schedule is good enough</span></a></p>
-</div>
-</main>
-
-<div id="labels" aria-hidden="true"></div>
-
-<script src="lights.js"></script>
-<script src="common.js"></script>
-<script src="scenes.js"></script>
-<script src="play.js"></script>
+<body style="background:#07090d;color:#f3f6f9;font:18px/1.6 system-ui,sans-serif;padding:40px 24px">
+<p><a style="color:#ffb45e" href="../case-custom-services.html">yifenli.github.io/case-custom-services.html</a></p>
 </body>
 </html>
