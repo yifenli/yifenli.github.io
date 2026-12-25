@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" class="flat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When is an AI-made schedule good enough? Liz Li, case study</title>
+<meta name="description" content="How a PM judged an AI shift-scheduling product by how much managers still edit, with a small roster to try.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Liz Li 李奕芬">
+<meta property="og:title" content="When is an AI-made schedule good enough? Liz Li, case study">
+<meta property="og:description" content="How a PM judged an AI shift-scheduling product by how much managers still edit, with a small roster to try.">
+<meta property="og:url" content="https://yifenli.github.io/new/case-ai-scheduling.html">
+<meta property="og:image" content="https://yifenli.github.io/new/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Liz Li, Senior Product Manager, beside loose pieces of paperwork that fall into place on a floor of glowing blocks">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+// before first paint: pick the language (?lang= wins, then the last choice, then the browser), and use still pictures only where 3D is missing
+(function(d){var q=new URLSearchParams(location.search).get('lang'),s;try{s=localStorage.getItem('lang')}catch(e){}
+var l=q||s||((navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en');d.lang=l==='zh'?'zh-Hant':'en';
+if(l==='zh')['tc-400','tc-700'].forEach(function(f){var k=document.createElement('link');k.rel='preload';k.as='font';k.type='font/woff2';k.crossOrigin='';k.href='fonts/'+f+'.woff2';document.head.appendChild(k)});
+if(window.WebGL2RenderingContext)d.classList.remove('flat')})(document.documentElement);
+</script>
+</head>
+<body class="case">
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<nav class="bar" aria-label="Site / 網站">
+  <a class="me" href="./"><span lang="zh-Hant">李奕芬 Liz Li</span><span lang="en">Liz Li</span></a>
+  <span class="gap"></span>
+  <a class="more" href="./"><span lang="zh-Hant">回首頁</span><span lang="en">Home</span></a>
+  <a data-cv href="https://drive.google.com/file/d/1hTim-fJz87k3RIYgaA3pG1MtvEm24wcC/view" target="_blank" rel="noopener"><span lang="zh-Hant">履歷</span><span lang="en">CV</span></a>
+  <button id="lang" type="button"><span lang="zh-Hant">EN</span><span lang="en">中文</span></button>
+  <a class="go" href="./#talk"><span lang="zh-Hant">約面試</span><span lang="en">Interview</span></a>
+</nav>
+
+<main>
+<header data-scene="roster">
+  <div class="col">
+    <h1><span lang="zh-Hant">AI 排的班表，<br>怎樣才算夠好？</span><span lang="en">When is an <span class="nb">AI-made</span> schedule good enough?</span></h1>
+    <p class="say"><span lang="zh-Hant">不看準確率，看店長還要改多少。</span><span lang="en">Not when it’s accurate. When the manager barely has to edit it.</span></p>
+    <p class="try"><span lang="zh-Hant">點班表，自己改改看</span><span lang="en">Tap the shifts and change them</span></p>
+    <div class="score"><b class="num" id="rate3" aria-live="polite">0<small>%</small></b><p><span lang="zh-Hant">你改了這麼多</span><span lang="en">changed by you</span></p></div>
+  </div>
+  <dl class="facts">
+    <div><dt><span lang="zh-Hant">角色</span><span lang="en">Role</span></dt><dd><span lang="zh-Hant">產品經理</span><span lang="en">Product manager</span></dd></div>
+    <div><dt><span lang="zh-Hant">產業</span><span lang="en">Industry</span></dt><dd><span lang="zh-Hant">人資 SaaS</span><span lang="en">HR SaaS</span></dd></div>
+    <div><dt><span lang="zh-Hant">階段</span><span lang="en">Stage</span></dt><dd><span lang="zh-Hant">真實客戶試用</span><span lang="en">Pilot with real customers</span></dd></div>
+  </dl>
+</header>
+<div class="read">
+  <p class="lead"><span lang="zh-Hant">店長每個月手動排班，要顧法規，也要顧每個人的偏好，得花上好幾個小時。我們做的 AI 一次排出整個月，再由店長決定要留哪些。</span><span lang="en">Store managers build each month’s shifts by hand, balancing labor law with what each person can work. It takes hours. Our AI drafts the whole month at once, and the manager decides what to keep.</span></p>
+  <section class="play" aria-labelledby="ph">
+    <h2 id="ph"><span lang="zh-Hant">你來當一次店長</span><span lang="en">You are the manager</span></h2>
+    <p class="say"><span lang="zh-Hant">AI 排好了一週的班。有三件事它不知道，點一下，幫它改掉。</span><span lang="en">The AI has drafted a week. There are three things it doesn’t know. Tap to fix them.</span></p>
+    <div class="desk">
+      <ul class="hints">
+        <li><button type="button" data-fix="rule" aria-pressed="false"><b><span lang="zh-Hant">週六有活動，早班要 3 個人</span><span lang="en">Event on Saturday, 3 people in the morning</span></b></button><p><span lang="zh-Hant">AI 不知道的規則。值得加進引擎的參數。</span><span lang="en">A rule it didn’t have. Worth a new parameter.</span></p></li>
+        <li><button type="button" data-fix="taste" aria-pressed="false"><b><span lang="zh-Hant">雅婷比較想上早班</span><span lang="en">Tina prefers mornings</span></b></button><p><span lang="zh-Hant">它看輕了的偏好。值得調整權重。</span><span lang="en">A preference it underweighted. Worth tuning.</span></p></li>
+        <li><button type="button" data-fix="human" aria-pressed="false"><b><span lang="zh-Hant">阿哲週四要陪媽媽看診</span><span lang="en">Jay takes his mom to the doctor on Thursday</span></b></button><p><span lang="zh-Hant">只有店長知道的事。留給人判斷，讓它改得快。</span><span lang="en">Only the manager knows this. Keep it human and make it quick.</span></p></li>
+      </ul>
+      <div>
+        <table id="roster"></table>
+        <div class="meter"><b class="num" id="rate" aria-live="polite">0<small>%</small></b><p><span lang="zh-Hant">修改率</span><span lang="en">Edit rate</span><br><span id="count"></span></p><button class="btn" id="again" type="button"><span lang="zh-Hant">重來</span><span lang="en">Start over</span></button></div>
+      </div>
+    </div>
+    <p class="at"><span lang="zh-Hant">人名和班表都是示意，不是客戶資料。每一格也可以自己點著改。</span><span lang="en">People and shifts are made up, not customer data. You can also tap any cell to change it.</span></p>
+  </section>
+  <div class="notes">
+    <section><h2><span lang="zh-Hant">為什麼看「還要改多少」</span><span lang="en">Why edits, not accuracy</span></h2><p><span lang="zh-Hant">一份班表可以完全合法，卻對店長沒有用。店長用這個功能，是為了少花時間排班，所以我們看 AI 排完之後，他還要動手改多少。</span><span lang="en">A schedule can be fully legal and still useless to the manager. People use this feature to spend less time scheduling, so we looked at how much they still had to change after the AI was done.</span></p></section>
+    <section><h2><span lang="zh-Hant">我做的事</span><span lang="en">My part</span></h2><p><span lang="zh-Hant">開工前先弄懂店長怎麼排班，再參與把法規和偏好定成引擎的參數。這套參數成為 AI 工程師打造引擎的核心。</span><span lang="en">Before anything was built, I worked through how managers really schedule. Then I helped define labor-law rules and preferences as the engine’s parameters. Those became the core of what the AI engineers built.</span></p></section>
+    <section><h2><span lang="zh-Hant">AI 出錯的時候</span><span lang="en">When the AI is wrong</span></h2><p><span lang="zh-Hant">每個調整都是建議，店長沒採用，就不會進班表。風險還是在：看起來合理的錯，店長可能沒發現。所以讓錯誤容易被看出來，也是產品的事。</span><span lang="en">Every change is a suggestion. Nothing enters the schedule unless the manager accepts it. Some risk stays: a plausible mistake can slip past. So making mistakes easy to spot is part of the product.</span></p></section>
+    <section><h2><span lang="zh-Hant">還沒解的問題</span><span lang="en">Still open</span></h2><p><span lang="zh-Hant">試用拿到的是客戶回饋，還不是有系統的統計。下一步是量每個試用客戶的修改率，分成上面那三類，再決定做什麼。試用數字屬於公司，這裡不寫。</span><span lang="en">The pilot gave us customer feedback, not a systematic count. Next is measuring the edit rate for every pilot customer, sorting edits into the three kinds above, then deciding what to build. Pilot figures belong to the company, so they aren’t here.</span></p></section>
+  </div>
+  <p class="act next"><a class="btn main" href="./#talk"><span lang="zh-Hant">約面試</span><span lang="en">Invite to interview</span></a><a class="btn" href="case-migration.html"><span lang="zh-Hant">下一個案例：舊版什麼時候下架</span><span lang="en">Next case: retiring an old version</span></a></p>
+</div>
+</main>
+
+<div id="labels" aria-hidden="true"><span data-s="roster" data-a="r0" class="nm"><span lang="zh-Hant">小美</span><span lang="en">Mia</span></span><span data-s="roster" data-a="r1" class="nm"><span lang="zh-Hant">阿哲</span><span lang="en">Jay</span></span><span data-s="roster" data-a="r2" class="nm"><span lang="zh-Hant">雅婷</span><span lang="en">Tina</span></span><span data-s="roster" data-a="r3" class="nm"><span lang="zh-Hant">志明</span><span lang="en">Ming</span></span><span data-s="roster" data-a="r4" class="nm"><span lang="zh-Hant">佩君</span><span lang="en">Amy</span></span><span data-s="roster" data-a="d0" class="wk"><span lang="zh-Hant">一</span><span lang="en">Mon</span></span><span data-s="roster" data-a="d1" class="wk"><span lang="zh-Hant">二</span><span lang="en">Tue</span></span><span data-s="roster" data-a="d2" class="wk"><span lang="zh-Hant">三</span><span lang="en">Wed</span></span><span data-s="roster" data-a="d3" class="wk"><span lang="zh-Hant">四</span><span lang="en">Thu</span></span><span data-s="roster" data-a="d4" class="wk"><span lang="zh-Hant">五</span><span lang="en">Fri</span></span><span data-s="roster" data-a="d5" class="wk"><span lang="zh-Hant">六</span><span lang="en">Sat</span></span><span data-s="roster" data-a="d6" class="wk"><span lang="zh-Hant">日</span><span lang="en">Sun</span></span></div>
+
+<script src="lights.js"></script>
+<script src="common.js"></script>
+<script src="scenes.js"></script>
+<script src="play.js"></script>
+<script src="roster.js"></script>
+</body>
+</html>
