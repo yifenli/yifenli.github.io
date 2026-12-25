@@ -25,6 +25,8 @@
   $$('[data-scene=roster] [data-fix]').forEach(b => b.addEventListener('click', () => { L.play('fix', b.dataset.fix); mark('roster') }));
   $$('[data-pick]').forEach(b => b.addEventListener('click', () => { L.play('tap', +b.dataset.pick); mark('summary') }));
   on('#open1', 'click', () => { L.play('open'); mark('share') });
+  $$('[data-work]').forEach(b => b.addEventListener('click', () => { L.play('tap', +b.dataset.work); mark('works') }));
+  const open = k => { $$('.deep').forEach((e, i) => e.classList.toggle('on', i === k)); $$('[data-work]').forEach((b, i) => b.setAttribute('aria-expanded', i === k)); document.dispatchEvent(new Event('layout')) };
   on('#all10', 'click', () => { L.play('all'); mark('services') });
 
   /* ---------- the old version ---------- */
@@ -39,13 +41,13 @@
   /* ---------- what the pictures report ---------- */
   const KEY = { order: 'order', roster: 'roster', summary: 'summary', share: 'share', services: 'services', career: 'walk', works: 'works', works2: 'works', team: 'team', adoption: 'look', revenue: 'look' };
   let found = false; const start = {
-    revenue() { if (shown) reveal(false); else soon(7, () => reveal(false)) },
-    roster() { put('#rate3', '0'); $('#rate3').insertAdjacentHTML('beforeend', '<small>%</small>'); $$('[data-scene=roster] [data-fix]').forEach(b => b.setAttribute('aria-pressed', false)); soon(6.5, () => L.play('fix', 'rule')) },
+    revenue() { if (shown) reveal(false); else soon(2.6, () => reveal(false)) },
+    roster() { $('.score:has(#rate3)').classList.add('wait'); put('#rate3', '0'); $('#rate3').insertAdjacentHTML('beforeend', '<small>%</small>'); $$('[data-scene=roster] [data-fix]').forEach(b => b.setAttribute('aria-pressed', false)); soon(6.5, () => L.play('fix', 'rule')) },
     summary() { $$('[data-pick]').forEach(b => b.setAttribute('aria-pressed', false)); soon(4.5, () => L.play('light')) },
     share() { soon(4, () => L.play('open')) },
     adoption() { down = false; swap('#retire', 'off'); swap('#o-adoption', 'off'); let i = 0; setMonth(6, true); const next = () => { setMonth(i); if (i++ < 6) soon(.5, next) }; soon(1.1, next) },
     services() { found = false; swap('#o-services', 'off'); soon(8, () => L.play('all')) },
-    works() { let k = 0; const next = () => { L.play('tap', k++); if (k < 4) soon(1.7, next) }; soon(3.2, next) }, works2() { start.works() },
+    works() { soon(3.2, () => L.play('tap', 0)) }, works2() { start.works() },
     team() { if (Liz.asked === 'yes') soon(.8, () => L.play('join')) }
   };
   L.on = (ev, d) => {
@@ -53,9 +55,10 @@
     else if (ev === 'touch') mark(KEY[L.scene] || L.scene);
     else if (ev === 'order') { const t = $('[data-for-scene=order]'); if (d.left) t.innerHTML = `<span lang="zh-Hant">還有 ${d.left} 塊</span><span lang="en">${d.left} pieces to go</span>`; else { t.hidden = true; $('#o-order').hidden = false } }
     else if (ev === 'people') { $('[data-for-scene=order]').hidden = true; $('#o-order').hidden = false }
-    else if (ev === 'roster') { $('#rate3').innerHTML = `${d.rate}<small>%</small>`; $$('[data-scene=roster] [data-fix]').forEach(b => b.setAttribute('aria-pressed', d.used.includes(b.dataset.fix))) }
+    else if (ev === 'roster') { $('#rate3').innerHTML = `${d.rate}<small>%</small>`; $('.score:has(#rate3)').classList.toggle('wait', !d.n); $$('[data-scene=roster] [data-fix]').forEach(b => b.setAttribute('aria-pressed', d.used.includes(b.dataset.fix))) }
     else if (ev === 'summary') $$('[data-pick]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.pick === d.pick));
     else if (ev === 'homes') { const e = $('#n-summary'); if (e) e.innerHTML = `${d.n}<small>%</small>` }
+    else if (ev === 'work') open(d.k);
     else if (ev === 'share') put('#n-share', d.n);
     else if (ev === 'services') { if (d.wrong) found = true; if (found) swap('#o-services', 'on'); else { swap('#o-services', 'ok'); put('#o-services [data-ok]', zh() ? `驗了 ${d.n} 支，都沒問題。再找找看。` : `${d.n} checked, all fine so far. Keep looking.`) } }
     else if (ev === 'stage') { $$('.jobs [data-g]').forEach(e => e.classList.toggle('now', +e.dataset.g === d.g)); put('#walk-v', when(d.m)); label('career', 'me', when(d.m)); if (!holding && walk) { walk.value = d.m; bar(walk) } }

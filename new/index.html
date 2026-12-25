@@ -101,7 +101,7 @@ if(window.WebGL2RenderingContext)d.classList.remove('flat')})(document.documentE
     <p class="done" id="o-order" hidden><span lang="zh-Hant">流程理順了，大家就願意走上來用。<br>我每天做的就是這件事。</span><span lang="en">Once the work is in order, people step on.<br>That is what I do all day.</span></p>
   </div>
   <dl class="facts">
-    <div class="win"><dt><span lang="zh-Hant">成績</span><span lang="en">Results</span></dt><dd><span lang="zh-Hant">12 個月營收做到 3.6 倍<br>24 個月市占從 0 到約 20%</span><span lang="en">Revenue 3.6× in 12 months<br>0 to ~20% share in 24 months</span></dd></div>
+    <div class="win"><dt><span lang="zh-Hant">成績</span><span lang="en">Results</span></dt><dd><span lang="zh-Hant">12 個月營收做到 3.6 倍<br>日照產品 24 個月市占約 20%</span><span lang="en">Revenue 3.6× in 12 months<br>Elder day care: 0 to ~20% share</span></dd></div>
     <div><dt><span lang="zh-Hant">年資</span><span lang="en">Experience</span></dt><dd><span lang="zh-Hant">產品 8 年以上<br>B2B SaaS 7 年以上</span><span lang="en">8+ years in product<br>7+ in B2B SaaS</span></dd></div>
     <div><dt><span lang="zh-Hant">地點</span><span lang="en">Location</span></dt><dd><span lang="zh-Hant">台北<br>或台灣遠端</span><span lang="en">Taipei<br>or remote in Taiwan</span></dd></div>
     <div><dt><span lang="zh-Hant">語言</span><span lang="en">Languages</span></dt><dd><span lang="zh-Hant">中文母語<br>英文流利</span><span lang="en">Mandarin, native<br>English, fluent</span></dd></div>
@@ -113,9 +113,9 @@ if(window.WebGL2RenderingContext)d.classList.remove('flat')})(document.documentE
     <h2><span lang="zh-Hant">月營收 94 萬，<br>12 個月後會到多少？</span><span lang="en">NT$0.94M a month. Where was it 12 months later?</span></h2>
     <div class="ctl"><label class="try" for="guess"><span lang="zh-Hant">拖拉猜猜看</span><span lang="en">Drag to guess</span><output id="guess-v" for="guess"></output></label><input type="range" id="guess" min="94" max="500" step="2" value="94"></div>
     <div class="ans" id="ans-revenue"><p class="num"><span lang="zh-Hant">3.6<small>倍</small></span><span lang="en">3.6<small class="x">×</small></span></p>
-    <p class="say"><span lang="zh-Hant">實際做到 340 萬。</span><span lang="en">It reached NT$3.4M.</span> <span id="yours"></span></p>
+    <p class="say"><span lang="zh-Hant">實際做到 340 萬。</span><span lang="en">It reached NT$3.4M, about US$110K a month.</span> <span id="yours"></span></p>
     <p class="why"><span lang="zh-Hant">我定了 B2B 上市計畫，邊做邊用數據調整。</span><span lang="en">I set the B2B go-to-market plan and kept adjusting it with data.</span></p></div>
-    <p class="at"><span lang="zh-Hant">智齡科技 Jubo。一顆燈是 1 萬元</span><span lang="en">Jubo Healthcare. One light is NT$10,000</span></p>
+    <p class="at"><span lang="zh-Hant">智齡科技 Jubo，照護軟體。一顆燈是 1 萬元</span><span lang="en">Jubo Healthcare, software for elder care. One light is NT$10,000</span></p>
   </div>
 </section>
 <section id="roster" data-scene="roster">
@@ -123,33 +123,33 @@ if(window.WebGL2RenderingContext)d.classList.remove('flat')})(document.documentE
     <h2><span lang="zh-Hant">AI 排的班表，<br>怎樣才算夠好？</span><span lang="en">When is an <span class="nb">AI-made</span> schedule good enough?</span></h2>
     <p class="try"><span lang="zh-Hant">換你當店長：AI 不知道這三件事</span><span lang="en">You are the manager. The AI missed three things</span></p>
     <div class="hints">
-      <button type="button" data-fix="rule" aria-pressed="false"><span lang="zh-Hant">週六有活動，早班要 3 個人</span><span lang="en">Event on Saturday, 3 people in the morning</span></button>
-      <button type="button" data-fix="taste" aria-pressed="false"><span lang="zh-Hant">雅婷比較想上早班</span><span lang="en">Tina prefers mornings</span></button>
-      <button type="button" data-fix="human" aria-pressed="false"><span lang="zh-Hant">阿哲週四要陪媽媽看診</span><span lang="en">Jay takes his mom to the doctor on Thursday</span></button>
+      <button type="button" data-fix="rule" aria-pressed="false"><span lang="zh-Hant">週六有活動，早班要 3 個人</span><span lang="en">Event on Saturday, 3 people in the morning</span></button><p><span lang="zh-Hant">AI 不知道的規則：加進參數</span><span lang="en">A rule the AI lacked: add a parameter</span></p>
+      <button type="button" data-fix="taste" aria-pressed="false"><span lang="zh-Hant">雅婷比較想上早班</span><span lang="en">Tina prefers mornings</span></button><p><span lang="zh-Hant">AI 看輕的偏好：調整權重</span><span lang="en">A preference it underrated: adjust the weight</span></p>
+      <button type="button" data-fix="human" aria-pressed="false"><span lang="zh-Hant">阿哲週四要陪媽媽看診</span><span lang="en">Jay takes his mom to the doctor on Thursday</span></button><p><span lang="zh-Hant">只有店長知道：留給人改</span><span lang="en">Only the manager knew: leave it to people</span></p>
     </div>
     <p class="say still"><span lang="zh-Hant">我不看準確率，看店長還要改多少。</span><span lang="en">I judge it by how much a manager still changes, not by accuracy.</span></p>
-    <div class="score"><b class="num" id="rate3" aria-live="polite">0<small>%</small></b><p><span lang="zh-Hant">你改了這麼多。<br>我不看準確率，就看這個數字。</span><span lang="en">That’s how much you changed. I judge the AI by this number, not by accuracy.</span></p></div>
+    <div class="score wait"><b class="num" id="rate3" aria-live="polite">0<small>%</small></b><p><span lang="zh-Hant">你改了這麼多。<br>我們用它判斷 AI，不看準確率。</span><span lang="en">That’s how much you changed. We judge the AI by this, not by accuracy.</span></p></div>
     <p class="act"><a class="btn" href="case-ai-scheduling.html"><span lang="zh-Hant">看案例</span><span lang="en">Read the case</span></a></p>
-    <p class="at"><span lang="zh-Hant">MAYO，真實客戶試用。班表是示意</span><span lang="en">MAYO, piloted with real customers. Shifts are illustrative</span></p>
+    <p class="at"><span lang="zh-Hant">MAYO 人資科技，真實客戶試用中，修改率還沒系統統計。班表是示意</span><span lang="en">MAYO Human Capital, HR software. In pilot with real customers, edit rate not yet measured across them. Shifts are illustrative</span></p>
   </div>
 </section>
 <section id="summary" data-scene="summary">
   <div class="col">
     <h2><span lang="zh-Hant">AI 寫的照護摘要，<br>你會用哪一版？</span><span lang="en">Which AI care summary would you use?</span></h2>
-    <p class="act pick"><button class="btn" type="button" data-pick="0" aria-pressed="false"><span lang="zh-Hant">條列版</span><span lang="en">Bullet points</span></button><button class="btn" type="button" data-pick="1" aria-pressed="false"><span lang="zh-Hant">敘述版</span><span lang="en">Short story</span></button></p>
+    <div class="pick"><button class="btn" type="button" data-pick="0" aria-pressed="false"><b><span lang="zh-Hant">條列版</span><span lang="en">Bullet points</span></b><i><span lang="zh-Hant">上午體溫、血壓正常</span><span lang="en">Morning vitals normal</span></i><i><span lang="zh-Hant">午餐吃了八分滿</span><span lang="en">Ate most of lunch</span></i><i><span lang="zh-Hant">下午團康精神不錯</span><span lang="en">Lively in group time</span></i><i><span lang="zh-Hant">右膝痠，明早再看</span><span lang="en">Right knee sore, recheck</span></i></button><button class="btn" type="button" data-pick="1" aria-pressed="false"><b><span lang="zh-Hant">敘述版</span><span lang="en">Paragraph</span></b><span><span lang="zh-Hant">今天精神不錯，早上量測都正常，午餐吃了八分滿。下午一起做團康，活動後說右膝有點痠，已提醒明早再觀察。</span><span lang="en">A good day. Vitals were normal and she ate most of her lunch. After group time she said her right knee was sore. We will check it tomorrow.</span></span></button></div>
     <p class="done" id="o-summary"><span lang="zh-Hant">照護人員的答案也不一樣，所以我們兩版都做，讓他們自己選。</span><span lang="en">Care staff didn’t agree either. So we built both and let them choose.</span></p>
     <p class="num" id="n-summary">43<small>%</small></p>
-    <p class="say"><span lang="zh-Hant">有寫照護日誌的客戶，4 個月內用過。</span><span lang="en">of customers who write care logs tried it within 4 months.</span></p>
+    <p class="say"><span lang="zh-Hant">有寫照護日誌的客戶，4 個月內至少用過一次。</span><span lang="en">of customers who write care logs tried it at least once within 4 months.</span></p>
     <p class="at"><span lang="zh-Hant">智齡科技 Jubo，beta 版。一間房子是 1% 的客戶</span><span lang="en">Jubo Healthcare, beta. One house is 1% of customers</span></p>
   </div>
 </section>
 <section id="share" data-scene="share">
   <div class="col">
-    <h2><span lang="zh-Hant">全台 720 家日照機構，<br>從 0 開始</span><span lang="en">720 daycare centers in Taiwan, starting from zero</span></h2>
+    <h2><span lang="zh-Hant">全台 720 家日照機構，<br>從 0 開始</span><span lang="en">From 0 to 150 of Taiwan’s 720 adult day care centers</span></h2>
     <p class="act"><button class="btn main" type="button" id="open1"><span lang="zh-Hant">開第一家</span><span lang="en">Open the first one</span></button></p>
     <p class="try"><span lang="zh-Hant">或直接點台灣任何一個地方</span><span lang="en">Or tap anywhere on Taiwan</span></p>
     <p class="num"><span id="n-share">150</span><small><span lang="zh-Hant">家</span><span lang="en"></span></small></p>
-    <p class="say"><span lang="zh-Hant">24 個月，市占約 20%。</span><span lang="en">institutions in 24 months, about 20% of the segment.</span></p>
+    <p class="say"><span lang="zh-Hant">24 個月，市占約 20%。</span><span lang="en">centers in 24 months, about 20% of the market.</span></p>
     <p class="at"><span lang="zh-Hant">智齡科技 Jubo。位置是示意</span><span lang="en">Jubo Healthcare. Locations are illustrative</span></p>
   </div>
 </section>
@@ -160,7 +160,7 @@ if(window.WebGL2RenderingContext)d.classList.remove('flat')})(document.documentE
     <div class="score"><p class="num"><span id="n-new">40.6</span><small>%</small></p><p><span lang="zh-Hant">的客戶<br>只用新版</span><span lang="en">of customers use<br>only the new version</span></p></div>
     <p class="act"><button class="btn bad" type="button" id="retire"><span data-off><span lang="zh-Hant">現在就下架舊版</span><span lang="en">Retire the old one now</span></span><span data-on hidden><span lang="zh-Hant">救回來</span><span lang="en">Bring it back</span></span></button><a class="btn" href="case-migration.html"><span lang="zh-Hant">看案例</span><span lang="en">Read the case</span></a></p>
     <p class="done" id="o-adoption" aria-live="polite"><span data-off><span lang="zh-Hant">當時已經預告 2026 年年中下架。</span><span lang="en">It had been announced for mid-2026.</span></span><span data-on hidden><span lang="zh-Hant"><b id="lost">59.4%</b> 的客戶突然沒得用。所以我不看日期，等只用新版的人過 50%。</span><span lang="en"><b id="lost2">59.4%</b> of customers just lost their tool. So I don’t go by a date. I wait until half are on the new one.</span></span><span class="still"><span lang="zh-Hant">原訂 2026 年年中下架，但還有 59.4% 的客戶在用舊版。所以我不看日期，等只用新版的人過 50%。</span><span lang="en">It was announced for mid-2026, but 59.4% of customers still use the old version. So I don’t go by a date. I wait until half are on the new one.</span></span></p>
-    <p class="at"><span lang="zh-Hant">MAYO 班表審核。一個人是 1% 的客戶</span><span lang="en">MAYO, schedule review. One figure is 1% of customers</span></p>
+    <p class="at"><span lang="zh-Hant">MAYO 班表審核。一個人是 1% 的客戶</span><span lang="en">MAYO Human Capital, schedule review. One figure is 1% of customers</span></p>
   </div>
 </section>
 <section id="services" data-scene="services">
@@ -169,12 +169,12 @@ if(window.WebGL2RenderingContext)d.classList.remove('flat')})(document.documentE
     <p class="try"><span lang="zh-Hant">點一支，用接近真實的資料驗驗看</span><span lang="en">Tap one to check it on realistic data</span></p>
     <p class="act"><button class="btn" type="button" id="all10"><span lang="zh-Hant">全部驗一遍</span><span lang="en">Check them all</span></button><a class="btn" href="case-custom-services.html"><span lang="zh-Hant">看案例</span><span lang="en">Read the case</span></a></p>
     <p class="done big" id="o-services" aria-live="polite"><span data-off><span lang="zh-Hant">從外面看，每一支都一樣。</span><span lang="en">From the outside they all look the same.</span></span><span data-ok hidden></span><span data-on hidden><span lang="zh-Hant">就是這支。測試全過，換了資料就算錯。所以每一支都要人驗過，才放行。</span><span lang="en">That’s the one. It passed every test and still got it wrong. So a person checks each one before release.</span></span><span class="still"><span lang="zh-Hant">有一支測試全過，換了接近真實的資料就算錯。所以每一支都要人驗過，才放行。</span><span lang="en">One passed every test and still got realistic data wrong. So a person checks each one before release.</span></span></p>
-    <p class="at"><span lang="zh-Hant">MAYO，AI 做的客製服務。畫面是示意</span><span lang="en">MAYO, custom services built with AI. Illustrative</span></p>
+    <p class="at"><span lang="zh-Hant">MAYO，AI 做的客製服務。畫面是示意</span><span lang="en">MAYO Human Capital, custom services built with AI. Illustrative</span></p>
   </div>
 </section>
 <section id="career" data-scene="career">
   <div class="col">
-    <h2><span lang="zh-Hant"><span data-months>106</span> 個月，<br>每一段都往上走</span><span lang="en"><span data-months>106</span> months, each stretch a level up</span></h2>
+    <h2><span lang="zh-Hant"><span data-months>106</span> 個月，<br>每一段都往上走</span><span lang="en"><span data-months>106</span> months in product, more scope at each step</span></h2>
     <div class="ctl"><label class="try" for="walk"><span lang="zh-Hant">拖一下，陪我走一遍</span><span lang="en">Drag to walk it with me</span><output id="walk-v" for="walk"></output></label><input type="range" id="walk" min="0" max="105" step="1" value="105"></div>
     <ol class="jobs">
       <li class="warm" data-g="2"><b><span lang="zh-Hant">MAYO 人資科技</span><span lang="en">MAYO Human Capital</span></b><time><span lang="zh-Hant">2025 至今</span><span lang="en">2025 to now</span></time><p><span lang="zh-Hant">資深產品經理，負責 AI 排班與工時產品</span><span lang="en">Senior PM for AI scheduling and time and attendance</span></p></li>
@@ -186,12 +186,12 @@ if(window.WebGL2RenderingContext)d.classList.remove('flat')})(document.documentE
 </section>
 <section id="made" data-scene="works" class="made">
   <h2><span lang="zh-Hant">我用 AI 做出來的東西</span><span lang="en">Things I’ve built with AI</span></h2>
-  <p class="try"><span lang="zh-Hant">每一件都可以點</span><span lang="en">Tap any of them</span></p>
+  <p class="try"><span lang="zh-Hant">點一件，看裡面怎麼做的</span><span lang="en">Tap one to see how it was made</span></p>
   <ul class="works">
-    <li><b><span lang="zh-Hant">Cats Cloud，已上線</span><span lang="en">Cats Cloud, live</span></b><p><span lang="zh-Hant">雲端記帳服務。設計、開發、除錯都是我自己用 AI 做的。</span><span lang="en">Cloud bookkeeping. I designed, built and debug it myself with AI.</span></p></li>
-    <li><b><span lang="zh-Hant">22 張需求單，變成 13 張任務</span><span lang="en">22 requests into 13 tasks</span></b><p><span lang="zh-Hant">AI 流程花了 3 週，每張任務都附上根因。</span><span lang="en">An AI workflow did it in 3 weeks, each task with its root cause.</span></p></li>
-    <li><b><span lang="zh-Hant">27 版可以點的原型</span><span lang="en">27 clickable prototypes</span></b><p><span lang="zh-Hant">一個新平台的前後台，每一版都對照規格檢查。</span><span lang="en">Front and back office of a new platform, each checked against the spec.</span></p></li>
-    <li><b><span lang="zh-Hant">出勤設定地圖</span><span lang="en">A map of attendance settings</span></b><p><span lang="zh-Hant">上千個互相牽動的設定，畫成一張圖，再對照程式碼。</span><span lang="en">Thousands of linked settings, drawn as one map and checked against the code.</span></p></li>
+    <li><button type="button" class="open" data-work="0" aria-expanded="false" aria-controls="w0"><b><span lang="zh-Hant">Cats Cloud，已上線</span><span lang="en">Cats Cloud, live</span></b></button><p><span lang="zh-Hant">雲端記帳服務。設計、開發、除錯都是我自己用 AI 做的。</span><span lang="en">Cloud bookkeeping. Designed, built and maintained by me, with AI.</span></p><p class="deep" id="w0"><span lang="zh-Hant">我決定匯入流程要配合客戶手上現有的 Excel。正式環境出問題，也是我自己除錯。</span><span lang="en">My call: build the import around the Excel files customers already have. I debug production issues myself.</span></p></li>
+    <li><button type="button" class="open" data-work="1" aria-expanded="false" aria-controls="w1"><b><span lang="zh-Hant">22 張需求單，變成 13 張任務</span><span lang="en">22 requests into 13 tasks</span></b></button><p><span lang="zh-Hant">AI 流程花了 3 週，每張任務都附上根因。</span><span lang="en">An AI workflow did it in 3 weeks, each task with its root cause.</span></p><p class="deep" id="w1"><span lang="zh-Hant">AI 讀需求單、查程式碼找根因、開好任務卡，留下 23 條追溯連結。估計每週省約 3 小時。</span><span lang="en">AI reads the tickets, finds the root cause in the code and opens the tasks, with 23 trace links. It saves an estimated 3 hours a week.</span></p></li>
+    <li><button type="button" class="open" data-work="2" aria-expanded="false" aria-controls="w2"><b><span lang="zh-Hant">27 版可以點的原型</span><span lang="en">27 clickable prototypes</span></b></button><p><span lang="zh-Hant">一個新平台的前後台，每一版都對照規格檢查。</span><span lang="en">Front and back office of a new platform, each checked against the spec.</span></p><p class="deep" id="w2"><span lang="zh-Hant">前台 16 版、後台 11 版。每改一版，就讓 AI 比對規格和原型，抓出漏改的地方。</span><span lang="en">16 front-office and 11 back-office versions. Each time, AI compared the spec with the prototype to catch missed changes.</span></p></li>
+    <li><button type="button" class="open" data-work="3" aria-expanded="false" aria-controls="w3"><b><span lang="zh-Hant">出勤設定地圖</span><span lang="en">A map of attendance settings</span></b></button><p><span lang="zh-Hant">上千個互相牽動的設定，畫成一張圖，再對照程式碼。</span><span lang="en">Thousands of linked settings, drawn as one map and checked against the code.</span></p><p class="deep" id="w3"><span lang="zh-Hant">標出還有爭議、已知限制和沒有連到任何東西的設定，讓新人和工程師說同一種語言。</span><span lang="en">It flags open disputes, known limits and settings linked to nothing, so new hires and engineers share one language.</span></p></li>
   </ul>
 </section>
 <section id="talk" data-scene="team">
@@ -207,17 +207,19 @@ if(window.WebGL2RenderingContext)d.classList.remove('flat')})(document.documentE
       <label><span lang="zh-Hant">公司</span><span lang="en">Company</span><input id="co" type="text" maxlength="40" autocomplete="organization"></label>
       <label><span lang="zh-Hant">職缺</span><span lang="en">Role</span><input id="ro" type="text" maxlength="60" autocomplete="off"></label>
     </div><p style="margin-top:14px"><span lang="zh-Hant">邀約信的草稿寫好了，補上時間就能寄。</span><span lang="en">The email is drafted. Add your times and send it.</span></p><p class="act"><a class="btn main" id="mail" href="mailto:yifenliz.li@gmail.com"><span lang="zh-Hant">打開這封信</span><span lang="en">Open the email</span></a><button class="btn" id="copymail" type="button"><span lang="zh-Hant">複製內容</span><span lang="en">Copy it</span></button></p></div>
-      <div data-for="fwd" hidden><p><span lang="zh-Hant">介紹和連結都準備好了。</span><span lang="en">The introduction and link are ready.</span></p><p class="act"><button class="btn main" id="sendfwd" type="button" hidden><span lang="zh-Hant">傳給主管</span><span lang="en">Send it on</span></button><button class="btn" id="copyfwd" type="button"><span lang="zh-Hant">複製介紹和連結</span><span lang="en">Copy intro and link</span></button></p></div>
-      <div data-for="no" hidden><p><span lang="zh-Hant">謝謝你看完。哪裡不合適？</span><span lang="en">Thanks for reading. What didn’t fit?</span></p><p class="act"><button class="btn" type="button" data-why="seniority"><span lang="zh-Hant">年資</span><span lang="en">Seniority</span></button><button class="btn" type="button" data-why="industry"><span lang="zh-Hant">產業</span><span lang="en">Industry</span></button><button class="btn" type="button" data-why="closed"><span lang="zh-Hant">職缺關了</span><span lang="en">Role closed</span></button><button class="btn" type="button" data-why="other" aria-expanded="false" aria-controls="more"><span lang="zh-Hant">其他</span><span lang="en">Other</span></button></p>
-      <form id="more" hidden><label for="note"><span lang="zh-Hant">寫下原因，一句也可以</span><span lang="en">Tell me why. One line is fine</span></label><textarea id="note" rows="3" maxlength="300"></textarea>
-      <p class="act"><button class="btn main" type="submit"><span lang="zh-Hant">送出</span><span lang="en">Send</span></button><span><span lang="zh-Hant">送出後我會看到</span><span lang="en">I will read it</span></span></p></form></div>
+      <div data-for="fwd" hidden><p><span lang="zh-Hant">可以直接轉的介紹：</span><span lang="en">An introduction you can pass on:</span></p><p class="intro" id="intro"></p><p class="act"><button class="btn main" id="sendfwd" type="button" hidden><span lang="zh-Hant">傳給主管</span><span lang="en">Send it on</span></button><button class="btn" id="copyfwd" type="button"><span lang="zh-Hant">複製介紹和連結</span><span lang="en">Copy intro and link</span></button></p></div>
       <p id="copied" hidden><span lang="zh-Hant">複製好了，貼上就能用。</span><span lang="en">Copied. Paste it anywhere.</span></p>
-      <p id="noted" hidden><span lang="zh-Hant">謝謝你告訴我。</span><span lang="en">Thank you for telling me.</span></p>
-      <p id="unsent" hidden><span lang="zh-Hant">你的瀏覽器擋住了傳送。</span><span lang="en">Your browser blocked it.</span> <a id="unsentmail" href="mailto:yifenliz.li@gmail.com"><span lang="zh-Hant">改用 email 告訴我</span><span lang="en">Email it to me instead</span></a></p>
     </div>
     <div class="recap"><p><span id="rc0"><span lang="zh-Hant">想先試做我的工作嗎？</span><span lang="en">Want to try my job first?</span></span><span id="rc1" hidden><span lang="zh-Hant">你剛剛試做了我的工作：</span><span lang="en">You just tried my job:</span></span></p>
     <ul><li data-did="order"><a href="#top"><span lang="zh-Hant">把亂的流程理順</span><span lang="en">Put messy work in order</span></a></li><li data-did="roster"><a href="#roster"><span lang="zh-Hant">看人還要改多少</span><span lang="en">See how much people still edit</span></a></li><li data-did="summary"><a href="#summary"><span lang="zh-Hant">讓使用者自己選</span><span lang="en">Let users choose</span></a></li><li data-did="adoption"><a href="#adoption"><span lang="zh-Hant">等數字過半才動手</span><span lang="en">Wait for the number</span></a></li><li data-did="services"><a href="#services"><span lang="zh-Hant">親自驗過才放行</span><span lang="en">Check it myself</span></a></li></ul></div>
     <p class="reach"><a href="mailto:yifenliz.li@gmail.com">yifenliz.li@gmail.com</a><a href="https://www.linkedin.com/in/yifenli" target="_blank" rel="noopener">LinkedIn</a><a data-cv href="https://drive.google.com/file/d/1hTim-fJz87k3RIYgaA3pG1MtvEm24wcC/view" target="_blank" rel="noopener"><span lang="zh-Hant">履歷 PDF</span><span lang="en">CV (PDF)</span></a><button type="button" id="no"><span lang="zh-Hant">這次不合適</span><span lang="en">Not a fit this time</span></button></p>
+    <div class="then after" aria-live="polite">
+      <div data-for="no" hidden><p><span lang="zh-Hant">謝謝你看完。哪裡不合適？</span><span lang="en">Thanks for reading. What didn’t fit?</span></p><p class="act"><button class="btn" type="button" data-why="seniority"><span lang="zh-Hant">年資</span><span lang="en">Seniority</span></button><button class="btn" type="button" data-why="industry"><span lang="zh-Hant">產業</span><span lang="en">Industry</span></button><button class="btn" type="button" data-why="closed"><span lang="zh-Hant">職缺關了</span><span lang="en">Role closed</span></button><button class="btn" type="button" data-why="other" aria-expanded="false" aria-controls="more"><span lang="zh-Hant">其他</span><span lang="en">Other</span></button></p>
+      <form id="more" hidden><label for="note"><span lang="zh-Hant">寫下原因，一句也可以</span><span lang="en">Tell me why. One line is fine</span></label><textarea id="note" rows="3" maxlength="300"></textarea>
+      <p class="act"><button class="btn main" type="submit"><span lang="zh-Hant">送出</span><span lang="en">Send</span></button><span><span lang="zh-Hant">送出後我會看到</span><span lang="en">I will read it</span></span></p></form></div>
+      <p id="noted" hidden><span lang="zh-Hant">謝謝你告訴我。</span><span lang="en">Thank you for telling me.</span></p>
+      <p id="unsent" hidden><span lang="zh-Hant">你的瀏覽器擋住了傳送。</span><span lang="en">Your browser blocked it.</span> <a id="unsentmail" href="mailto:yifenliz.li@gmail.com"><span lang="zh-Hant">改用 email 告訴我</span><span lang="en">Email it to me instead</span></a></p>
+    </div>
     <p class="fine"><span lang="zh-Hant">事實和判斷是我的，AI 負責動手做。本站用 PostHog 統計瀏覽和點擊，也收你送出的原因，不使用 cookie，也不建立個人檔案。</span><span lang="en">The facts and the calls are mine, and AI did the building. Visits, clicks and the reasons you send go to PostHog: no cookies, no personal profiles.</span></p>
   </div>
 </section>

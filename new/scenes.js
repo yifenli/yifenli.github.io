@@ -17,7 +17,7 @@
     a.y0 = Math.max(a.y0, 74 / ($('#stage').clientHeight || innerHeight)); L.frameIn(a); L.go(k) };
   const fade = () => { if (!L || !shade) return; const H = innerHeight, small = phone.matches, off = root.classList.contains('flat');
     words.map(e => { const r = e.getBoundingClientRect(), y = r.top; if (off || !r.height || y > H || y < -H) return [e, 1]; const block = e.matches('.facts'), cell = e.matches('.facts>div'), low = block || e.matches('.works>li');
-      const z = small ? (block ? 0 : [cut - 120, cut - 8]) : cell || (low && H < 560) ? 0 : low ? [H * .48, H * .66] : [6, 96]; return [e, z ? Math.max(0, Math.min(1, (y - z[0]) / (z[1] - z[0]))) : 1] })
+      const z = small ? (block ? 0 : [cut - 120, cut - 8]) : cell || (low && H < 560) ? 0 : low ? [H * .48, H * .66] : [6, 96]; let o = z ? Math.max(0, Math.min(1, (y - z[0]) / (z[1] - z[0]))) : 1; if (!small && e.parentElement.classList.contains('made')) o = Math.min(o, Math.max(0, 1 - (e.parentElement.getBoundingClientRect().top - 40) / (H * .12))); return [e, Math.min(1, o)] })
       .forEach(([e, o]) => { e.style.opacity = o === 1 ? '' : o.toFixed(3); e.style.pointerEvents = o < .15 ? 'none' : '' }) };
   let cur = -1;
   const look = () => { const line = innerHeight * (phone.matches ? .42 : .5); let best = 0, off = 0;
