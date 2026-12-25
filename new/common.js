@@ -2,16 +2,20 @@
 const Liz = (() => {
   const root = document.documentElement, q = new URLSearchParams(location.search);
   const zh = () => root.lang !== 'en';
-  const CV = { zh: 'https://drive.google.com/file/d/1FX8TLYNELh8wNWI9JXRen8o-CEr-hm8I/view', en: 'https://drive.google.com/file/d/1hTim-fJz87k3RIYgaA3pG1MtvEm24wcC/view' };
+  const CV = { zh: 'https://drive.google.com/file/d/1lfygUbOpRiDIC_iBhwP9n5Tkd03pbHv0/view', en: 'https://drive.google.com/file/d/11ZFosRDhhXsu-wxik1DzfHsp-Le6uRlF/view' };
   // words that come from a link are shown as plain text only, and kept short
   const clean = (s, n) => (s || '').replace(/[^\p{L}\p{N} .,&+\-/()'’]/gu, '').replace(/\s+/g, ' ').trim().slice(0, n);
   const to = clean(q.get('to'), 40), role = clean(q.get('role'), 60), from = clean(q.get('from'), 20);
+
+  const page = (location.pathname.match(/case-[a-z-]+/) || ['home'])[0];
+  // a personal link stays personal on the next page
+  if (to || role || from) document.querySelectorAll('a[href^="case-"],a[href^="./"]').forEach(a => { const u = new URL(a.href); [['to', to], ['role', role], ['from', from]].forEach(([k, v]) => v && u.searchParams.set(k, v)); a.href = u.href });
 
   /* Anonymous counts with PostHog, only on the live site: no cookies or storage, no profiles, no autocapture, no recording. */
   const PH = { key: 'phc_nJRM6oYFSdYS3QKZ8E8L4FUES8h32C8EyduBynF5b5eK', host: 'https://us.i.posthog.com' };
   const queue = []; let ready = false;
   const track = (name, props = {}) => {
-    const p = { ...props, lang: zh() ? 'zh' : 'en', to: to || undefined, from: from || undefined };
+    const p = { ...props, page, lang: zh() ? 'zh' : 'en', to: to || undefined, from: from || undefined };
     if (!ready) return queue.push([name, p]);
     try { window.posthog.capture(name, p) } catch (e) {}
   };
@@ -40,7 +44,9 @@ const Liz = (() => {
     paint(); track('language');
   });
   document.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return;
-    if ('cv' in a.dataset) track('open_cv'); else if (/linkedin/.test(a.href)) track('open_linkedin'); else if (/case-/.test(a.href)) track('open_case', { item: a.getAttribute('href') }) });
+    if ('cv' in a.dataset) track('open_cv'); else if (/linkedin/.test(a.href)) track('open_linkedin'); else if (/case-[a-z-]+\.html/.test(a.pathname)) track('open_case', { item: a.pathname.match(/case-[a-z-]+/)[0] }); else if ('see' in a.dataset) track('see_work') });
+  // a case counts as read once its last buttons have been on the screen
+  { const end = document.querySelector('.next'); if (end) { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); track('read_case', { item: page }) } }); o.observe(end) } }
   paint();
   return { zh, to, role, track, blocked };
 })();

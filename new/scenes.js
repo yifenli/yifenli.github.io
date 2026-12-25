@@ -5,10 +5,10 @@
   const phone = matchMedia('(max-width:820px)');
   // each picture gets the room its text leaves: to the right of the words, or above them on a phone
   const wide = el => { let m = 0; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), g = document.createRange(); while (w.nextNode()) if (w.currentNode.data.trim()) { g.selectNodeContents(w.currentNode); for (const r of g.getClientRects()) m = Math.max(m, r.right) }
-    el.querySelectorAll('.btn,.hints button,input').forEach(b => m = Math.max(m, b.getBoundingClientRect().right)); return m };
+    el.querySelectorAll('.btn,.hints button,input,.tests').forEach(b => m = Math.max(m, b.getBoundingClientRect().right)); return m };
   const FULL = { order: [1.03, .09, .93], career: [.915, .09, .93], roster: [.975, .10, .93], share: [.97, .09, .97], team: [1, .10, .96] }, SMALL = { career: [.03, .92], roster: [.045, .985], works2: [.05, .95] };
   // the shade stays with the picture; words that leave the reading area fade before they reach the lights
-  const root = document.documentElement, shade = $('#shade'), words = shade ? $$('.col>*:not(.jobs), .jobs>li, .facts, .facts>div, .made>h2, .made>.try, .works>li') : []; let cut = 0;
+  const root = document.documentElement, shade = $('#shade'), words = shade ? $$('.col>*:not(.jobs,.panel), .panel>*, .jobs>li, .facts, .facts>div, .made>h2, .made>.try, .works>li') : []; let cut = 0;
   const show = () => { const sec = secs[cur], small = phone.matches, first = sec.firstElementChild; let k = sec.dataset.scene, a; if (k === 'works' && small) k = 'works2';
     if (small) { const H = $('#stage').clientHeight || innerHeight, [x0, x1] = SMALL[k] || [.02, .98]; cut = Math.max(150, first.offsetTop); a = { x0, x1, y0: 68 / H, y1: Math.max(.2, Math.min(.62, (cut - 8) / H)) } }
     else if (k === 'works') a = { x0: .05, x1: .95, y0: .22, y1: .64 };
