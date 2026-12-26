@@ -2,6 +2,8 @@
 
 https://yifenli.github.io
 
+The same site for networks that block github.io: https://yifenli.vercel.app. Both are rebuilt on every push to `main`.
+
 Every section is a small 3D scene about one real result or one real decision, and the visitor does the work: sweep a messy process into order, fix an AI-made schedule, choose how to retire an old version and see what each choice costs, decide whether an AI-built service may be released. Nobody has to play. After a few seconds each scene shows its result by itself.
 
 Cool light is the product, warm light is people, red means something broke. The facts and the calls are mine. AI did the building. December 2026.

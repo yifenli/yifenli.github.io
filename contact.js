@@ -3,7 +3,7 @@
 (() => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const { zh, to, role, track } = Liz, L = typeof Lights === 'undefined' ? null : Lights;
-  const SITE = /github\.io$/.test(location.hostname) ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://yifenli.github.io/', MAIL = 'yifenliz.li@gmail.com';
+  const SITE = Liz.live ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://yifenli.github.io/', MAIL = 'yifenliz.li@gmail.com';
 
   /* ---------- what the visitor sends ---------- */
   const co = $('#co'), ro = $('#ro'); if (to) co.value = to; if (role) ro.value = role;

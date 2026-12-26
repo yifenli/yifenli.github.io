@@ -19,7 +19,7 @@ const Liz = (() => {
     if (!ready) return queue.push([name, p]);
     try { window.posthog.capture(name, p) } catch (e) {}
   };
-  const live = /(^|\.)github\.io$/.test(location.hostname);
+  const live = /(^|\.)github\.io$|^yifenli\.vercel\.app$|\.hauze\.site$/.test(location.hostname); // every address this site is served from
   // some browsers block the counter. Words a visitor wrote must not get lost without telling them
   const blocked = () => live ? fetch(PH.host + '/i/v0/e/', { mode: 'no-cors', cache: 'no-store' }).then(() => false, () => true) : Promise.resolve(false);
   if (live) {
@@ -48,5 +48,5 @@ const Liz = (() => {
   // a case counts as read once its last buttons have been on the screen
   { const end = document.querySelector('.next'); if (end) { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); track('read_case', { item: page }) } }); o.observe(end) } }
   paint();
-  return { zh, to, role, track, blocked };
+  return { zh, to, role, track, blocked, live };
 })();
