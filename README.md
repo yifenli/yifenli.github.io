@@ -1,8 +1,8 @@
 # Liz Li 李奕芬: try her job
 
-https://yifenli.github.io
+https://liz.hauze.site
 
-The same site for networks that block github.io: https://yifenli.vercel.app. Both are rebuilt on every push to `main`.
+The same site is also at https://yifenli.github.io and https://yifenli.vercel.app, and every push to `main` updates all three. Put the first one on a CV or in a message: some company networks block github.io.
 
 Every section is a small 3D scene about one real result or one real decision, and the visitor does the work: sweep a messy process into order, fix an AI-made schedule, choose how to retire an old version and see what each choice costs, decide whether an AI-built service may be released. Nobody has to play. After a few seconds each scene shows its result by itself.
 
@@ -13,7 +13,7 @@ Cool light is the product, warm light is people, red means something broke. The 
 在網址後面加公司名和職缺，第一屏會直接寫「給 Appier 的招募團隊」，邀約信也會先填好：
 
 ```
-https://yifenli.github.io/?to=Appier&role=Senior PM
+https://liz.hauze.site/?to=Appier&role=Senior PM
 ```
 
 | 想做的事 | 網址 |

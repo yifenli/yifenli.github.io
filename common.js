@@ -2,7 +2,7 @@
 const Liz = (() => {
   const root = document.documentElement, q = new URLSearchParams(location.search);
   const zh = () => root.lang !== 'en';
-  const CV = { zh: 'https://drive.google.com/file/d/1o_XNcA9IwjrxbS5qDGkWn9EGwxMAUJIQ/view', en: 'https://drive.google.com/file/d/1npwRF7t9jCUH2ZXxASGlvB4pLovshggR/view' };
+  const CV = { zh: 'https://drive.google.com/file/d/13ldV_Lazx03GAYdOynzbb43JWBOr_ZSe/view', en: 'https://drive.google.com/file/d/1OB0tVI7MGazNwAvvQdtBdTwBamgqahSK/view' };
   // words that come from a link are shown as plain text only, and kept short
   const clean = (s, n) => (s || '').replace(/[^\p{L}\p{N} .,&+\-/()'’]/gu, '').replace(/\s+/g, ' ').trim().slice(0, n);
   const to = clean(q.get('to'), 40), role = clean(q.get('role'), 60), from = clean(q.get('from'), 20);
